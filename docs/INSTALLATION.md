@@ -61,7 +61,14 @@ Under `/var/www/html`, Apache would serve the source code and `.env`. Without ch
 chmod 700 /var/www/html/thulika
 ```
 
-Git does not store this, so repeat it on each machine where the project is in such a folder. `setup.sh` warns if it is needed. A clone in your home directory avoids the issue.
+To open the site through Apache as well, at `http://localhost/thulika/public/index.php`, run this optional script. It adds one Apache rule that serves only `public/`, only to the same computer, and blocks everything else:
+
+```bash
+sudo ./scripts/apache-local.sh            # enable
+sudo ./scripts/apache-local.sh --remove   # undo
+```
+
+Git does not store folder permissions, so repeat the step you chose on each machine where the project is in such a folder. `setup.sh` warns if it is needed. A clone in your home directory avoids the issue.
 
 ## Quality checks
 

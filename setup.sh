@@ -118,9 +118,11 @@ else
     ok ".env created; add your database password to it"
 fi
 
-[[ -z "$(find .env -perm /044)" ]] || warn ".env is readable by other users; run: chmod 600 .env"
+[[ -z "$(find .env -perm /004)" ]] || warn ".env is readable by other users; run: chmod 600 .env"
 
-if [[ "$PWD" == /var/www/* && -n "$(find . -maxdepth 0 -perm /055)" ]]; then
+# scripts/apache-local.sh installs a rule that makes group access safe.
+if [[ "$PWD" == /var/www/* && ! -e /etc/apache2/conf-enabled/thulika-local.conf \
+    && -n "$(find . -maxdepth 0 -perm /055)" ]]; then
     warn "this folder may be served by a web server; run: chmod 700 '$PWD'"
 fi
 

@@ -133,7 +133,7 @@ M003 and M004 build pages before the catalogue tables exist.
 
 ### Development folder inside Apache's web root
 
-The project sits in `/var/www/html`, which Apache serves. Apache configuration is not changed. Instead the project folder is readable only by its owner, so Apache cannot read any of it. Development uses `php artisan serve`. In production, the web server must point at `public/` only.
+The project sits in `/var/www/html`, which Apache serves. By default the project folder is readable only by its owner, so Apache cannot read any of it, and development uses `php artisan serve`. The optional `scripts/apache-local.sh` adds a rule that serves only `public/`, only to the same computer. In production, the web server must point at `public/` only.
 
 ## 7. Frontend
 
