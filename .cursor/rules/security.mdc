@@ -1,0 +1,102 @@
+---
+description: Mandatory security requirements for all Thulika Hampers development
+alwaysApply: true
+---
+
+# Thulika Hampers Security Rule
+
+This is a public commercial shop. These requirements are non-negotiable and apply to every change. If a request conflicts with them, stop and say so. Never disable a protection to make a feature work.
+
+Baseline: OWASP Top 10, OWASP ASVS Level 2, least privilege, defense in depth, secure by default.
+
+## SQL injection
+- Use Eloquent or the Query Builder with bindings. Never concatenate or interpolate input into SQL.
+- Every raw SQL statement needs a reviewed reason in `docs/SECURITY-FINDINGS.md`.
+- Allowlist dynamic columns, sort fields, directions and operators.
+- Restricted database account only, never MySQL root.
+- Add injection tests for search, filters, authentication, checkout and admin forms.
+
+```php
+// BAD
+$query->orderByRaw($request->sort);
+
+// GOOD
+$column = ['newest' => 'created_at', 'name' => 'name'][$request->validated('sort')] ?? 'created_at';
+$query->orderBy($column);
+```
+
+## Cross-site scripting
+- Escaped Blade output (`{{ }}`) only. No `{!! !!}` for user or admin content.
+- No `innerHTML`, `x-html`, `eval` or inline scripts and styles. Keep the CSP free of `unsafe-inline` and `unsafe-eval`.
+- Prefer plain text. If rich text is approved, use a maintained allowlist sanitizer.
+- Accept only `https`, `mailto`, `tel` or relative URLs in managed links.
+- Test product descriptions, reviews, gift messages, names, search terms and admin content.
+
+## Authentication and authorization
+- Laravel Fortify. Hashed passwords, login throttling, safe password reset, two-factor required for all admin roles.
+- Regenerate the session at login. Invalidate sessions at logout and after credential changes.
+- Every protected route has a policy or gate, enforced on the server. Hidden buttons are not authorization.
+- Load customer records through their owner, never by id alone. Test that customer A cannot reach customer B's data.
+- Role changes need explicit authorization. `role`, prices, totals and statuses are never mass assignable.
+
+```php
+// BAD
+$order = Order::findOrFail($id);
+
+// GOOD
+$order = $request->user()->orders()->findOrFail($id);
+```
+
+## CSRF, sessions and CORS
+- CSRF protection on every state-changing browser route. GET never changes data.
+- HttpOnly cookies, `SameSite=Lax` or stricter, `Secure` in production, sensible expiry.
+- CORS stays closed unless a named origin is approved. Never wildcard origins with credentials.
+
+## File uploads
+- Check size, extension, MIME type and actual content. Decode and re-encode images, strip metadata.
+- Limit pixel dimensions before decoding. Refuse SVG and executables.
+- Random server-generated names; never use a client filename or path.
+- Private files stay outside `public/`. No script execution in upload folders.
+- Test malicious, malformed and oversized files.
+
+## E-commerce logic
+- Calculate prices, discounts, delivery and totals on the server. Ignore values sent by the browser.
+- Validate quantities as positive integers. Check stock, coupons and slots under row locks in a transaction.
+- Checkout is idempotent. Order status changes only through the state machine and with authorization.
+- Payment is confirmed on the server. Never mark an order paid from a redirect, screenshot or customer claim. Manual confirmation requires an authorized person to check the actual bank record and enter its reference.
+- Future gateways: verify webhook signature, amount and currency, and reject replays.
+- Never store card numbers, CVV or payment credentials.
+- Record sensitive admin actions in the audit log.
+
+## Configuration and infrastructure
+- Never commit `.env`, credentials, tokens, dumps or backups.
+- Production: `APP_DEBUG=false`, HTTPS, only `public/` exposed, security headers on.
+- HSTS only after HTTPS is verified.
+- Never `chmod 777`. Never change system configuration without explicit approval.
+
+## Privacy
+- Collect only what an order needs. Never log passwords, tokens, payment details or unnecessary personal data.
+- Follow the retention rules in `docs/SECURITY.md`. Use fictitious people in development and tests.
+
+## Also review for
+IDOR, mass assignment, SSRF, open redirects, command injection, path traversal, unsafe deserialization, host and email header injection, CSV formula injection, rate-limit bypass, account enumeration, session fixation, information disclosure, business logic abuse, supply-chain risk.
+
+## Dependencies and tools
+- Use PHPUnit, Composer audit, npm audit, Larastan and Pint. Use Semgrep CE, Gitleaks and OWASP ZAP once approved.
+- Ask before installing system-level tools.
+- Never bypass Composer platform checks or force incompatible upgrades to silence an audit.
+- Never suppress a warning without recording reason, risk and mitigation.
+
+## Testing limits
+- Active testing only against our own local or staging site. Never destructive tests or commands against production.
+- Use the dedicated test database.
+
+## Milestone gate
+Before reporting a milestone complete, run `composer check` and `composer security`, then work through `docs/SECURITY-CHECKLIST.md` and record results in `docs/SECURITY-FINDINGS.md`.
+- Critical and High findings block the milestone.
+- Medium findings need documented remediation or the owner's explicit acceptance.
+- Report what was not tested. Never invent results, and never say the application is secure because tests pass.
+- Do not start the next milestone without approval.
+
+## Release gate
+No public deployment until every item in the release section of `docs/SECURITY-CHECKLIST.md` is complete, including a supported PHP and Laravel version. PHP 8.2 is for local development only.

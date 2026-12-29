@@ -1,0 +1,64 @@
+# Security Policy and Controls
+
+Target: OWASP ASVS Level 2, with the OWASP Top 10 as the minimum. The rules developers follow are in `.cursor/rules/security.mdc`. This document records which controls exist.
+
+**A control is "In place" only when it is in the code and has been tested. Everything else is planned.**
+
+## Controls
+
+| Area | Control | State |
+| --- | --- | --- |
+| Headers | CSP without inline code, nosniff, frame denial, referrer and permissions policies | In place |
+| Headers | HSTS | Built, off until HTTPS is verified |
+| Host header | Only the `APP_URL` host is accepted outside local development | In place |
+| Sessions | HttpOnly, SameSite=Lax, Secure in production, JSON serialization | In place |
+| Sessions | Regeneration, invalidation after credential changes | M005 |
+| CORS | No cross-origin access | In place |
+| CSRF | Laravel middleware on all web routes, with a route test | In place. No forms exist yet. |
+| Database | MySQL root refused at startup | In place |
+| Database | Destructive commands blocked in production | In place |
+| Database | Injection tests | From M005 |
+| Source | Test that fails on unescaped output, raw SQL, unguarded models, code execution, unsafe DOM writes | In place. A tripwire, not a full analysis. |
+| Supply chain | Lock files, audits, npm install scripts disabled, no Composer plugins | In place |
+| Secrets | `.env` ignored by Git and owner-readable, empty template | In place |
+| Authentication | Fortify, throttling, two-factor for admins | M005 |
+| Authorization | Policies, ownership checks, access tests | M005 onwards |
+| Uploads | Validation, re-encoding, private storage | M006 |
+| Commerce | Server pricing, locking, idempotency, coupon limits | M007 to M009 |
+| Audit log | Sensitive admin actions | From M006 |
+| CSV exports | Formula injection protection | M011 |
+| Monitoring, backups, HTTPS | See `PRODUCTION-SECURITY.md` | M012 |
+
+## Severity
+
+| Level | Meaning | Rule |
+| --- | --- | --- |
+| Critical | Direct compromise of the system, payments or many customers | Blocks the milestone |
+| High | Serious exposure of data, money or accounts | Blocks the milestone |
+| Medium | Limited exposure, or needs other conditions | Remediation documented, or accepted by the owner |
+| Low | Small weakness or hardening gap | Tracked |
+| Informational | Worth knowing | Tracked if useful |
+
+Severity is judged for the environment where the issue exists. An issue that is only dangerous in production blocks the release instead.
+
+## Customer data
+
+| Data | Purpose | Proposed retention |
+| --- | --- | --- |
+| Account and addresses | Orders | Until the customer deletes the account |
+| Orders | Fulfilment, tax records | As long as tax law requires, then anonymised |
+| Gift messages, recipient details | Fulfilment | Removed 12 months after delivery |
+| Abandoned cart contact details | Follow-up by staff | 30 days |
+| Enquiries | Reply | 24 months |
+| Audit log | Accountability | 24 months |
+| Application logs | Fault finding | 14 days |
+
+These periods are proposals. **The owner must confirm them, with tax and privacy advice, before M009.**
+
+- Account deletion removes personal data and anonymises orders that must be kept.
+- No personal data in URLs, logs or public pages.
+- Development and tests use fictitious people only.
+
+## Rules for exceptions
+
+An exception to the security rule needs a finding with the reason, risk, mitigation and the owner's written acceptance. Critical and High findings cannot be accepted for release.

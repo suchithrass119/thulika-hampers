@@ -24,6 +24,7 @@ Then open http://127.0.0.1:8000. No database is needed yet.
 | `npm run dev` | Rebuild assets while editing |
 | `npm run build` | Production assets |
 | `composer check` | Every quality check and test |
+| `composer security` | Package audits and security tests |
 | `composer format` | Fix code style |
 
 ## Documentation
@@ -33,7 +34,8 @@ Then open http://127.0.0.1:8000. No database is needed yet.
 - [Database design](docs/DATABASE.md)
 - [Roadmap](docs/ROADMAP.md)
 - [Progress](docs/PROGRESS.md)
+- [Security](SECURITY.md)
 
 ## Before going live
 
-PHP 8.2 is for local development only. Production needs a security-supported PHP and Laravel version. Details are in [Installation](docs/INSTALLATION.md#php-version-policy).
+PHP 8.2 is for local development only. Production needs a security-supported PHP and Laravel version, and the [release gate](docs/SECURITY-CHECKLIST.md#production-release-gate) must be complete.

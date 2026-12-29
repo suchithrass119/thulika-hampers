@@ -51,7 +51,7 @@ GRANT ALL PRIVILEGES ON thulika.* TO 'thulika'@'localhost';
 GRANT ALL PRIVILEGES ON thulika_test.* TO 'thulika'@'localhost';
 ```
 
-Put the password in `DB_PASSWORD` in `.env`, then run `./setup.sh --migrate`.
+The application refuses to start with the MySQL `root` account. Put the password in `DB_PASSWORD` in `.env`, then run `./setup.sh --migrate`.
 
 ## If the project is inside a web server folder
 
@@ -77,6 +77,12 @@ composer check
 ```
 
 This validates `composer.json`, checks platform requirements, and runs Pint, Larastan and the tests.
+
+```bash
+composer security
+```
+
+This audits Composer and npm packages, which needs internet access, and runs the security tests.
 
 ## PHP version policy
 

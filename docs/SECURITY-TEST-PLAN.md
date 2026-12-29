@@ -1,0 +1,50 @@
+# Security Test Plan
+
+## Limits
+
+- Active testing only on our own local or staging site. Never on production, and never on other systems on the same machine or network.
+- Dedicated database `thulika_test`, fictitious people only.
+- No destructive commands against real data.
+
+## Automated tests
+
+Location: `tests/Feature/Security`. Run with `composer security`.
+
+| Tests | State |
+| --- | --- |
+| Security headers on normal and error pages; HSTS rules | Exists |
+| Trusted host pattern | Exists |
+| CORS closed; session cookie settings | Exists |
+| State-changing routes use CSRF-protected middleware | Exists |
+| MySQL root refused | Exists |
+| Risky constructs in source | Exists |
+
+### To be added with each feature
+
+| Milestone | Tests |
+| --- | --- |
+| M003, M004 | Escaping of search terms and filters; unknown sort and filter values refused |
+| M005 | Injection in login and registration; throttling; same response for known and unknown emails; session regeneration and invalidation; reset token reuse; each role against each admin route; role and status not mass assignable; admin without two-factor refused |
+| M006 | Injection in search, filters, sorting and admin forms; stored scripts in products and settings; unsafe link schemes; uploads: script renamed as image, mixed file types, SVG, oversized dimensions, broken file, path in filename |
+| M007 | Capacity and price tampering; hidden or inactive items |
+| M008 | Negative, zero, huge and decimal quantities; another person's cart and wishlist |
+| M009 | Changed totals; coupon limits and stock under concurrency; repeated submission; another customer's order; guest tracking guesses; forbidden status changes; payment confirmation by the wrong role; header injection in emails |
+| M010 | Review by a non-buyer; stored scripts in reviews and enquiries; spam limits; audit entries |
+| M011 | Formula injection in exports; report access by role |
+| M012 | Full regression and staging scan |
+
+Payloads cover reflected, stored and DOM-based script injection, and boolean, union, time and error based SQL injection.
+
+## Tools
+
+| Tool | Use | State |
+| --- | --- | --- |
+| PHPUnit, Larastan, Pint | Every milestone | In use |
+| Composer audit, npm audit | Every milestone and before release | In use |
+| Gitleaks | Secrets in files and history | Not installed, needs approval |
+| Semgrep Community Edition | Static security rules | Not installed, needs approval |
+| OWASP ZAP | Staging scan in M012 | Not installed, needs approval. Requires Java. |
+
+## Manual tests
+
+Each milestone: read every new route, query and view against the checklist; try each new form with changed, missing and repeated values; repeat protected requests as another user, a lower role and a guest.

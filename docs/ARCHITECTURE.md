@@ -90,7 +90,7 @@ Emails are queued after commit. Cancelling an order restores stock through the s
 
 ### Payments
 
-Version 1 is planned around methods with no gateway fee: cash on delivery, and UPI or bank transfer confirmed by an admin. Each sits behind a `PaymentMethod` interface so a gateway can be added later. To be confirmed before M009.
+Version 1 is planned around methods with no gateway fee: cash on delivery, and UPI or bank transfer. A transfer is marked paid only by an authorized person who has checked the actual bank record and entered its reference; a customer's screenshot or claim never counts. Every confirmation is written to the audit log. Each sits behind a `PaymentMethod` interface so a gateway can be added later. To be confirmed before M009.
 
 ### Abandoned carts
 
@@ -120,13 +120,19 @@ M003 and M004 build pages before the catalogue tables exist.
 
 ## 6. Security
 
+The standard is OWASP ASVS Level 2. The permanent rule is `.cursor/rules/security.mdc`; controls and their state are in `SECURITY.md`, threats in `THREAT-MODEL.md`. The table below is the design, not a list of finished work.
+
+Two gates are mandatory: every milestone ends with the security gate in `SECURITY-CHECKLIST.md`, and public deployment needs the full release gate. Open Critical or High findings block both.
+
 | Concern | Approach |
 | --- | --- |
 | Authentication | Laravel Fortify with our own Blade screens. Login throttling, email verification, password reset. Two-factor required for admin roles. |
 | Authorization | `role` enum on users: customer, staff, manager, owner. Gates and policies on every admin route. |
-| CSRF | Laravel middleware on all state-changing routes |
-| XSS | Escaped Blade output. Unescaped output is not used for user or admin content. Content Security Policy header, using the CSP build of Alpine. |
-| Uploads | Type and size checked, images decoded and re-encoded, random filenames, metadata stripped. SVG refused. Video limited to MP4 and WebM, by managers and owners only. |
+| CSRF | Laravel middleware on all state-changing routes. GET never changes data. |
+| Request baseline | Trusted host check, security headers, closed CORS, hardened session cookies. Built in M001. |
+| XSS | Escaped Blade output. Unescaped output is not used for user or admin content. No rich text: managed content is plain text. Links accept only safe URL schemes. A Content Security Policy without inline code, which is why the CSP build of Alpine is used and templates contain no inline scripts or styles. |
+| Uploads | Type, size and pixel dimensions checked before decoding, images decoded and re-encoded, random filenames, metadata stripped. SVG refused. Video limited to MP4 and WebM, by managers and owners only. |
+| Customer data | Always loaded through its owner, never by id alone |
 | Guest orders | Tracking needs order number plus matching email or phone, and is rate limited. Email links are signed. |
 | Secrets | `.env` only, readable only by its owner. The owner account is created by an interactive command, not a seeded password. |
 | Audit | Admin changes to orders, prices, stock, coupons and settings are logged |

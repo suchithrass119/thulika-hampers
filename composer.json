@@ -37,6 +37,11 @@
             "@php artisan config:clear --ansi",
             "@php artisan test"
         ],
+        "security": [
+            "@composer audit --locked",
+            "npm audit",
+            "@php artisan test tests/Feature/Security"
+        ],
         "check": [
             "@composer validate --strict",
             "@composer check-platform-reqs",

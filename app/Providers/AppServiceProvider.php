@@ -4,7 +4,9 @@ namespace App\Providers;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
+use RuntimeException;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -15,5 +17,11 @@ class AppServiceProvider extends ServiceProvider
 
         // Block migrate:fresh, db:wipe and similar commands on live data.
         DB::prohibitDestructiveCommands($this->app->isProduction());
+
+        URL::forceHttps($this->app->isProduction());
+
+        if (config('database.connections.mysql.username') === 'root') {
+            throw new RuntimeException('The application must not connect to MySQL as root. Set DB_USERNAME to a restricted user.');
+        }
     }
 }

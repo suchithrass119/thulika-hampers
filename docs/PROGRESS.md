@@ -16,6 +16,8 @@ Updated at the end of each milestone. Only verified results are listed as passin
 - Module routing: any `app/Modules/*/routes.php` is loaded automatically.
 - `setup.sh`, `.env.example`, both lock files, README and documentation.
 - A plain holding page. It is not a design proposal.
+- Security baseline: permanent rule, seven security documents, security headers, trusted host check, hardened sessions, closed CORS, and regression tests.
+- Optional `scripts/apache-local.sh`. Its rule was tested on a separate Apache; the script itself has not been run with sudo.
 - Safeguards: strict Eloquent models outside production, and destructive database commands blocked in production.
 
 ### Verified
@@ -24,7 +26,7 @@ Updated at the end of each milestone. Only verified results are listed as passin
 | --- | --- |
 | Composer platform requirements on PHP 8.2.37 | Pass, no bypass |
 | Pint, Larastan level 8 as PHP 8.2 | Pass |
-| Tests | 7 passed, 15 assertions |
+| Tests | 24 passed, 61 assertions |
 | Composer and npm security audits | No known issues |
 | Fresh clone in another folder: `setup.sh`, all checks, site starts | Pass |
 | `setup.sh` run twice with an edited `.env` | `.env` unchanged |
@@ -32,6 +34,10 @@ Updated at the end of each milestone. Only verified results are listed as passin
 | Laravel's default migrations: up, down, up | Pass on a temporary MySQL 8.4 instance |
 | `migrate:fresh` in production mode | Blocked |
 | Apache access to the project folder, including `.env` | 403 |
+
+### Security gate
+
+Passed for local development: no open Critical or High finding applies to it. Nine issues were found and fixed. The full record, including open items and what was not tested, is in `SECURITY-FINDINGS.md`. This does not mean the application is ready for public use.
 
 ### Not verified
 
@@ -53,5 +59,7 @@ Updated at the end of each milestone. Only verified results are listed as passin
 | --- | --- |
 | Logo files, if they exist | M002 |
 | MySQL databases and user | M005 |
-| Payment methods for version 1 | M009 |
+| Approval for Gitleaks and Semgrep | M002, recommended |
+| `phpinfo.php` and `medigrid_V2.zip` in the Apache web root (SF-011) | As soon as possible |
+| Payment methods and data retention periods | M009 |
 | Supported PHP version, then a supported Laravel version | Before public launch |

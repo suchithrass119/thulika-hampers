@@ -7,7 +7,10 @@ Status: **approved with corrections on 29 December 2026** (revision 2). To be bu
 - Money is an unsigned integer in paise, in columns ending `_paise`. No floats.
 - Every product has at least one variant. **Price and stock live only on variants.**
 - Orders copy names, prices and addresses at purchase time, so later catalogue edits never change an old order.
-- Products and variants are soft deleted. Orders are never deleted.
+- Products and variants are soft deleted. Orders are never deleted, but personal data in them is anonymised when its retention period ends (see `SECURITY.md`).
+- `role`, prices, totals, statuses and stock are never mass assignable.
+- Order numbers are random, not sequential, so they cannot be guessed.
+- The application never connects as MySQL root. Production uses separate runtime, migration and backup accounts.
 - All tables have `id` and timestamps unless noted.
 
 ## How the revision 2 requirements are met

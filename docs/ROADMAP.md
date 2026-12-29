@@ -4,6 +4,8 @@ Status: **approved on 29 December 2026** (revision 2). Current state is in `PROG
 
 A milestone is done when its criteria pass, the automated checks pass, and any pages have been viewed in a browser at phone and desktop widths. Each ends with a Git commit and a report of what was tested and what was not. The next milestone starts only after your approval.
 
+**Security gate:** every milestone also ends with the ten-point review in `SECURITY-CHECKLIST.md`. Open Critical or High findings block it. Medium findings need documented remediation or your acceptance. The security tests for each milestone are listed in `SECURITY-TEST-PLAN.md` and are part of its acceptance criteria.
+
 M003 and M004 use clearly marked mock data. The rules are in `ARCHITECTURE.md`, section 5.
 
 ## M001: Project foundation
@@ -14,6 +16,7 @@ Laravel 12, Git, Vite, Tailwind, module structure, `setup.sh`, `.env.example`, R
 - `setup.sh` needs no sudo, keeps an existing `.env`, and can be run twice safely.
 - A fresh clone starts after `setup.sh`.
 - Tests, Pint and Larastan pass. No secrets are in Git.
+- Security rule, security documents, headers, trusted host and session hardening are in place.
 
 ## M002: Premium brand design system
 
@@ -22,6 +25,7 @@ Colours, type, spacing, core `ui` components, storefront layout, ribbon, image r
 - A local-only style page shows every component and state.
 - Text meets AA contrast. Every control works by keyboard with visible focus.
 - Reduced motion shows the final state immediately.
+- Everything works under the Content Security Policy, with no inline scripts or styles.
 - Font and script licenses are recorded.
 - **You approve the look before pages are built on it.**
 
@@ -103,22 +107,21 @@ Sales, products, collections, coupons, stock, abandoned carts, CSV export. All f
 
 ## M012: Testing and deployment
 
-Full regression, SEO, accessibility, performance, security headers, backup, deployment guide.
+Full regression, SEO, accessibility, performance, security assessment, backup, deployment guide.
 
-- **Launch blocker:** production runs a security-supported PHP version, and the test suite passes on it.
-- **Launch blocker:** Laravel is on a security-supported release. Laravel 12 support ends on 24 February 2027.
+- **Release gate:** every item in the release section of `SECURITY-CHECKLIST.md` is complete, with evidence. This includes supported PHP and Laravel versions, an ASVS Level 2 review, an authorized staging scan, manual access-control and business-logic testing, verified HTTPS, a restored backup and a final security report.
+- All Critical and High findings are resolved. Others are resolved or accepted in writing.
 - Lighthouse mobile on home, listing and product pages: 90+ performance, 95+ accessibility and SEO, on a production build.
-- `composer audit` and `npm audit` show no known high-severity issues.
 - A clean install is tested on a second Ubuntu machine.
-- A backup is restored successfully.
 
 ## Needed from you
 
 | By | What |
 | --- | --- |
 | M002 | Logo files, if they exist |
+| M002 | Decision on installing Gitleaks and Semgrep |
 | M005 | The two MySQL databases and user, from `INSTALLATION.md` |
 | M006 | Product photography, contact details, WhatsApp number |
-| M009 | Payment methods, delivery areas and fees, slots, GST treatment, a mailbox for order emails |
+| M009 | Payment methods, delivery areas and fees, slots, GST treatment, data retention periods, a mailbox for order emails |
 | M010 | About text and policies |
-| M012 | Hosting with a supported PHP version, domain |
+| M012 | Hosting with a supported PHP version, domain, security contact address |

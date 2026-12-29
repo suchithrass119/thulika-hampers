@@ -1,0 +1,53 @@
+# Security Findings
+
+## Open
+
+| ID | Severity | Finding | Action |
+| --- | --- | --- | --- |
+| SF-010 | High in production | PHP 8.2 security support ends 31 December 2026; Laravel 12's ends 24 February 2027 | **Release blocker.** Permitted by the owner for local development only. |
+| SF-011 | Medium, outside this project | Apache serves `/var/www/html/phpinfo.php` and `medigrid_V2.zip`, and listens on all interfaces. The first reveals server details; the archive's contents were not examined. | Owner to delete or move them |
+| SF-012 | Informational, outside this project | FTP (21), Samba (139, 445) and port 7070 listen on all interfaces. The firewall was not checked. | Owner to confirm they are needed. Never on a production server. |
+| SF-013 | Informational | No dedicated secret scanner or security static analysis has been run | Approve Gitleaks and Semgrep |
+
+## Accepted or by design
+
+| ID | Severity | Finding | Reason |
+| --- | --- | --- | --- |
+| SF-014 | Low | Laravel skips the trusted host check when `APP_ENV=local` | Local only; the development server listens on 127.0.0.1. Staging must not use `local`. |
+| SF-015 | Low | The documented development database user has all rights on its own two databases | Needed for migrations. Production uses separate accounts. |
+| SF-016 | Informational | The `XSRF-TOKEN` cookie is readable by scripts | Laravel's design. It is not the session cookie, which is HttpOnly. |
+
+## Fixed
+
+| ID | Severity | Finding | Fix |
+| --- | --- | --- | --- |
+| SF-001 | Medium | A fake `Host` header changed asset links to the attacker's domain. It would have affected password reset links later. | Trusted host check. Fake hosts now get 400 in production mode. |
+| SF-002 | Medium | No security headers | `SecurityHeaders` middleware |
+| SF-003 | Medium | Session cookies were not forced to be `Secure` in production | Secure by default when `APP_ENV=production` |
+| SF-004 | Low | Laravel's default signed storage routes were active, including an upload route | Disabled; now 404 |
+| SF-005 | Low | Default CORS allowed any origin on `api/*`. No such route existed. | CORS closed |
+| SF-006 | Low | Database username fell back to `root` | Fallback removed; root refused at startup |
+| SF-007 | Low | `X-Powered-By` revealed the PHP version | Removed from application responses. Server-level headers are covered in `PRODUCTION-SECURITY.md`. |
+| SF-008 | Low | Sessions used PHP object serialization | JSON serialization |
+| SF-009 | Low | npm packages could run code during installation | `ignore-scripts=true`; build verified |
+
+## Gate record: M001, 29 December 2026
+
+| # | Review | Result |
+| --- | --- | --- |
+| 1 | Attack surface | Two GET routes: the holding page and `/up` |
+| 2 | Authentication and authorization | Not applicable: no accounts or protected routes yet |
+| 3 | Input validation | Not applicable: no input is accepted |
+| 4 | Database queries | None in our code |
+| 5 | Output escaping | One view, all output escaped |
+| 6 | Dependencies | Composer and npm audits: no known issues |
+| 7 | Tests | 24 passed, 61 assertions. Bad code planted on purpose was caught by all nine source checks. |
+| 8 | Secrets | Pattern search of files and Git history: none found. Not a dedicated scanner. |
+| 9 | Findings | 16 recorded, 9 fixed |
+| 10 | Remaining risk | Open items above |
+
+Live checks on our local server: fake hosts and `X-Forwarded-Host`, path traversal, unsupported methods, error page leakage, production cookies and headers. The page keeps its styling under the CSP with the Vite development server.
+
+Not tested: blocking of injected scripts in a real browser, anything behind login, forms, uploads or checkout (none exist), HTTPS, a real production server.
+
+**Gate result:** no open Critical or High finding applies to local development. SF-010 blocks public release. Awaiting the owner's approval.
