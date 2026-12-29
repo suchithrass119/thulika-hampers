@@ -55,7 +55,8 @@
         ],
         "pre-package-uninstall": [
             "Illuminate\\Foundation\\ComposerScripts::prePackageUninstall"
-        ]
+        ],
+        "images": "@php -d memory_limit=1G scripts/build-images.php"
     },
     "extra": {
         "laravel": {

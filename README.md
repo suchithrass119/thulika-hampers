@@ -34,6 +34,7 @@ Then open http://127.0.0.1:8000. No database is needed yet.
 - [Database design](docs/DATABASE.md)
 - [Roadmap](docs/ROADMAP.md)
 - [Progress](docs/PROGRESS.md)
+- [Image credits](docs/IMAGE-CREDITS.md)
 - [Security](SECURITY.md)
 
 ## Before going live

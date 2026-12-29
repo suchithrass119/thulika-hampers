@@ -32,6 +32,7 @@
 | SF-013 | Informational | No dedicated secret scanner or security static analysis had been run | Gitleaks and Semgrep installed inside the project and run |
 | SF-017 | Low | npm could install a package version published minutes ago (Semgrep) | `min-release-age=7`. **Only npm 11.10 and later obey it; this machine has 9.2.0**, so the lock file remains the protection here. |
 | SF-018 | Informational | An all-zero test key in `phpunit.xml` looked like a credential (Semgrep) | False alarm, but removed. Tests use the key in the local `.env`. |
+| SF-019 | Low | A malformed address, `?direction[]=x`, caused a server error on the local design page | Only plain text is accepted; tested. Never reachable in production. |
 
 ## Gate record: M001, 29 December 2026
 
@@ -51,5 +52,26 @@
 Live checks on our local server: fake hosts and `X-Forwarded-Host`, path traversal, unsupported methods, error page leakage, production cookies and headers. The page keeps its styling under the CSP with the Vite development server.
 
 Not tested: blocking of injected scripts in a real browser, anything behind login, forms, uploads or checkout (none exist), HTTPS, a real production server.
+
+**Gate result:** no open Critical or High finding applies to local development. SF-010 blocks public release. Awaiting the owner's approval.
+
+## Gate record: M002, 29 December 2026
+
+| # | Review | Result |
+| --- | --- | --- |
+| 1 | Attack surface | One new GET route, `/dev/design-system`, local and testing only. It reads two query values. |
+| 2 | Authentication and authorization | No accounts yet. Production does not register the route and refuses it if a route cache carries it over; both tested. |
+| 3 | Input validation | `direction` and `logo` accept listed values only; anything else gives the default. Tested with path, script and list input. |
+| 4 | Database queries | None |
+| 5 | Output escaping | All Blade output escaped. No inline scripts, styles or style attributes; tested. |
+| 6 | Dependencies | 10 npm packages added, licenses in `INSTALLATION.md`. Composer packages unchanged. Both audits: no known issues. |
+| 7 | Tests | 36 passed, 676 assertions, including all M001 tests. Pint and Larastan level 8 pass. |
+| 8 | Secrets | Gitleaks: no leaks in history or files. Semgrep: 346 rules on 168 files, 0 findings. |
+| 9 | Findings | SF-019 found and fixed |
+| 10 | Remaining risk | SF-010, SF-011 and SF-012 are still open |
+
+Browser check in Chrome: 266 of 266 passed. No CSP violation, console error or outside request on any page. An injected inline script and an inline style were both blocked by the policy.
+
+Not tested: other browsers, real phones, screen readers, text contrast over photographs (axe-core cannot measure it; judged by eye), HTTPS, a real production server.
 
 **Gate result:** no open Critical or High finding applies to local development. SF-010 blocks public release. Awaiting the owner's approval.

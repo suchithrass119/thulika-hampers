@@ -1,0 +1,159 @@
+@layer components {
+    /* Native dialogs: focus, Escape and the backdrop come from the browser. */
+    dialog {
+        max-width: none;
+        max-height: none;
+        color: var(--color-ink);
+
+        &::backdrop {
+            background: rgb(41 28 30 / 0.55);
+            opacity: 0;
+            transition:
+                opacity var(--duration-calm),
+                display var(--duration-calm) allow-discrete,
+                overlay var(--duration-calm) allow-discrete;
+        }
+
+        &[open]::backdrop {
+            opacity: 1;
+
+            @starting-style {
+                opacity: 0;
+            }
+        }
+    }
+
+    .drawer,
+    .modal {
+        @apply fixed m-0 bg-page p-0;
+        transition:
+            transform var(--duration-calm) var(--ease-silk),
+            opacity var(--duration-calm) var(--ease-silk),
+            display var(--duration-calm) allow-discrete,
+            overlay var(--duration-calm) allow-discrete;
+
+        &[open] {
+            opacity: 1;
+            transform: none;
+        }
+    }
+
+    .drawer {
+        inset: 0 0 0 auto;
+        width: min(28rem, 100vw);
+        height: 100dvh;
+        transform: translateX(100%);
+
+        &[open] {
+            display: flex;
+            flex-direction: column;
+
+            @starting-style {
+                transform: translateX(100%);
+            }
+        }
+    }
+
+    .drawer--left {
+        inset: 0 auto 0 0;
+        transform: translateX(-100%);
+
+        &[open] {
+            @starting-style {
+                transform: translateX(-100%);
+            }
+        }
+    }
+
+    [data-direction='romantic'] .drawer:not(.drawer--left) {
+        border-radius: var(--radius-panel) 0 0 var(--radius-panel);
+    }
+
+    [data-direction='romantic'] .drawer--left {
+        border-radius: 0 var(--radius-panel) var(--radius-panel) 0;
+    }
+
+    .drawer__head {
+        @apply flex items-center justify-between border-b border-line px-6 py-4;
+    }
+
+    .drawer__body {
+        @apply grow overflow-y-auto px-6;
+    }
+
+    .drawer__foot {
+        @apply grid gap-4 border-t border-line bg-surface px-6 pt-5 pb-6;
+    }
+
+    .bag-line {
+        @apply grid gap-x-4 gap-y-2 border-b border-line py-5;
+        grid-template-columns: 5rem 1fr;
+
+        img {
+            @apply rounded-card object-cover;
+            width: 5rem;
+            height: 6rem;
+        }
+    }
+
+    .modal {
+        inset: 0;
+        width: min(34rem, calc(100vw - 2rem));
+        height: fit-content;
+        max-height: calc(100dvh - 2rem);
+        margin: auto;
+        overflow-y: auto;
+        border-radius: var(--radius-panel);
+        box-shadow: var(--shadow-panel);
+        opacity: 0;
+        transform: translateY(1.5rem);
+
+        &[open] {
+            @starting-style {
+                opacity: 0;
+                transform: translateY(1.5rem);
+            }
+        }
+    }
+
+    .mobile-nav__links a {
+        @apply flex items-center justify-between border-b border-line py-4 font-display;
+        font-size: 1.625rem;
+        line-height: 1.3;
+        font-weight: var(--display-weight);
+    }
+
+    /* --- Toasts ------------------------------------------------------------------- */
+
+    .toasts {
+        @apply pointer-events-none fixed z-50 grid gap-3;
+        inset: auto 1rem 1rem;
+        justify-items: center;
+    }
+
+    .toast {
+        @apply pointer-events-auto flex w-full items-center gap-3 rounded-card bg-ink py-2 pr-2 pl-5 text-small text-page;
+        max-width: 26rem;
+        box-shadow: var(--shadow-panel);
+        animation: toast-in var(--duration-calm) var(--ease-silk);
+    }
+
+    .toast--error {
+        background: var(--color-danger);
+        color: #fff;
+    }
+
+    @media (min-width: 48rem) {
+        .toasts {
+            inset: auto 2rem 2rem auto;
+            width: 26rem;
+        }
+    }
+}
+
+@keyframes toast-in {
+    from {
+        opacity: 0;
+        transform: translateY(1rem);
+    }
+}

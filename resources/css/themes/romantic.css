@@ -1,0 +1,33 @@
+/* B. Romantic Boutique: a florist's window. Pills, arches, satin and handwriting. */
+[data-direction='romantic'] {
+    --color-page: #f9f3e9;
+    --color-surface: #fffaf3;
+    --color-tint: #f3dfdb;
+    --color-ink: #39292b;
+    --color-muted: #6b5558;
+    --color-line: #e8d6bc;
+    --color-control: #94777a;
+    --color-action: #652d3e;
+    --color-action-hover: #4a1d2b;
+    --color-on-action: #fffaf3;
+    --color-accent: #d7b1ac;
+    --color-ornament: #b89a65;
+    --color-deep: #652d3e;
+    --color-on-deep: #f9f3e9;
+
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-product: 'Playfair Display', Georgia, serif;
+    --font-sans: 'Manrope', system-ui, sans-serif;
+    --display-weight: 500;
+    --display-tracking: -0.015em;
+    /* Cormorant is small for its size, so its scale is larger. */
+    --text-heading: clamp(1.625rem, 1.4rem + 0.8cqi, 2.25rem);
+    --text-title: clamp(2.5rem, 1.7rem + 3.3cqi, 4.75rem);
+    --text-display: clamp(3rem, 1.6rem + 3.9cqi, 5.25rem);
+    --text-display--line-height: 0.92;
+
+    --radius-control: 999px;
+    --radius-card: 1.25rem;
+    --radius-panel: 1.75rem;
+    --shadow-raised: 0 1px 2px rgb(101 45 62 / 0.05), 0 16px 40px -16px rgb(101 45 62 / 0.22);
+}

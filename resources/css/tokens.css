@@ -1,0 +1,120 @@
+/*
+ * Design tokens. This file holds what every direction shares, and names the
+ * ones that differ. Values that differ live in themes/*.css, under
+ * [data-direction], so a direction can apply to a whole page or to one part.
+ *
+ * Tailwind turns each token into a CSS variable and utilities: --color-ink
+ * gives text-ink and bg-ink. Its default palette is removed, so nothing
+ * off-brand can slip in.
+ */
+@theme static {
+    /* --- Colour: named by job, never by hue. Timeless is the default. ------ */
+    --color-*: initial;
+    --color-page: #faf7f2;
+    --color-surface: #fffdf9;
+    --color-tint: #f1e8e0;
+    --color-ink: #292524;
+    --color-muted: #625955;
+    --color-line: #dccfbd;
+    --color-control: #8a7c70;
+    --color-action: #632d3c;
+    --color-action-hover: #3f1c27;
+    --color-on-action: #faf7f2;
+    --color-accent: #d8a7a7;
+    --color-ornament: #c6a46c;
+    --color-deep: #3f1c27;
+    --color-on-deep: #faf3e8;
+
+    /* Status colours are the same in every direction. */
+    --color-danger: #9b2323;
+    --color-success: #35603f;
+
+    /* --- Type ---------------------------------------------------------------- */
+    --font-*: initial;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-product: 'Playfair Display', Georgia, serif;
+    --font-sans: 'Manrope', system-ui, sans-serif;
+    --font-script: 'Allura', cursive;
+
+    /* Fluid sizes use container units, so a component fits its place, not the screen. */
+    --text-*: initial;
+    --text-label: 0.8125rem;
+    --text-label--line-height: 1.5;
+    --text-small: 0.9375rem;
+    --text-small--line-height: 1.6;
+    --text-body: 1.0625rem;
+    --text-body--line-height: 1.7;
+    --text-lede: clamp(1.1875rem, 1.05rem + 0.6cqi, 1.5rem);
+    --text-lede--line-height: 1.5;
+    --text-heading: clamp(1.375rem, 1.2rem + 0.7cqi, 1.875rem);
+    --text-heading--line-height: 1.2;
+    --text-title: clamp(2.125rem, 1.5rem + 2.8cqi, 4rem);
+    --text-title--line-height: 1.06;
+    --text-display: clamp(2.625rem, 1.2rem + 5cqi, 6.25rem);
+    --text-display--line-height: 1;
+
+    /* --- Space and layout ------------------------------------------------------- */
+    --spacing-section: clamp(4rem, 2.5rem + 6cqi, 8.5rem);
+    --spacing-gutter: clamp(1.25rem, 5cqi, 5rem);
+    --container-page: 90rem;
+    --container-prose: 38rem;
+
+    /* --- Borders, radius, shadow -------------------------------------------------- */
+    --radius-*: initial;
+    --radius-control: 0px;
+    --radius-card: 0px;
+    --radius-panel: 0px;
+    --radius-round: 999px;
+    --shadow-*: initial;
+    --shadow-raised: 0 1px 2px rgb(63 28 39 / 0.06), 0 12px 32px -12px rgb(63 28 39 / 0.18);
+    --shadow-panel: 0 24px 80px -16px rgb(41 28 30 / 0.35);
+
+    /* --- Motion --------------------------------------------------------------------- */
+    --ease-silk: cubic-bezier(0.22, 0.8, 0.24, 1);
+    --ease-draw: cubic-bezier(0.7, 0, 0.2, 1);
+    --duration-quick: 200ms;
+    --duration-calm: 550ms;
+    --duration-slow: 1200ms;
+
+    /* --- Breakpoints: 320 and 375 are the base layout ---------------------------------- */
+    --breakpoint-*: initial;
+    --breakpoint-sm: 40rem;
+    --breakpoint-md: 48rem;
+    --breakpoint-lg: 64rem;
+    --breakpoint-xl: 80rem;
+    --breakpoint-2xl: 96rem;
+
+    /* --- Accessibility -------------------------------------------------------------------- */
+    --focus-width: 2px;
+    --focus-offset: 3px;
+    --target-size: 2.75rem;
+}
+
+/* The showcase sets data-state to display a state that normally needs a mouse. */
+@custom-variant hovered {
+    &[data-state='hover'] {
+        @slot;
+    }
+    @media (hover: hover) {
+        &:not(:disabled, [aria-disabled='true']):hover {
+            @slot;
+        }
+    }
+}
+@custom-variant pressed {
+    &:not(:disabled, [aria-disabled='true']):active,
+    &[data-state='active'] {
+        @slot;
+    }
+}
+@custom-variant card-active {
+    &[data-state='hover'],
+    &:focus-within {
+        @slot;
+    }
+    @media (hover: hover) {
+        &:hover {
+            @slot;
+        }
+    }
+}

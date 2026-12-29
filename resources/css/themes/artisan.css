@@ -1,0 +1,32 @@
+/* C. Contemporary Artisan: a maker's table. Sage, charcoal, paper grain, brush marks. */
+[data-direction='artisan'] {
+    --color-page: #f7f3ea;
+    --color-surface: #fdfbf5;
+    --color-tint: #dfe4d9;
+    --color-ink: #292524;
+    --color-muted: #5a5750;
+    --color-line: #cfcdbd;
+    --color-control: #7c7f72;
+    --color-action: #3f4a3b;
+    --color-action-hover: #292524;
+    --color-on-action: #f7f3ea;
+    --color-accent: #a8b5a2;
+    --color-ornament: #a8b5a2;
+    --color-deep: #3f4a3b;
+    --color-on-deep: #f7f3ea;
+
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-product: 'Fraunces', Georgia, serif;
+    --font-sans: 'DM Sans', system-ui, sans-serif;
+    --display-weight: 340;
+    --display-tracking: -0.035em;
+    --text-title: clamp(2.125rem, 1.5rem + 3cqi, 4.25rem);
+    --text-display: clamp(2.75rem, 1.1rem + 5cqi, 6.25rem);
+    --text-display--line-height: 0.94;
+
+    /* Slightly uneven corners, as if cut by hand. */
+    --radius-control: 0.5rem 0.25rem 0.625rem 0.3125rem;
+    --radius-card: 0.25rem;
+    --radius-panel: 0.375rem;
+    --shadow-raised: 0 2px 0 rgb(41 37 36 / 0.08), 0 14px 28px -14px rgb(41 37 36 / 0.25);
+}

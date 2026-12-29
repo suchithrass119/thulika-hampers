@@ -84,6 +84,16 @@ composer security
 
 This audits Composer and npm packages, which needs internet access, and runs the security tests.
 
+### Design review
+
+With the site running, open `/dev/design-system`. It exists only when `APP_ENV` is `local` or `testing`.
+
+| Command | Purpose |
+| --- | --- |
+| `node scripts/verify-design.mjs http://127.0.0.1:8000` | Browser checks at seven widths. Needs Google Chrome. Screenshots go to `.tools/design-review`. |
+| `composer images` | Prepares photographs after one is replaced. `setup.sh` also runs it. |
+| `npm run icons` | Rebuilds the icon file after changing the list in `scripts/build-icons.mjs` |
+
 ## PHP version policy
 
 - `composer.json` sets the Composer platform to PHP 8.2.37, so the lock file only contains packages that support it.
@@ -110,15 +120,29 @@ This audits Composer and npm packages, which needs internet access, and runs the
 | `laravel-vite-plugin` | 2.1.0 | Build | MIT |
 | `tailwindcss`, `@tailwindcss/vite` | 4.3.5 | Styling | MIT |
 
+### Installed in M002
+
+All are build-time packages; the results are served from our own site.
+
+| Package | Version | Purpose | License |
+| --- | --- | --- | --- |
+| `@alpinejs/csp` | 3.17.6 | Small interactions, in the build that needs no `unsafe-eval` | MIT |
+| `gsap` | 3.15.1 | Animation | **Not open source, see below** |
+| `lucide-static` | 1.95.0 | Icons | ISC |
+| `axe-core` | 4.14.1 | Accessibility checks, never shipped | MPL-2.0 |
+| `@fontsource-variable/playfair-display` | 5.3.1 | Font | OFL-1.1 |
+| `@fontsource-variable/cormorant-garamond` | 5.3.1 | Font | OFL-1.1 |
+| `@fontsource-variable/fraunces` | 5.3.2 | Font | OFL-1.1 |
+| `@fontsource-variable/manrope` | 5.3.2 | Font | OFL-1.1 |
+| `@fontsource-variable/dm-sans` | 5.3.1 | Font | OFL-1.1 |
+| `@fontsource/allura` | 5.3.1 | Font | OFL-1.1 |
+
+Fonts that only the rejected directions use are removed once a direction is chosen.
+
 ### Planned, resolved together against PHP 8.2.37 but not installed
 
 | Package | Version | Milestone | License |
 | --- | --- | --- | --- |
-| `@alpinejs/csp` | 3.17.6 | M002 | MIT |
-| `gsap` | 3.15.1 | M002 | **Not open source, see below** |
-| `lucide-static` | 1.96.0 | M002 | ISC |
-| `@fontsource-variable/cormorant-garamond` | 6.0.1 | M002 | OFL-1.1 |
-| `@fontsource-variable/manrope` | 6.0.0 | M002 | OFL-1.1 |
 | `laravel/fortify` | 1.45.0 | M005 | MIT |
 | `intervention/image` | 3.11.10 | M006 | MIT |
 

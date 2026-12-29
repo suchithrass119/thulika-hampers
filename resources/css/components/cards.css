@@ -1,0 +1,445 @@
+@layer components {
+    .photo {
+        @apply relative block overflow-hidden bg-tint;
+
+        img {
+            @apply size-full object-cover;
+        }
+    }
+
+    /* --- Price and badges ---------------------------------------------------- */
+
+    .price {
+        @apply inline-flex flex-wrap items-baseline gap-x-2.5 font-semibold tabular-nums;
+
+        s {
+            @apply font-normal text-muted;
+        }
+    }
+
+    .badge {
+        @apply relative inline-flex items-center px-3 py-1 text-label font-semibold;
+        background: var(--color-surface);
+        color: var(--color-action);
+    }
+
+    .badge--strong {
+        background: var(--color-action);
+        color: var(--color-on-action);
+    }
+
+    .badge--quiet {
+        background: var(--color-tint);
+        color: var(--color-ink);
+    }
+
+    /* A: a small engraved label. */
+    [data-direction='timeless'] .badge {
+        box-shadow: inset 0 0 0 1px var(--color-ornament);
+    }
+
+    /* B: the end of a satin ribbon. */
+    [data-direction='romantic'] .badge {
+        padding-right: 1.375rem;
+        clip-path: polygon(0 0, 100% 0, calc(100% - 0.6rem) 50%, 100% 100%, 0 100%);
+    }
+
+    [data-direction='romantic'] .badge:not(.badge--strong, .badge--quiet) {
+        background: var(--color-accent);
+        color: var(--color-ink);
+    }
+
+    /* C: a swing tag with a punched hole. */
+    [data-direction='artisan'] .badge {
+        padding-left: 1.625rem;
+        clip-path: polygon(0.6rem 0, 100% 0, 100% 100%, 0.6rem 100%, 0 50%);
+
+        &::before {
+            content: '';
+            position: absolute;
+            left: 0.75rem;
+            width: 0.375rem;
+            height: 0.375rem;
+            border-radius: 50%;
+            background: currentColor;
+            opacity: 0.55;
+        }
+    }
+
+    /* --- Product card: one markup, three characters ------------------------------- */
+
+    .product-card {
+        @apply relative flex flex-col;
+    }
+
+    .product-card__media {
+        position: relative;
+
+        .photo {
+            aspect-ratio: 4 / 5;
+        }
+
+        .photo img {
+            transition:
+                transform 1.6s var(--ease-silk),
+                opacity var(--duration-calm) var(--ease-silk);
+        }
+    }
+
+    .product-card__detail {
+        position: absolute;
+        inset: 0;
+        height: 100%;
+
+        img {
+            transform: scale(1.08);
+        }
+
+        &.photo {
+            @apply bg-transparent;
+            aspect-ratio: auto;
+            opacity: 0;
+            transition: opacity var(--duration-calm) var(--ease-silk);
+        }
+    }
+
+    .product-card__badge {
+        position: absolute;
+        top: 0.875rem;
+        left: 0.875rem;
+    }
+
+    .product-card__wish {
+        @apply absolute bg-surface text-action;
+        top: 0.625rem;
+        right: 0.625rem;
+
+        @variant hovered {
+            background: var(--color-tint);
+        }
+    }
+
+    .product-card__body {
+        @apply grid gap-1.5 pt-5;
+    }
+
+    .product-card__name {
+        @apply font-product text-heading;
+        font-size: 1.3125rem;
+        font-weight: var(--display-weight);
+        letter-spacing: -0.01em;
+
+        /* The whole photograph and title open the product. */
+        a::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+        }
+
+        a:focus-visible {
+            outline: none;
+
+            &::after {
+                outline: var(--focus-width) solid var(--color-action);
+                outline-offset: var(--focus-offset);
+            }
+        }
+    }
+
+    .product-card__wish,
+    .product-card__action {
+        z-index: 1;
+    }
+
+    .product-card__action {
+        @apply relative mt-auto pt-4;
+    }
+
+    .product-card:has(.product-card__action :disabled) .photo img {
+        filter: saturate(0.45);
+    }
+
+    .product-card {
+        @variant card-active {
+            .product-card__detail.photo {
+                opacity: 1;
+
+                img {
+                    transform: none;
+                }
+            }
+        }
+    }
+
+    /* A: a printed plate. A gold line is drawn inside the photograph. */
+    [data-direction='timeless'] .product-card {
+        @apply border border-line bg-surface p-3 pb-5;
+
+        .product-card__body {
+            @apply px-2;
+        }
+
+        .product-card__action {
+            @apply px-2;
+        }
+
+        .product-card__media::after {
+            content: '';
+            position: absolute;
+            inset: 0.75rem;
+            border: 1px solid var(--color-ornament);
+            clip-path: inset(0 100% 100% 0);
+            transition: clip-path var(--duration-slow) var(--ease-silk);
+            pointer-events: none;
+        }
+
+        @variant card-active {
+            .product-card__media::after {
+                clip-path: inset(0);
+            }
+        }
+    }
+
+    [data-direction='timeless'] .product-card__badge {
+        top: 0;
+        left: 0;
+    }
+
+    /* B: an arched window. A satin band slides across the sill. */
+    [data-direction='romantic'] .product-card {
+        @apply text-center;
+
+        .photo {
+            aspect-ratio: 5 / 6;
+            border-radius: 50% 50% var(--radius-card) var(--radius-card) / 41.67% 41.67% var(--radius-card) var(--radius-card);
+        }
+
+        .product-card__media::after {
+            content: '';
+            position: absolute;
+            inset: auto 0 1.5rem;
+            height: 0.75rem;
+            background: linear-gradient(var(--color-action), color-mix(in srgb, var(--color-action) 72%, white) 45%, var(--color-action));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform var(--duration-slow) var(--ease-silk);
+            pointer-events: none;
+        }
+
+        .product-card__body {
+            justify-items: center;
+        }
+
+        @variant card-active {
+            .product-card__media::after {
+                transform: scaleX(1);
+            }
+        }
+    }
+
+    [data-direction='romantic'] .product-card__badge {
+        top: auto;
+        bottom: 3.25rem;
+        left: 0;
+    }
+
+    [data-direction='romantic'] .product-card__wish {
+        top: auto;
+        bottom: 3.125rem;
+    }
+
+    /* C: a photograph laid on coloured paper. The paper slips out behind it. */
+    [data-direction='artisan'] .product-card {
+        .product-card__media {
+            isolation: isolate;
+            margin: 0 0.75rem 0.75rem 0;
+        }
+
+        .product-card__media::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background: var(--color-accent);
+            transform: translate(0.75rem, 0.75rem);
+            clip-path: polygon(0 1%, 98% 0, 100% 97%, 62% 99%, 30% 98%, 1% 100%);
+            transition: transform var(--duration-calm) var(--ease-silk);
+        }
+
+        .photo {
+            aspect-ratio: 1;
+        }
+
+        @variant card-active {
+            .product-card__media::before {
+                transform: translate(0.75rem, 0.75rem) rotate(2.2deg);
+            }
+        }
+    }
+
+    [data-direction='artisan'] .product-card__badge {
+        top: 1rem;
+        left: -0.375rem;
+    }
+
+    /* --- Occasion card --------------------------------------------------------------- */
+
+    .occasion-card {
+        @apply relative block;
+
+        .photo img {
+            transition: transform 1.8s var(--ease-silk);
+        }
+
+        @variant card-active {
+            .photo img {
+                transform: scale(1.05);
+            }
+        }
+    }
+
+    .occasion-card__name {
+        @apply block font-display text-heading;
+        font-weight: var(--display-weight);
+    }
+
+    /* A: a full plate with the title set into it. */
+    [data-direction='timeless'] .occasion-card {
+        @apply text-on-deep;
+
+        .photo {
+            aspect-ratio: 3 / 4;
+
+            &::after {
+                content: '';
+                position: absolute;
+                inset: 35% 0 0;
+                background: linear-gradient(transparent, rgb(41 18 26 / 0.88));
+            }
+        }
+
+        .occasion-card__text {
+            @apply absolute inset-x-5 bottom-5 border-t pt-4;
+            border-color: var(--color-ornament);
+        }
+    }
+
+    /* B: an oval keepsake with a handwritten line. */
+    [data-direction='romantic'] .occasion-card {
+        @apply text-center;
+
+        .photo {
+            aspect-ratio: 4 / 5;
+            border-radius: 50%;
+        }
+
+        .occasion-card__frame {
+            @apply relative block p-2.5;
+
+            &::after {
+                content: '';
+                position: absolute;
+                inset: 0;
+                border: 1px solid var(--color-ornament);
+                border-radius: 50%;
+                transition: transform var(--duration-calm) var(--ease-silk);
+            }
+        }
+
+        .occasion-card__text {
+            @apply block pt-5;
+        }
+
+        .occasion-card__line {
+            @apply font-script text-action;
+            font-size: 1.625rem;
+            line-height: 1.2;
+        }
+
+        @variant card-active {
+            .occasion-card__frame::after {
+                transform: rotate(8deg);
+            }
+        }
+    }
+
+    /* C: a cropped print with its caption painted over the corner. */
+    [data-direction='artisan'] .occasion-card {
+        .photo {
+            aspect-ratio: 4 / 5;
+        }
+
+        .occasion-card__text {
+            @apply relative block bg-page;
+            width: 86%;
+            margin-top: -2.25rem;
+            padding: 0.875rem 1rem 0 0;
+            clip-path: polygon(0 6%, 38% 0, 71% 5%, 100% 1%, 98% 100%, 0 100%);
+        }
+    }
+
+    .card-grid {
+        @apply grid gap-x-6 gap-y-12;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr));
+    }
+
+    /* Two small cards side by side on phones. */
+    .card-grid--occasions {
+        @apply gap-x-4 gap-y-8;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @container stage (min-width: 56rem) {
+        .card-grid--occasions {
+            @apply gap-x-7;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+
+        .card-grid--occasions .occasion-card__name {
+            font-size: clamp(1.25rem, 2.2cqi, 1.875rem);
+        }
+
+        [data-direction='artisan'] .card-grid--occasions > :nth-child(even) {
+            margin-top: 3.5rem;
+        }
+    }
+
+    @container stage (max-width: 40rem) {
+        [data-direction='timeless'] .occasion-card .photo::after {
+            inset-block-start: 10%;
+            background: linear-gradient(transparent, rgb(41 18 26 / 0.86) 55%);
+        }
+
+        [data-direction='timeless'] .occasion-card__text {
+            @apply inset-x-2.5 bottom-3 pt-2.5;
+        }
+
+        .occasion-card__name {
+            font-size: clamp(1rem, 4.7cqi, 1.5rem);
+        }
+
+        .occasion-card__line {
+            @apply block text-label;
+            line-height: 1.35;
+        }
+
+        [data-direction='romantic'] .occasion-card__line {
+            font-size: 1.375rem;
+        }
+    }
+
+    /* The narrowest phones: one wide card per row, so long names fit. */
+    @container stage (max-width: 21rem) {
+        .card-grid--occasions {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        [data-direction] .card-grid--occasions .photo {
+            aspect-ratio: 4 / 3;
+        }
+
+        .card-grid--occasions .occasion-card__name {
+            font-size: 1.375rem;
+        }
+    }
+}

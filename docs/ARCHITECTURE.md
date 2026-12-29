@@ -145,14 +145,17 @@ The project sits in `/var/www/html`, which Apache serves. By default the project
 
 The storefront should read as a luxury editorial publication that happens to sell gifts.
 
-### Visual rules
+### Design system
 
-- Ivory is the page, charcoal is the text, burgundy is the single strong action colour. Champagne gold is for hairlines and ornament.
-- Champagne gold, dusty rose and sage are too light for body text on ivory, so they are not used for it.
-- Cormorant Garamond for display, Manrope for everything else, both self-hosted.
-- Square or 2px corners, hairline rules, generous white space.
-- Asymmetric compositions: offset images, overlapping captions, columns of unequal width. No two consecutive homepage sections share a layout.
-- Product grids are interrupted by editorial tiles.
+Three directions are under review; one is chosen at the end of M002. This section is completed then.
+
+- `resources/css/tokens.css` names every token. `themes/*.css` gives each direction its values under `[data-direction]`. Components use token names only, never a colour value.
+- Component styles are in `resources/css/components`, Blade components in `resources/views/components/ui`.
+- Layout and fluid type follow the width of the surrounding `.stage`, not the screen, so a component behaves the same in a page, a panel or a preview.
+- Decorative golds, roses and sages are never used for text. A test checks the contrast of every text pairing.
+- States can be displayed with `data-state="hover"`, `focus` or `active`, which only the showcase uses.
+- The showcase is the `DesignSystem` module. It is not registered outside `local` and `testing`, and a middleware refuses it there even if a route cache is copied over.
+- `public/brand` holds the logo concepts, built by `scripts/brand/build-logos.py`. That script needs Python with `fonttools` and `brotli`; the site does not.
 
 ### Signature moments
 
@@ -180,7 +183,7 @@ Designed separately, not shrunk: portrait hero crops, thumb-reachable bag and fi
 
 ### Placeholder images
 
-Original artwork generated for this project, stored in one folder with a manifest of name, size and purpose. Replacing a file with the same name replaces it on the site. No third-party product photography is used.
+Public-domain (CC0) photographs in `resources/images/storefront`, listed in `IMAGE-CREDITS.md`. They do not show our products. Saving a new JPEG under the same name and running `composer images` replaces it on the site.
 
 ### Blade components
 

@@ -1,0 +1,124 @@
+@layer components {
+    /* --- The ribbon ------------------------------------------------------------ */
+
+    .ribbon {
+        @apply pointer-events-none block w-full;
+        height: auto;
+    }
+
+    .ribbon__front {
+        fill: var(--ribbon-front, var(--color-action));
+    }
+
+    .ribbon__back {
+        fill: var(--ribbon-back, color-mix(in srgb, var(--color-action) 62%, black));
+    }
+
+    .ribbon__reveal {
+        fill: none;
+        stroke: #fff;
+        stroke-width: 150;
+        stroke-dasharray: 1;
+        stroke-dashoffset: 0;
+    }
+
+    .ribbon--soft {
+        --ribbon-front: var(--color-accent);
+        --ribbon-back: color-mix(in srgb, var(--color-accent) 72%, var(--color-action));
+    }
+
+    /* --- Brand dividers ----------------------------------------------------------- */
+
+    .divider {
+        @apply mx-auto block text-ornament;
+        width: min(100%, 20rem);
+        height: auto;
+    }
+
+    .divider--rose .divider__heart {
+        fill: var(--color-action);
+    }
+
+    .site-footer .divider__heart {
+        fill: var(--color-accent);
+    }
+
+    /* --- Handwritten gift note ------------------------------------------------------- */
+
+    .gift-note {
+        @apply relative bg-surface text-ink;
+        padding: 1.5rem 1.75rem;
+        box-shadow: var(--shadow-raised);
+        rotate: -2.5deg;
+    }
+
+    .script {
+        @apply font-script text-action;
+        font-size: clamp(1.875rem, 1.5rem + 1.6cqi, 2.875rem);
+        line-height: 1.15;
+    }
+
+    /* --- Gift box: flat drawing, opened by GSAP ------------------------------------------ */
+
+    .gift-box {
+        @apply mx-auto block w-full;
+        max-width: 26rem;
+        overflow: visible;
+
+        .gift-box__base {
+            fill: var(--color-action);
+        }
+
+        .gift-box__side {
+            fill: color-mix(in srgb, var(--color-action) 84%, black);
+        }
+
+        .gift-box__inside {
+            fill: color-mix(in srgb, var(--color-action) 55%, black);
+        }
+
+        .gift-box__band {
+            fill: var(--gift-band, var(--color-ornament));
+        }
+
+        .gift-box__band-shade {
+            fill: color-mix(in srgb, var(--gift-band, var(--color-ornament)) 78%, black);
+        }
+
+        .gift-box__paper {
+            fill: var(--color-tint);
+        }
+
+        .gift-box__card {
+            fill: var(--color-surface);
+            stroke: var(--color-line);
+        }
+
+        .gift-box__text {
+            fill: var(--color-action);
+            font-family: var(--font-script);
+            font-size: 30px;
+        }
+
+        .gift-box__petal {
+            fill: var(--color-accent);
+        }
+
+        .gift-box__petal--deep {
+            fill: color-mix(in srgb, var(--color-accent) 60%, var(--color-action));
+        }
+
+        .gift-box__leaf {
+            fill: #7d8b75;
+        }
+
+        .gift-box__shadow {
+            fill: var(--color-ink);
+            opacity: 0.12;
+        }
+    }
+
+    [data-direction='artisan'] .gift-box {
+        --gift-band: #e3d6b8;
+    }
+}

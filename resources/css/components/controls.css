@@ -1,0 +1,358 @@
+@layer components {
+    /* --- Buttons ---------------------------------------------------------- */
+
+    .btn {
+        @apply relative isolate inline-flex items-center justify-center gap-3 overflow-hidden rounded-control px-7 text-small font-semibold whitespace-nowrap no-underline;
+        min-height: 3.25rem;
+        border: 1px solid var(--btn-line, var(--btn-fill));
+        background: var(--btn-fill);
+        color: var(--btn-ink);
+        transition:
+            color var(--duration-calm) var(--ease-silk),
+            border-color var(--duration-calm) var(--ease-silk),
+            transform var(--duration-quick) var(--ease-silk);
+
+        /* The hover colour is drawn across, like a ribbon being pulled. */
+        &::before {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            z-index: -1;
+            background: var(--btn-fill-hover);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform var(--duration-calm) var(--ease-silk);
+        }
+
+        @variant hovered {
+            color: var(--btn-ink-hover);
+            border-color: var(--btn-fill-hover);
+
+            &::before {
+                transform: scaleX(1);
+                transform-origin: left;
+            }
+        }
+
+        @variant pressed {
+            transform: translateY(1px) scale(0.985);
+        }
+
+        &:disabled,
+        &[aria-disabled='true']:not([aria-busy='true']) {
+            border-color: var(--color-line);
+            background: var(--color-tint);
+            color: var(--color-muted);
+        }
+    }
+
+    .btn--primary {
+        --btn-fill: var(--color-action);
+        --btn-ink: var(--color-on-action);
+        --btn-fill-hover: var(--color-action-hover);
+        --btn-ink-hover: var(--color-on-action);
+    }
+
+    .btn--secondary {
+        --btn-fill: transparent;
+        --btn-line: var(--color-action);
+        --btn-ink: var(--color-action);
+        --btn-fill-hover: var(--color-action);
+        --btn-ink-hover: var(--color-on-action);
+    }
+
+    /* For photographs and deep backgrounds. */
+    .btn--light {
+        --btn-fill: var(--color-on-deep);
+        --btn-ink: var(--color-deep);
+        --btn-fill-hover: var(--color-accent);
+        --btn-ink-hover: var(--color-ink);
+    }
+
+    .btn--small {
+        @apply px-5;
+        min-height: var(--target-size);
+    }
+
+    .btn--wide {
+        width: 100%;
+    }
+
+    [data-direction='artisan'] .btn::before {
+        /* A rough leading edge, as if painted over. */
+        inset: -1px -8% -1px -1px;
+        clip-path: polygon(0 0, 97% 0, 95% 14%, 98% 27%, 94% 41%, 99% 55%, 95% 70%, 98% 84%, 94% 100%, 0 100%);
+    }
+
+    .spinner {
+        @apply size-4 shrink-0 rounded-round;
+        border: 2px solid currentColor;
+        border-right-color: transparent;
+        animation: spin 0.8s linear infinite;
+    }
+
+    [data-state='focus'] {
+        outline: var(--focus-width) solid currentColor;
+        outline-offset: var(--focus-offset);
+    }
+
+    .btn:focus-visible,
+    .btn[data-state='focus'] {
+        outline-color: var(--color-action);
+    }
+
+    .on-deep .btn:focus-visible {
+        outline-color: var(--color-on-deep);
+    }
+
+    .icon-btn {
+        @apply relative inline-grid shrink-0 place-items-center rounded-round;
+        width: var(--target-size);
+        height: var(--target-size);
+        transition:
+            background-color var(--duration-quick),
+            color var(--duration-quick);
+
+        @variant hovered {
+            background-color: color-mix(in srgb, currentColor 11%, transparent);
+        }
+
+        &:disabled {
+            opacity: 0.4;
+        }
+    }
+
+    .icon-btn__count {
+        @apply absolute top-0.5 right-0 grid place-items-center rounded-round bg-action text-on-action;
+        min-width: 1.125rem;
+        height: 1.125rem;
+        padding-inline: 0.25rem;
+        font-size: 0.6875rem;
+        font-weight: 700;
+        line-height: 1;
+    }
+
+    /* --- Links --------------------------------------------------------------- */
+
+    .text-link {
+        @apply inline-flex items-center gap-2 py-1 font-semibold;
+        background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+        transition: background-size var(--duration-calm) var(--ease-silk);
+
+        svg {
+            transition: transform var(--duration-calm) var(--ease-silk);
+        }
+
+        @variant hovered {
+            background-position: 100% 100%;
+            background-size: 0 1px;
+
+            svg {
+                transform: translateX(0.3rem);
+            }
+        }
+
+        @variant pressed {
+            opacity: 0.7;
+        }
+    }
+
+    /* --- Fields ------------------------------------------------------------------ */
+
+    .field {
+        @apply grid gap-2;
+    }
+
+    .field__label {
+        @apply text-small font-semibold;
+    }
+
+    .field__help {
+        @apply text-label text-muted;
+    }
+
+    .field__error {
+        @apply flex items-start gap-1.5 text-label font-semibold text-danger;
+    }
+
+    .control {
+        @apply w-full rounded-control border border-control bg-surface px-4 text-body text-ink;
+        min-height: 3.25rem;
+        transition:
+            border-color var(--duration-quick),
+            box-shadow var(--duration-quick);
+
+        &::placeholder {
+            color: var(--color-muted);
+            opacity: 1;
+        }
+
+        @variant hovered {
+            border-color: var(--color-ink);
+        }
+
+        &:focus-visible,
+        &[data-state='focus'] {
+            border-color: var(--color-action);
+            outline: none;
+            box-shadow: 0 0 0 2px var(--color-action);
+        }
+
+        &:disabled {
+            @apply border-line bg-tint text-muted;
+        }
+
+        &[aria-invalid='true'] {
+            border-color: var(--color-danger);
+            box-shadow: 0 0 0 1px var(--color-danger);
+        }
+    }
+
+    textarea.control {
+        @apply py-3;
+        min-height: 7.5rem;
+        resize: vertical;
+    }
+
+    [data-direction='romantic'] textarea.control {
+        border-radius: 1.5rem;
+    }
+
+    [data-direction='romantic'] .control {
+        @apply px-6;
+    }
+
+    /* Timeless fields are a ruled line, like a form printed on good paper. */
+    [data-direction='timeless'] .control:not(textarea, .search__input) {
+        @apply border-0 border-b bg-transparent px-0;
+        border-color: var(--color-control);
+
+        &:focus-visible,
+        &[data-state='focus'] {
+            box-shadow: 0 2px 0 var(--color-action);
+        }
+
+        &:disabled {
+            border-style: dashed;
+        }
+
+        &[aria-invalid='true'] {
+            border-color: var(--color-danger);
+            box-shadow: 0 1px 0 var(--color-danger);
+        }
+    }
+
+    .select {
+        @apply relative;
+
+        select {
+            appearance: none;
+            padding-right: 3rem;
+        }
+
+        svg {
+            @apply pointer-events-none absolute;
+            top: calc(50% - 0.625rem);
+            right: 1rem;
+        }
+    }
+
+    /* --- Search --------------------------------------------------------------------- */
+
+    .search {
+        @apply relative flex;
+
+        > svg {
+            @apply pointer-events-none absolute text-muted;
+            top: calc(50% - 0.625rem);
+            left: 1.125rem;
+        }
+    }
+
+    .search__input {
+        padding-inline: 3.125rem 3.5rem !important;
+
+        &::-webkit-search-cancel-button {
+            display: none;
+        }
+    }
+
+    .search__clear {
+        position: absolute;
+        top: calc(50% - var(--target-size) / 2);
+        right: 0.25rem;
+    }
+
+    /* --- Quantity ---------------------------------------------------------------------- */
+
+    .quantity {
+        @apply inline-flex items-center rounded-control border border-control bg-surface;
+
+        output,
+        .quantity__value {
+            @apply text-center font-semibold tabular-nums;
+            min-width: 2.25rem;
+        }
+    }
+
+    /* --- Wishlist ------------------------------------------------------------------------- */
+
+    .wish {
+        svg {
+            transition:
+                fill var(--duration-quick),
+                transform var(--duration-calm) var(--ease-silk);
+        }
+
+        &[aria-pressed='true'] svg {
+            fill: currentColor;
+            transform: scale(1.1);
+        }
+
+        @variant pressed {
+            svg {
+                transform: scale(0.8);
+            }
+        }
+    }
+
+    /* --- Accordion ---------------------------------------------------------------------------- */
+
+    .accordion {
+        @apply border-t border-line;
+
+        details {
+            @apply border-b border-line;
+            interpolate-size: allow-keywords;
+        }
+
+        details::details-content {
+            height: 0;
+            overflow: clip;
+            transition:
+                height var(--duration-calm) var(--ease-silk),
+                content-visibility var(--duration-calm) allow-discrete;
+        }
+
+        details[open]::details-content {
+            height: auto;
+        }
+
+        summary {
+            @apply flex items-center justify-between gap-6 py-5 font-product text-lede;
+            list-style: none;
+
+            &::-webkit-details-marker {
+                display: none;
+            }
+
+            svg {
+                transition: transform var(--duration-calm) var(--ease-silk);
+            }
+        }
+
+        details[open] summary svg {
+            transform: rotate(45deg);
+        }
+    }
+}

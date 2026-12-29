@@ -20,7 +20,7 @@ Laravel 12, Git, Vite, Tailwind, module structure, `setup.sh`, `.env.example`, R
 
 ## M002: Premium brand design system
 
-Colours, type, spacing, core `ui` components, storefront layout, ribbon, image reveal, product hover, placeholder artwork.
+Three visual directions and three provisional logos to choose from. Colours, type, spacing, core `ui` components, ribbon, image reveal, product hover, placeholder photographs.
 
 - A local-only style page shows every component and state.
 - Text meets AA contrast. Every control works by keyboard with visible focus.

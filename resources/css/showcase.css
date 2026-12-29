@@ -1,0 +1,171 @@
+/* Only for the design showcase page. The shop never loads this file. */
+@reference './app.css';
+
+.showcase-bar {
+    @apply sticky top-0 z-30 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 bg-ink px-4 py-2 font-sans text-small text-page;
+
+    nav {
+        @apply flex gap-1;
+    }
+
+    a {
+        @apply inline-flex items-center px-3 font-semibold;
+        min-height: var(--target-size);
+
+        &:hover {
+            text-decoration: underline;
+            text-underline-offset: 0.3em;
+        }
+
+        &[aria-current] {
+            background: var(--color-page);
+            color: var(--color-ink);
+        }
+    }
+
+    .direction-name {
+        display: none;
+    }
+}
+
+@media (min-width: 64rem) {
+    .showcase-bar .direction-name {
+        display: inline;
+    }
+}
+
+.showcase-section {
+    @apply wrap;
+    padding-block: var(--spacing-section);
+
+    > header {
+        @apply mb-10 grid gap-3 border-t border-line pt-6;
+
+        p {
+            @apply max-w-prose text-muted;
+        }
+    }
+}
+
+.showcase-title {
+    @apply text-title;
+}
+
+.showcase-group {
+    @apply grid gap-5;
+
+    & + & {
+        margin-top: 3.5rem;
+    }
+
+    > h3 {
+        @apply text-heading;
+    }
+}
+
+/* Components shown in every state, each with its name beneath. */
+.state-grid {
+    @apply grid gap-x-6 gap-y-8;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 11.5rem), 1fr));
+
+    figure {
+        @apply grid content-start justify-items-start gap-2.5;
+    }
+
+    figcaption {
+        @apply text-label text-muted;
+    }
+}
+
+.concepts {
+    @apply grid gap-6;
+}
+
+@container stage (min-width: 56rem) {
+    .concepts {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.concept {
+    @apply p-8;
+}
+
+.logo-panel {
+    @apply grid place-items-center gap-6 p-6;
+    min-height: 13rem;
+}
+
+.logo-panel--light {
+    background: #fffdf9;
+    box-shadow: inset 0 0 0 1px var(--color-line);
+}
+
+.logo-panel--dark {
+    background: #3f1c27;
+}
+
+.logo-row {
+    @apply flex items-center justify-center gap-5;
+}
+
+.swatches {
+    @apply grid gap-4;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
+
+    li {
+        @apply grid gap-1 text-label;
+    }
+
+    .swatch {
+        @apply rounded-card;
+        height: 5.5rem;
+        box-shadow: inset 0 0 0 1px rgb(41 37 36 / 0.12);
+    }
+}
+
+.type-row {
+    @apply grid gap-2 border-b border-line py-6;
+
+    > span {
+        @apply text-label text-muted;
+    }
+}
+
+@container stage (min-width: 48rem) {
+    .type-row {
+        grid-template-columns: 11rem minmax(0, 1fr);
+        align-items: baseline;
+    }
+}
+
+.token-bar {
+    @apply bg-action;
+    height: 0.75rem;
+}
+
+/* A phone-sized stage. Layouts follow container width, so this is the real mobile layout. */
+.phones {
+    @apply flex gap-8 overflow-x-auto py-4;
+    scrollbar-width: thin;
+}
+
+.phone {
+    @apply shrink-0 overflow-hidden;
+    width: 24.375rem;
+    max-width: calc(100vw - 2 * var(--spacing-gutter));
+    border: 0.625rem solid #292524;
+    border-radius: 2.25rem;
+
+    .stage {
+        height: 46rem;
+        overflow-y: auto;
+        scrollbar-width: none;
+    }
+}
+
+.ornament-box {
+    @apply grid content-center gap-6 overflow-hidden bg-surface p-6;
+    min-height: 16rem;
+    box-shadow: inset 0 0 0 1px var(--color-line);
+}

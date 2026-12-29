@@ -1,0 +1,27 @@
+/* A. Timeless Luxury: stationery. Square corners, fine gold rules, large Playfair. */
+[data-direction='timeless'] {
+    --color-page: #faf7f2;
+    --color-surface: #fffdf9;
+    --color-tint: #f1e8e0;
+    --color-ink: #292524;
+    --color-muted: #625955;
+    --color-line: #dccfbd;
+    --color-control: #8a7c70;
+    --color-action: #632d3c;
+    --color-action-hover: #3f1c27;
+    --color-on-action: #faf7f2;
+    --color-accent: #d8a7a7;
+    --color-ornament: #c6a46c;
+    --color-deep: #3f1c27;
+    --color-on-deep: #faf3e8;
+
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-product: 'Playfair Display', Georgia, serif;
+    --font-sans: 'Manrope', system-ui, sans-serif;
+    --display-weight: 400;
+    --display-tracking: -0.02em;
+
+    --radius-control: 0px;
+    --radius-card: 0px;
+    --radius-panel: 0px;
+}

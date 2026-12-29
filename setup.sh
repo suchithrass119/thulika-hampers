@@ -128,6 +128,9 @@ fi
 
 # --- Assets and database ----------------------------------------------------
 
+info "Preparing photographs"
+"$PHP_BIN" -d memory_limit=1G scripts/build-images.php
+
 info "Building assets"
 npm run build
 

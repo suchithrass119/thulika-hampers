@@ -4,8 +4,8 @@ Updated at the end of each milestone. Only verified results are listed as passin
 
 | Milestone | State |
 | --- | --- |
-| M001 Project foundation | Complete, awaiting your review |
-| M002 Premium brand design system | Not started, awaiting approval |
+| M001 Project foundation | Complete, approved for local development |
+| M002 Premium brand design system | Built, awaiting your choice of direction and logo |
 | M003 to M012 | Not started |
 
 ## M001: Project foundation (29 December 2026)
@@ -57,8 +57,41 @@ Passed for local development: no open Critical or High finding applies to it. Ni
 
 | Item | Needed by |
 | --- | --- |
-| Logo files, if they exist | M002 |
+| Choice of direction and logo | Before M003 |
 | MySQL databases and user | M005 |
 | `phpinfo.php` and `medigrid_V2.zip` in the Apache web root (SF-011) | As soon as possible |
 | Payment methods and data retention periods | M009 |
 | Supported PHP version, then a supported Laravel version | Before public launch |
+
+## M002: Brand identity and design system (29 December 2026)
+
+### What exists
+
+- Three directions on one set of components: A Timeless Luxury, B Romantic Boutique, C Contemporary Artisan.
+- Three provisional logo concepts as outlined SVG: wordmark, monogram, icon, light, dark and one-colour versions, favicon.
+- Design tokens, self-hosted fonts, 27 Blade components with their states, and the signature animations.
+- The showcase at `/dev/design-system`, for local use only. All products and prices there are samples.
+
+### Verified
+
+| Check | Result |
+| --- | --- |
+| Tests | 36 passed, 676 assertions |
+| Browser checks at 320, 375, 390, 768, 1024, 1440 and 1920px, all directions | 266 of 266 passed |
+| axe-core accessibility rules, WCAG 2.2 AA | No violations |
+| Bag, wishlist, gift box, mobile menu, Escape and focus return | Pass |
+| Reduced motion | Animation code is not loaded with the page |
+| Production build | Pass |
+| Security gate | Passed for local development, see `SECURITY-FINDINGS.md` |
+
+Compressed sizes: styles 12 KB, scripts 26 KB, animation 46 KB loaded separately. Main hero photographs at desktop size: 37 to 70 KB.
+
+### Not verified
+
+- Firefox, Safari, real phones and screen readers.
+- Lighthouse scores and loading speed on a slow connection.
+
+### Decisions
+
+- The two briefs of 29 December disagreed on one theme or three. Three were built; B uses the colours and fonts of the "Romantic Floral Luxury" brief. Its reference image was not received.
+- Photographs are public-domain placeholders, credited in `IMAGE-CREDITS.md`.

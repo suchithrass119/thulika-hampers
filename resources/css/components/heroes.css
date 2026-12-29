@@ -1,0 +1,258 @@
+@layer components {
+    .hero {
+        @apply relative overflow-hidden;
+    }
+
+    .hero__title {
+        @apply font-display text-display;
+        font-weight: var(--display-weight);
+        letter-spacing: var(--display-tracking);
+    }
+
+    .hero__actions {
+        @apply flex flex-wrap items-center gap-x-8 gap-y-4;
+    }
+
+    /* ==== A. Timeless: one photograph, edge to edge ============================= */
+
+    .hero-timeless {
+        @apply flex flex-col bg-deep text-on-deep;
+
+        .hero__photo {
+            @apply absolute inset-0;
+            background: none;
+
+            img {
+                object-position: 78% 50%;
+            }
+
+            &::after {
+                content: '';
+                position: absolute;
+                inset: 0;
+                background:
+                    linear-gradient(to top, rgb(48 16 26 / 0.94) 12%, rgb(48 16 26 / 0.62) 45%, transparent 72%),
+                    linear-gradient(to bottom, rgb(48 16 26 / 0.7), transparent 22%);
+            }
+        }
+
+        .hero__text {
+            @apply wrap relative mt-auto grid gap-6;
+            padding-block: 21rem 3rem;
+        }
+
+        .hero__lede {
+            @apply text-lede;
+            max-width: 27rem;
+        }
+    }
+
+    @container stage (min-width: 56rem) {
+        .hero-timeless {
+            min-height: clamp(40rem, 56cqi, 54rem);
+
+            .hero__photo img {
+                object-position: 50% 50%;
+            }
+
+            .hero__photo::after {
+                background:
+                    linear-gradient(to right, rgb(48 16 26 / 0.86) 8%, rgb(48 16 26 / 0.5) 44%, transparent 68%),
+                    linear-gradient(to bottom, rgb(48 16 26 / 0.55), transparent 24%);
+            }
+
+            .hero__text {
+                gap: 2rem;
+                padding-block: 6rem clamp(3.5rem, 6cqi, 6rem);
+            }
+        }
+    }
+
+    /* ==== B. Romantic: flowers and gifts melt into the paper ====================== */
+
+    .hero-romantic {
+        .hero__layout {
+            @apply wrap relative grid items-center;
+            padding-block: 1.5rem 0;
+        }
+
+        .hero__text {
+            @apply relative z-1 grid justify-items-center gap-5 text-center;
+        }
+
+        .hero__title {
+            @apply text-action;
+        }
+
+        .hero__lede {
+            @apply text-lede text-muted;
+            max-width: 26rem;
+        }
+
+        .hero__actions {
+            justify-content: center;
+        }
+
+        .hero__photo {
+            @apply bg-transparent;
+            margin: -0.5rem calc(var(--spacing-gutter) * -0.7) 0;
+            mix-blend-mode: multiply;
+            mask-image: linear-gradient(to right, transparent, #000 12%, #000 90%, transparent);
+        }
+
+        .ribbon {
+            position: absolute;
+            right: -30%;
+            bottom: -1.5rem;
+            width: 190%;
+            max-width: none;
+        }
+    }
+
+    @container stage (min-width: 56rem) {
+        .hero-romantic {
+            .hero__layout {
+                grid-template-columns: 1.12fr 1fr;
+                gap: 2cqi;
+                padding-block: 0 clamp(5rem, 12.5cqi, 18rem);
+            }
+
+            .hero__photo {
+                order: -1;
+                margin: -7cqi 0 0 -5cqi;
+            }
+
+            .hero__text {
+                gap: 1.75rem;
+                padding-block: 2rem 4rem;
+            }
+
+            .ribbon {
+                right: -4%;
+                bottom: -4.5cqi;
+                width: 108%;
+            }
+        }
+    }
+
+    /* ==== C. Artisan: prints and paper laid out on a table =========================== */
+
+    .hero-artisan {
+        .hero__layout {
+            @apply wrap relative grid;
+            grid-template-columns: repeat(12, minmax(0, 1fr));
+            padding-block: 1rem var(--spacing-section);
+        }
+
+        .hero__sheet {
+            /* The sage paper behind everything. */
+            @apply relative bg-accent;
+            grid-area: 1 / 3 / 3 / 13;
+            margin-right: calc(var(--spacing-gutter) * -1);
+            clip-path: polygon(1% 1%, 40% 0, 100% 2%, 100% 98%, 63% 100%, 22% 98.5%, 0 100%);
+        }
+
+        .hero__photo {
+            position: relative;
+            grid-area: 1 / 4 / 2 / 13;
+            aspect-ratio: 1;
+            margin-top: 1.75rem;
+        }
+
+        .hero__small {
+            @apply relative;
+            grid-area: 2 / 1 / 3 / 7;
+            z-index: 1;
+            margin-top: -3.5rem;
+            rotate: -3deg;
+            box-shadow: var(--shadow-raised);
+            border: 0.5rem solid var(--color-surface);
+
+            &.photo {
+                aspect-ratio: 4 / 5;
+            }
+        }
+
+        .hero__caption {
+            @apply relative self-center text-small;
+            grid-area: 2 / 7 / 3 / 13;
+            padding: 1.25rem 0 1.5rem 1.25rem;
+        }
+
+        .hero__text {
+            @apply relative z-1 grid gap-6;
+            grid-area: 3 / 1 / 4 / 13;
+            padding-top: 2.5rem;
+        }
+
+        .hero__lede {
+            @apply text-lede;
+            max-width: 28rem;
+        }
+
+        .brush-word {
+            @apply relative inline-block;
+            isolation: isolate;
+
+            svg {
+                position: absolute;
+                inset: auto -3% 2% -4%;
+                z-index: -1;
+                width: 107%;
+                height: 42%;
+                fill: var(--color-accent);
+            }
+        }
+    }
+
+    @container stage (min-width: 56rem) {
+        .hero-artisan {
+            .hero__layout {
+                grid-template-rows: auto auto;
+                padding-block: 1.5rem clamp(5rem, 8cqi, 8rem);
+            }
+
+            .hero__sheet {
+                grid-area: 1 / 7 / 3 / 13;
+                margin-bottom: 7cqi;
+            }
+
+            .hero__photo {
+                grid-area: 1 / 8 / 3 / 13;
+                aspect-ratio: 5 / 6;
+                margin: 3.5cqi 0 0;
+            }
+
+            .hero__text {
+                grid-area: 1 / 1 / 2 / 8;
+                align-self: end;
+                gap: 2rem;
+                padding-top: 7cqi;
+            }
+
+            .brush-word {
+                display: block;
+                width: fit-content;
+            }
+
+            .hero__small {
+                grid-area: 2 / 6 / 3 / 9;
+                align-self: end;
+                margin: 3cqi 0 -3cqi;
+
+                &.photo {
+                    aspect-ratio: 1;
+                }
+            }
+
+            .hero__caption {
+                grid-area: 2 / 1 / 3 / 6;
+                align-self: end;
+                max-width: 24rem;
+                padding: 1.5rem 0 0 1.25rem;
+                border-left: 3px solid var(--color-accent);
+                padding-block: 0.25rem;
+            }
+        }
+    }
+}

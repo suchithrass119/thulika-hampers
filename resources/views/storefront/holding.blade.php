@@ -8,11 +8,11 @@
     <title>{{ config('app.name') }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-stone-50 text-stone-800 antialiased">
+<body class="stage" data-direction="timeless">
     <main class="grid min-h-dvh place-content-center gap-4 px-6 text-center">
-        <h1 class="font-serif text-4xl md:text-6xl">{{ config('app.name') }}</h1>
+        <h1 class="text-title">{{ config('app.name') }}</h1>
         <p>Thoughtfully Curated. Beautifully Gifted.</p>
-        <p class="text-sm text-stone-600">Our storefront is being prepared.</p>
+        <p class="text-small text-muted">Our storefront is being prepared.</p>
     </main>
 </body>
 </html>
