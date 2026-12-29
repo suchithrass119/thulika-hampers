@@ -1,0 +1,6 @@
+@import 'tailwindcss';
+
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+/* Brand tokens (colour, type, spacing) are added in M002. */

@@ -1,0 +1,124 @@
+# Thulika Hampers: Development Roadmap
+
+Status: **approved on 29 December 2026** (revision 2). Current state is in `PROGRESS.md`.
+
+A milestone is done when its criteria pass, the automated checks pass, and any pages have been viewed in a browser at phone and desktop widths. Each ends with a Git commit and a report of what was tested and what was not. The next milestone starts only after your approval.
+
+M003 and M004 use clearly marked mock data. The rules are in `ARCHITECTURE.md`, section 5.
+
+## M001: Project foundation
+
+Laravel 12, Git, Vite, Tailwind, module structure, `setup.sh`, `.env.example`, README, lock files, progress log.
+
+- Composer resolves for PHP 8.2.37 with no platform bypass.
+- `setup.sh` needs no sudo, keeps an existing `.env`, and can be run twice safely.
+- A fresh clone starts after `setup.sh`.
+- Tests, Pint and Larastan pass. No secrets are in Git.
+
+## M002: Premium brand design system
+
+Colours, type, spacing, core `ui` components, storefront layout, ribbon, image reveal, product hover, placeholder artwork.
+
+- A local-only style page shows every component and state.
+- Text meets AA contrast. Every control works by keyboard with visible focus.
+- Reduced motion shows the final state immediately.
+- Font and script licenses are recorded.
+- **You approve the look before pages are built on it.**
+
+## M003: Extraordinary homepage
+
+Cinematic hero, ribbon journey, occasion index, seasonal feature, story, product edit, hamper invitation, bag drawer with mock contents.
+
+- No two consecutive sections share a layout.
+- Separately composed for phones, tablets and desktops.
+- No layout shift from images or fonts. Complete without JavaScript.
+- The mock-data marker is visible, and a test proves mock data cannot run in production.
+
+## M004: Product catalogue UI
+
+Listing, collection and category pages, filters, search results, product page with image and video gallery, personalization and gift option controls.
+
+- Built from the same view objects the database will supply.
+- Filters are plain links and forms that work without JavaScript.
+- Empty, sold-out and long-text states are designed.
+
+## M005: Database and authentication
+
+All migrations, models, factories, seeders, sign-up, sign-in, reset, roles, two-factor.
+
+- Migrations run forward and back on an empty MySQL database.
+- Tests cover each role against admin access, and login throttling.
+- The owner account is created by an interactive command.
+
+## M006: Dynamic catalogue and admin
+
+Storefront connected to the database. Admin for products, variants, media, categories, collections, stock, homepage sections, banners, promotional text, contact details and store settings.
+
+- The owner can change every item listed above without touching code.
+- Mock sources are removed from the storefront pages.
+- Every stock change has a ledger row, and the ledger matches stock on hand.
+- Listing pages have no N+1 queries. Unsafe uploads are rejected. Both are tested.
+
+## M007: Custom hamper builder
+
+Box, items, wrapping, ribbon, message, live preview, gift-box opening, bespoke requests.
+
+- Capacity and stock rules are enforced on the server, not only in the browser.
+- The preview reflects every choice, including ribbon colour.
+- Usable by keyboard and on a phone.
+
+## M008: Cart and wishlist
+
+Live bag drawer, cart page, gift options, add-ons, guest cart merge, wishlist, abandoned cart identification.
+
+- Merging a guest cart at login never loses or duplicates items.
+- Price changes and out-of-stock items are shown clearly.
+- Abandoned carts are listed correctly in tests with controlled time.
+
+## M009: Checkout and orders
+
+Guest and account checkout, delivery quotes, scheduled dates and slots, coupons, order placement, emails, tracking, admin order handling.
+
+- Two simultaneous orders for the last item produce exactly one order.
+- Submitting twice creates one order. Coupon and slot limits hold under concurrent use.
+- Preparation time, transit days, cut-off and closures all affect the earliest date, and are tested.
+- Only allowed status changes are possible. Cancelling restores stock.
+- Guests can track only with matching details.
+
+## M010: Business management
+
+Customers, coupons, reviews, hamper requests, corporate gifting, contact and about pages, WhatsApp enquiries, delivery settings, store closure, audit log.
+
+- Reviews appear only after approval, and only from buyers.
+- A closure stops checkout and shows the owner's message.
+- Staff cannot reach manager-only screens, checked by tests.
+- WhatsApp links open with the right number and product.
+
+## M011: Reports and analytics
+
+Sales, products, collections, coupons, stock, abandoned carts, CSV export. All from our own database, with no tracking service.
+
+- Totals match hand-checked fixture data.
+- Exports are safe against spreadsheet formula injection.
+
+## M012: Testing and deployment
+
+Full regression, SEO, accessibility, performance, security headers, backup, deployment guide.
+
+- **Launch blocker:** production runs a security-supported PHP version, and the test suite passes on it.
+- **Launch blocker:** Laravel is on a security-supported release. Laravel 12 support ends on 24 February 2027.
+- Lighthouse mobile on home, listing and product pages: 90+ performance, 95+ accessibility and SEO, on a production build.
+- `composer audit` and `npm audit` show no known high-severity issues.
+- A clean install is tested on a second Ubuntu machine.
+- A backup is restored successfully.
+
+## Needed from you
+
+| By | What |
+| --- | --- |
+| M002 | Logo files, if they exist |
+| M005 | The two MySQL databases and user, from `INSTALLATION.md` |
+| M006 | Product photography, contact details, WhatsApp number |
+| M009 | Payment methods, delivery areas and fees, slots, GST treatment, a mailbox for order emails |
+| M010 | About text and policies |
+| M012 | Hosting with a supported PHP version, domain |
