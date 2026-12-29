@@ -41,9 +41,11 @@ Payloads cover reflected, stored and DOM-based script injection, and boolean, un
 | --- | --- | --- |
 | PHPUnit, Larastan, Pint | Every milestone | In use |
 | Composer audit, npm audit | Every milestone and before release | In use |
-| Gitleaks | Secrets in files and history | Not installed, needs approval |
-| Semgrep Community Edition | Static security rules | Not installed, needs approval |
+| Gitleaks 8.30.1 | Secrets in files and history | In use. MIT. Official GitHub release, checksum verified. |
+| Semgrep Community Edition 1.190.0 | Static security rules | In use. LGPL-2.1, from PyPI. Its rules have their own license, which allows internal use. |
 | OWASP ZAP | Staging scan in M012 | Not installed, needs approval. Requires Java. |
+
+Run both with `./scripts/security-scan.sh`. They are installed inside `.tools/`, without sudo, and ignored by Git.
 
 ## Manual tests
 

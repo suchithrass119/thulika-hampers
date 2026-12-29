@@ -7,7 +7,6 @@
 | SF-010 | High in production | PHP 8.2 security support ends 31 December 2026; Laravel 12's ends 24 February 2027 | **Release blocker.** Permitted by the owner for local development only. |
 | SF-011 | Medium, outside this project | Apache serves `/var/www/html/phpinfo.php` and `medigrid_V2.zip`, and listens on all interfaces. The first reveals server details; the archive's contents were not examined. | Owner to delete or move them |
 | SF-012 | Informational, outside this project | FTP (21), Samba (139, 445) and port 7070 listen on all interfaces. The firewall was not checked. | Owner to confirm they are needed. Never on a production server. |
-| SF-013 | Informational | No dedicated secret scanner or security static analysis has been run | Approve Gitleaks and Semgrep |
 
 ## Accepted or by design
 
@@ -30,6 +29,9 @@
 | SF-007 | Low | `X-Powered-By` revealed the PHP version | Removed from application responses. Server-level headers are covered in `PRODUCTION-SECURITY.md`. |
 | SF-008 | Low | Sessions used PHP object serialization | JSON serialization |
 | SF-009 | Low | npm packages could run code during installation | `ignore-scripts=true`; build verified |
+| SF-013 | Informational | No dedicated secret scanner or security static analysis had been run | Gitleaks and Semgrep installed inside the project and run |
+| SF-017 | Low | npm could install a package version published minutes ago (Semgrep) | `min-release-age=7`. **Only npm 11.10 and later obey it; this machine has 9.2.0**, so the lock file remains the protection here. |
+| SF-018 | Informational | An all-zero test key in `phpunit.xml` looked like a credential (Semgrep) | False alarm, but removed. Tests use the key in the local `.env`. |
 
 ## Gate record: M001, 29 December 2026
 

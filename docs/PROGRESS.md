@@ -59,7 +59,6 @@ Passed for local development: no open Critical or High finding applies to it. Ni
 | --- | --- |
 | Logo files, if they exist | M002 |
 | MySQL databases and user | M005 |
-| Approval for Gitleaks and Semgrep | M002, recommended |
 | `phpinfo.php` and `medigrid_V2.zip` in the Apache web root (SF-011) | As soon as possible |
 | Payment methods and data retention periods | M009 |
 | Supported PHP version, then a supported Laravel version | Before public launch |

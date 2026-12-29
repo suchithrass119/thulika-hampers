@@ -119,7 +119,6 @@ Full regression, SEO, accessibility, performance, security assessment, backup, d
 | By | What |
 | --- | --- |
 | M002 | Logo files, if they exist |
-| M002 | Decision on installing Gitleaks and Semgrep |
 | M005 | The two MySQL databases and user, from `INSTALLATION.md` |
 | M006 | Product photography, contact details, WhatsApp number |
 | M009 | Payment methods, delivery areas and fees, slots, GST treatment, data retention periods, a mailbox for order emails |
