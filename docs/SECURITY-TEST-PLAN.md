@@ -18,6 +18,8 @@ Location: `tests/Feature/Security`. Run with `composer security`.
 | State-changing routes use CSRF-protected middleware | Exists |
 | MySQL root refused | Exists |
 | Risky constructs in source | Exists |
+| SVG files hold nothing active | Exists |
+| Design pages absent in production; hostile input refused; no inline code (`tests/Feature/DesignSystem`) | Exists |
 
 ### To be added with each feature
 

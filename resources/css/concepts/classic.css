@@ -1,0 +1,27 @@
+/* Extra layout for the standalone previews of A, B and C. Loaded only there. */
+@import './switcher.css';
+
+.skip-link { position: absolute; left: 1rem; top: -10rem; z-index: 100; padding: 0.75rem 1.25rem; background: var(--color-ink); color: var(--color-page); }
+.skip-link:focus { top: 1rem; }
+.c-announce { padding: 0.6rem 1rem; background: var(--color-deep); color: var(--color-on-deep); text-align: center; font-size: var(--text-label); border-bottom: 1px solid rgb(255 255 255 / 0.15); }
+.c-section { padding-block: clamp(3.5rem, 7cqi, 6.5rem); }
+.c-section h2 { font-size: var(--text-title); line-height: 1.06; margin-bottom: 1.5rem; }
+.c-note { margin: -0.75rem 0 2rem; color: var(--color-muted); font-size: var(--text-small); }
+.c-section .product-card { height: 100%; }
+.c-band { background: var(--color-tint); }
+.c-band--deep { background: var(--color-deep); color: var(--color-on-deep); }
+.c-split { display: grid; gap: 3rem; align-items: center; }
+.c-split > .photo { aspect-ratio: 5 / 4; border-radius: var(--radius-card); }
+.c-copy { display: grid; gap: 1.5rem; justify-items: start; }
+.c-copy h2 { margin: 0; }
+.c-center { justify-items: center; text-align: center; }
+.c-steps { display: grid; gap: 1rem; list-style: decimal; padding-left: 1.5rem; }
+.c-steps span { display: block; color: var(--color-muted); }
+.c-box { padding-top: 5rem; }
+.c-field { width: min(100%, 22rem); }
+.c-quotes { display: grid; gap: 2.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+.c-quotes blockquote { font-family: var(--font-display); font-size: 1.5rem; line-height: 1.35; margin-bottom: 1rem; }
+.c-quotes figcaption { color: var(--color-muted); font-size: var(--text-small); }
+.c-gallery { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
+.c-gallery .photo { aspect-ratio: 3 / 4; border-radius: var(--radius-card); }
+@media (min-width: 56rem) { .c-split { grid-template-columns: 1fr 1fr; gap: 6vw; } }

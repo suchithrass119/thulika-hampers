@@ -5,7 +5,8 @@ Updated at the end of each milestone. Only verified results are listed as passin
 | Milestone | State |
 | --- | --- |
 | M001 Project foundation | Complete, approved for local development |
-| M002 Premium brand design system | Built, awaiting your choice of direction and logo |
+| M002 Premium brand design system | Reviewed; choice deferred |
+| M002.1 Additional design exploration | Built, awaiting your choice among six designs |
 | M003 to M012 | Not started |
 
 ## M001: Project foundation (29 December 2026)
@@ -95,3 +96,18 @@ Compressed sizes: styles 12 KB, scripts 26 KB, animation 46 KB loaded separately
 
 - The two briefs of 29 December disagreed on one theme or three. Three were built; B uses the colours and fonts of the "Romantic Floral Luxury" brief. Its reference image was not received.
 - Photographs are public-domain placeholders, credited in `IMAGE-CREDITS.md`.
+
+## M002.1: Additional design exploration (31 December 2026)
+
+- Concepts D Royal Botanical Luxury, E Modern Minimalist Luxury and F Enchanted Floral Boutique, each a full homepage preview with its own logo, type and layout.
+- Comparison page at `/dev/design-system/compare`, a design switcher, and standalone previews of all six.
+- A, B and C are preserved. The black review banner was removed at the owner's request before this work began.
+
+| Check | Result |
+| --- | --- |
+| Tests | 56 passed, 2217 assertions |
+| Browser checks for the previews | 338 of 338 |
+| Original browser checks for A, B, C | 266 of 266 |
+| Security gate | Passed for local development |
+
+Full details, limits and image specifications are in `M002-1-DESIGN-EXPLORATION.md`.

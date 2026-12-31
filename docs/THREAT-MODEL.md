@@ -45,7 +45,7 @@ Everything from any browser is untrusted, including admin browsers, hidden field
 | --- | --- | --- |
 | Poisoned links from a fake Host header | Trusted host check | M001, in place |
 | Script injected through reviews, gift messages, names, admin text | Escaping, CSP, no rich text | CSP in place; tests from M005 |
-| Developer page reachable in production | Not registered outside `local` and `testing`, second check in middleware, tests | M002, in place |
+| Developer page reachable in production | Not registered outside `local` and `testing`, second check in middleware, tests. Covers the comparison and preview pages too. | M002 and M002.1, in place |
 | Active content in SVG files | Our own files only, shown as images, tested for scripts and links; SVG uploads refused | M002, in place; uploads in M006 |
 | Clickjacking | Framing denied | M001, in place |
 | SQL injection in search, filters, sorting | Bindings, allowlists, tests | M005, M006 |

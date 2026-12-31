@@ -1,12 +1,24 @@
 <?php
 
+use App\Modules\DesignSystem\Concept;
+use App\Modules\DesignSystem\Http\CompareController;
 use App\Modules\DesignSystem\Http\LocalOnly;
+use App\Modules\DesignSystem\Http\PreviewController;
 use App\Modules\DesignSystem\Http\ShowcaseController;
 use Illuminate\Support\Facades\Route;
 
-// Design review page. Never registered in production.
+// Design review pages. Never registered in production.
 if (app()->environment('local', 'testing')) {
     Route::get('/dev/design-system', ShowcaseController::class)
         ->middleware(LocalOnly::class)
         ->name('dev.design-system');
+
+    Route::get('/dev/design-system/compare', CompareController::class)
+        ->middleware(LocalOnly::class)
+        ->name('dev.compare');
+
+    Route::get('/dev/design-system/preview/{concept}', PreviewController::class)
+        ->whereIn('concept', array_column(Concept::cases(), 'value'))
+        ->middleware(LocalOnly::class)
+        ->name('dev.preview');
 }

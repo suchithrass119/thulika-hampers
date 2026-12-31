@@ -28,7 +28,8 @@ class ShowcaseTest extends TestCase
             ->assertOk()
             ->assertHeader('X-Robots-Tag', 'noindex, nofollow')
             ->assertSee('<div class="stage" data-direction="'.$direction->value.'">', false)
-            ->assertSee('Sample products and prices.');
+            ->assertSee('All products and prices are samples.')
+            ->assertDontSee('Design review.');
     }
 
     public function test_unknown_or_hostile_options_fall_back_to_the_default(): void

@@ -155,6 +155,7 @@ Three directions are under review; one is chosen at the end of M002. This sectio
 - Decorative golds, roses and sages are never used for text. A test checks the contrast of every text pairing.
 - States can be displayed with `data-state="hover"`, `focus` or `active`, which only the showcase uses.
 - The showcase is the `DesignSystem` module. It is not registered outside `local` and `testing`, and a middleware refuses it there even if a route cache is copied over.
+- M002.1 added concepts D, E and F. `Concept` lists all six; `Direction` still holds only A, B and C. Each new concept has its own view and stylesheet in `dev/concepts` and `css/concepts`, so it loads only its own fonts. See `M002-1-DESIGN-EXPLORATION.md`.
 - `public/brand` holds the logo concepts, built by `scripts/brand/build-logos.py`. That script needs Python with `fonttools` and `brotli`; the site does not.
 
 ### Signature moments

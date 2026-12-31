@@ -19,7 +19,10 @@ $manifestFile = "{$target}/manifest.json";
 $previous = is_file($manifestFile) ? json_decode((string) file_get_contents($manifestFile), true) : [];
 $manifest = [];
 
-foreach (glob("{$source}/*.jpg") ?: [] as $file) {
+// Photographs for design concepts D, E and F share the same pipeline.
+$concepts = dirname(__DIR__).'/resources/images/concepts';
+
+foreach ([...glob("{$source}/*.jpg") ?: [], ...glob("{$concepts}/*.jpg") ?: []] as $file) {
     $name = basename($file, '.jpg');
     $version = substr((string) hash_file('sha256', $file), 0, 10);
 

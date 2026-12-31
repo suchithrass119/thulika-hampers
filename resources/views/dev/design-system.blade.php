@@ -17,15 +17,6 @@
     @vite(['resources/css/app.css', 'resources/css/showcase.css', 'resources/js/app.js'])
 </head>
 <body id="top" data-catalog="{{ $catalog }}">
-<aside class="showcase-bar" aria-label="Design review">
-    <p><strong>Design review.</strong> Sample products and prices.</p>
-    <nav aria-label="Visual direction">
-        @foreach (Direction::cases() as $option)
-            <a href="{{ route('dev.design-system', ['direction' => $option->value]) }}" @if ($option === $direction) aria-current="page" @endif>{{ $option->letter() }}<span class="direction-name">.&nbsp;{{ $option->label() }}</span></a>
-        @endforeach
-    </nav>
-</aside>
-
 <div class="stage" data-direction="{{ $direction->value }}">
 <main>
     @include("dev.heroes.{$direction->value}", ['level' => 'h1', 'id' => 'main', 'navLabel' => 'Main'])
@@ -35,6 +26,7 @@
         <header>
             <h2 class="showcase-title">Three directions</h2>
             <p>You are viewing {{ $direction->letter() }}, {{ $direction->label() }}. The same headline, set three ways. Choose one to see the whole page change.</p>
+            <p><a class="text-link" href="{{ route('dev.compare') }}">Compare all six designs, including D, E and F</a></p>
         </header>
         <div class="concepts">
             @foreach (Direction::cases() as $option)

@@ -91,6 +91,7 @@ With the site running, open `/dev/design-system`. It exists only when `APP_ENV` 
 | Command | Purpose |
 | --- | --- |
 | `node scripts/verify-design.mjs http://127.0.0.1:8000` | Browser checks at seven widths. Needs Google Chrome. Screenshots go to `.tools/design-review`. |
+| `node scripts/verify-concepts.mjs http://127.0.0.1:8000` | Browser checks for the six homepage previews. Compare them at `/dev/design-system/compare`. |
 | `composer images` | Prepares photographs after one is replaced. `setup.sh` also runs it. |
 | `npm run icons` | Rebuilds the icon file after changing the list in `scripts/build-icons.mjs` |
 
@@ -136,6 +137,18 @@ All are build-time packages; the results are served from our own site.
 | `@fontsource-variable/manrope` | 5.3.2 | Font | OFL-1.1 |
 | `@fontsource-variable/dm-sans` | 5.3.1 | Font | OFL-1.1 |
 | `@fontsource/allura` | 5.3.1 | Font | OFL-1.1 |
+
+### Installed in M002.1
+
+| Package | Version | Purpose | License |
+| --- | --- | --- | --- |
+| `@fontsource-variable/bodoni-moda` | 5.3.1 | Font for concept D | OFL-1.1 |
+| `@fontsource-variable/jost` | 5.3.1 | Font for concept D | OFL-1.1 |
+| `@fontsource/instrument-serif` | 5.3.1 | Font for concept E | OFL-1.1 |
+| `@fontsource-variable/instrument-sans` | 5.3.1 | Font for concept E | OFL-1.1 |
+| `@fontsource-variable/newsreader` | 5.3.1 | Font for concept F | OFL-1.1 |
+| `@fontsource-variable/figtree` | 5.3.1 | Font for concept F | OFL-1.1 |
+| `@fontsource/mrs-saint-delafield` | 5.3.1 | Font for concept F | OFL-1.1 |
 
 Fonts that only the rejected directions use are removed once a direction is chosen.
 

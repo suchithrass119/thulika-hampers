@@ -75,3 +75,33 @@ Browser check in Chrome: 266 of 266 passed. No CSP violation, console error or o
 Not tested: other browsers, real phones, screen readers, text contrast over photographs (axe-core cannot measure it; judged by eye), HTTPS, a real production server.
 
 **Gate result:** no open Critical or High finding applies to local development. SF-010 blocks public release. Awaiting the owner's approval.
+
+## Gate record: M002.1, 31 December 2026
+
+| # | Review | Result |
+| --- | --- | --- |
+| 1 | Attack surface | Two new GET routes, `/dev/design-system/compare` and `/dev/design-system/preview/{concept}`, local and testing only. Inputs: `concept` in the path and `view` in the query. |
+| 2 | Authentication and authorization | No accounts yet. Production does not register the routes and refuses cached ones; both tested. |
+| 3 | Input validation | `concept` is limited to six values in the route and bound to an enum. `view` is compared with one fixed value. Hostile input tested. |
+| 4 | Database queries | None. A test confirms hostile input causes no query. |
+| 5 | Output escaping | All Blade output escaped. Scripts write text only. No inline scripts or styles; tested. |
+| 6 | Dependencies | Seven Fontsource font packages, OFL-1.1. Composer packages unchanged. Both audits: no known issues. |
+| 7 | Tests | 56 passed, 2217 assertions. `composer security`: 18 passed. |
+| 8 | Secrets | Gitleaks 8.30.1: no leaks. Semgrep 1.190.0: 346 rules on 213 files, 0 findings. |
+| 9 | Findings | None new |
+| 10 | Remaining risk | SF-010, SF-011 and SF-012 remain open |
+
+| Protection | State |
+| --- | --- |
+| XSS escaping, no inline code, safe DOM writes | Tested |
+| CSP, including blocked inline script and style in Chrome | Tested. Policy unchanged. |
+| SVG safety for logos and artwork | Tested |
+| Development routes absent in production | Tested |
+| Secrets and dependency audits | Tested |
+| SQL injection | Only the absence of queries and raw SQL is tested. Feature tests start in M005. |
+| CSRF | Only the route check exists. No state-changing routes yet. |
+| Authentication, access control, uploads, checkout | Not applicable yet |
+
+Not tested: other browsers, HTTPS, a real production server, an active scan with OWASP ZAP.
+
+**Gate result:** no open Critical or High finding applies to local development. SF-010 blocks public release. Awaiting the owner's approval.

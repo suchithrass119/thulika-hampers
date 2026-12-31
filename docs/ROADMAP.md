@@ -29,6 +29,12 @@ Three visual directions and three provisional logos to choose from. Colours, typ
 - Font and script licenses are recorded.
 - **You approve the look before pages are built on it.**
 
+## M002.1: Additional design exploration
+
+Three more concepts (D, E, F) as full homepage previews, and a comparison of all six. A, B and C are kept unchanged. Details in `M002-1-DESIGN-EXPLORATION.md`.
+
+- **You choose one design before M003 starts.**
+
 ## M003: Extraordinary homepage
 
 Cinematic hero, ribbon journey, occasion index, seasonal feature, story, product edit, hamper invitation, bag drawer with mock contents.
