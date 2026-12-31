@@ -58,6 +58,7 @@ After frontend edits, run `npm run build` before reviewing the site on Apache.
 - [Roadmap](docs/ROADMAP.md)
 - [Progress](docs/PROGRESS.md)
 - [Design exploration](docs/M002-1-DESIGN-EXPLORATION.md)
+- [Design preview screenshots](docs/DESIGN-PREVIEWS.md)
 - [Image credits](docs/IMAGE-CREDITS.md)
 - [Security](SECURITY.md)
 

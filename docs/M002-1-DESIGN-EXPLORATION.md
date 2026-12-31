@@ -16,6 +16,8 @@ Open the permanent local Apache address. These pages exist only when `APP_ENV` i
 | E. Modern Minimalist Luxury | http://thulika.localhost/dev/design-system/preview/minimal |
 | F. Enchanted Floral Boutique | http://thulika.localhost/dev/design-system/preview/enchanted |
 
+Screenshots of all six concepts are in [DESIGN-PREVIEWS.md](DESIGN-PREVIEWS.md).
+
 - The **Switch design** button in the lower left moves between designs.
 - Add `?view=clean`, or choose **Hide this**, to see a page with no review controls.
 - The original showcase is unchanged at `/dev/design-system?direction=timeless` (or `romantic`, `artisan`), apart from one added link to the comparison. `/dev/design-system?direction=royal` also opens D.
