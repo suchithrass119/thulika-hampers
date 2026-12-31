@@ -17,6 +17,7 @@ $scan = [
     $root.'/setup.ps1',
     $root.'/setup.bat',
     $root.'/.env.example',
+    $root.'/.env.testing.example',
 ];
 
 $forbidden = [

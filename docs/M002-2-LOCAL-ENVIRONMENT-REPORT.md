@@ -1,6 +1,6 @@
 # M002.2 local environment report
 
-Status: **Ubuntu local Apache site is working. Database user creation waits for approval. Windows XAMPP, Laragon, WSL2, reboot and another-device access remain unverified. This server is not production-ready.**
+Status: **Ubuntu local Apache site and restricted MySQL users are working. Windows XAMPP, Laragon, WSL2, reboot and another-device access remain unverified. This server is not production-ready.**
 
 Passing tests do not mean the application is secure.
 
@@ -104,50 +104,29 @@ No design was chosen.
 
 ## Database access
 
-Status: **BLOCKED until the owner approves creating the missing user and databases.**
+Status: **PASS on this Ubuntu machine.** Passwords were written only to `.env` and `.env.testing`. They were not printed, logged or committed.
 
-Read-only administrator inspection on 31 December 2026, without printing secrets:
+The earlier access-denied error happened because user `thulika` and databases `thulika` and `thulika_test` did not exist. After approval, those objects were created. Existing databases `hms` and `phpmyadmin` were left unchanged. Existing unrelated MySQL users were left unchanged.
 
-| Question | Finding |
+| Check | Status |
 | --- | --- |
-| Exact cause | MySQL user `thulika` does not exist. Databases `thulika` and `thulika_test` do not exist. |
-| `.env` | `DB_USERNAME=thulika`, `DB_HOST=127.0.0.1`, `DB_PASSWORD` empty. Password was not printed. |
-| Client error | 1045 access denied for both `127.0.0.1` and `localhost` |
-| Other databases | `hms` and `phpmyadmin` exist and were not changed |
-| Laravel root refusal | Still in place |
+| Development connection as `thulika` to `thulika` on `127.0.0.1` and `localhost` | PASS |
+| Testing connection as `thulika_test` to `thulika_test` on `127.0.0.1` and `localhost` | PASS |
+| Laravel development connection | PASS — `thulika@127.0.0.1` |
+| Laravel testing connection | PASS — `thulika_test@127.0.0.1` |
+| Development user cannot open `thulika_test`, `hms` or `phpmyadmin` | PASS |
+| Testing user cannot open `thulika`, `hms` or `phpmyadmin` | PASS |
+| Grants limited to the matching database; no `GRANT OPTION` | PASS |
+| Users limited to `localhost` and `127.0.0.1` | PASS |
+| `.env` and `.env.testing` ignored by Git | PASS |
+| `APP_KEY` preserved | PASS |
+| Apache refuses `.env.testing` | PASS 403 |
+| Tests use `thulika_test` database and user | PASS |
+| Laravel refuses MySQL `root` | PASS |
 
-No user, password, privilege or database was created or reset.
+MySQL also shows `GRANT USAGE ON *.*` for each new account. That is the default connect privilege, not a global data right.
 
-### Proposed SQL, waiting for approval
-
-Create a unique password at approval time. Store it only in `.env`. Do not commit it.
-
-Laravel uses `DB_HOST=127.0.0.1`, so the account is needed for both `localhost` and `127.0.0.1`. Both are local only.
-
-```sql
-CREATE DATABASE thulika CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
-CREATE DATABASE thulika_test CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
-
-CREATE USER 'thulika'@'localhost' IDENTIFIED BY 'replace-with-a-unique-password';
-CREATE USER 'thulika'@'127.0.0.1' IDENTIFIED BY 'replace-with-a-unique-password';
-
-GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, INDEX, ALTER, REFERENCES,
-      LOCK TABLES, CREATE TEMPORARY TABLES
-  ON thulika.* TO 'thulika'@'localhost';
-GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, INDEX, ALTER, REFERENCES,
-      LOCK TABLES, CREATE TEMPORARY TABLES
-  ON thulika.* TO 'thulika'@'127.0.0.1';
-GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, INDEX, ALTER, REFERENCES,
-      LOCK TABLES, CREATE TEMPORARY TABLES
-  ON thulika_test.* TO 'thulika'@'localhost';
-GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, INDEX, ALTER, REFERENCES,
-      LOCK TABLES, CREATE TEMPORARY TABLES
-  ON thulika_test.* TO 'thulika'@'127.0.0.1';
-```
-
-These grants do not include `hms`, `phpmyadmin`, or MySQL administration rights.
-
-### Migrations reviewed, not executed
+### Migrations reviewed, then executed
 
 | File | `up()` | Destructive? |
 | --- | --- | --- |
@@ -155,7 +134,7 @@ These grants do not include `hms`, `phpmyadmin`, or MySQL administration rights.
 | `0001_01_01_000001_create_cache_table.php` | Creates `cache`, `cache_locks` | No |
 | `0001_01_01_000002_create_jobs_table.php` | Creates `jobs`, `job_batches`, `failed_jobs` | No |
 
-`down()` methods drop those tables. After approval, only `php artisan migrate --force` would run. `migrate:fresh`, `migrate:rollback` and `db:wipe` would not.
+`php artisan migrate --force` ran on `thulika`. `php artisan migrate --force --env=testing` ran on `thulika_test`. `migrate:fresh`, `migrate:rollback` and `db:wipe` were not used. No M005 account or order tables were added.
 
 The current pages still do not need MySQL.
 
@@ -163,8 +142,8 @@ The current pages still do not need MySQL.
 
 | Check | Status |
 | --- | --- |
-| `composer check` | PASS — 59 tests, 2236 assertions |
-| `composer security` | PASS — 18 tests, audits clean |
+| `composer check` | PASS — 62 tests, 2250 assertions |
+| `composer security` | PASS — 20 tests, audits clean |
 | Gitleaks 8.30.1 | PASS — no leaks |
 | Semgrep 1.190.0 | PASS — 0 findings |
 | SQL injection feature tests | NOT APPLICABLE — no application queries yet |
@@ -215,12 +194,12 @@ Do not treat this computer as production-ready while those findings remain.
 | --- | --- |
 | M002.1 commit `8dd203e` | PASS pushed |
 | M002.2 commit `e5ea01e` | PASS pushed |
-| Remaining-work documentation | Recorded after this report update |
+| Remaining-work documentation `acdcec6` | PASS pushed |
+| Database configuration | Recorded after this report update |
 | Force push | Not used |
 
 ## Pending requirements
 
-- Approval to create the MySQL user and databases
 - Reboot persistence
 - Windows XAMPP, Laragon and WSL2 runtime
 - Access from another device

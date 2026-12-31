@@ -46,4 +46,4 @@ Never use `migrate:fresh` or `db:wipe` unless the owner explicitly asks and the 
 
 ## Tests
 
-Keep `thulika_test` separate. Do not import development data into the test database.
+Keep `thulika_test` separate. The test user cannot open the development database. Do not import development data into the test database. Put test credentials in `.env.testing`, never in Git.

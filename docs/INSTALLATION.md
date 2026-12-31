@@ -44,9 +44,9 @@ While editing styles or scripts, run `npm run build` before viewing the site on 
 
 ## Database
 
-Not needed to start the site until M005. Create the databases once, as a MySQL administrator. Create the local account for both `localhost` and `127.0.0.1`. Full SQL is in [SETUP-UBUNTU.md](SETUP-UBUNTU.md). Do not grant rights on other databases, and do not put the MySQL `root` password in `.env`.
+Not needed to start the site until M005. Create `thulika` and `thulika_test`, plus the matching restricted users, as a MySQL administrator. Full SQL is in [SETUP-UBUNTU.md](SETUP-UBUNTU.md). Development credentials go in `.env`. Testing credentials go in `.env.testing`. Do not grant rights on other databases, and do not put the MySQL `root` password in either file.
 
-The application refuses to start with the MySQL `root` account. Put the password in `DB_PASSWORD` in `.env`, then run `./setup.sh --migrate`.
+The application refuses to start with the MySQL `root` account. Tests refuse the development database and the development database user. Put the development password in `.env`, then run `./setup.sh --migrate`.
 
 ## If the project is inside a web server folder
 

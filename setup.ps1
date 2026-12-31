@@ -135,6 +135,13 @@ if (Test-Path '.env') {
     Write-Ok '.env created from the template'
 }
 
+if (Test-Path '.env.testing') {
+    Write-Ok '.env.testing exists and was left unchanged'
+} else {
+    Copy-Item '.env.testing.example' '.env.testing'
+    Write-Ok '.env.testing created from the template; put the test password in that file'
+}
+
 if (-not (Get-EnvValue 'DB_PASSWORD') -and [Environment]::UserInteractive) {
     $secure = Read-Host '    Database password for the restricted MySQL user (leave empty to skip)' -AsSecureString
     $bstr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secure)

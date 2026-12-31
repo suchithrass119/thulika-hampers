@@ -53,7 +53,7 @@ The script also looks in common XAMPP and Laragon folders.
 
 ## Database
 
-Create the same MySQL 8 databases and restricted user as on Ubuntu. See [SETUP-UBUNTU.md](SETUP-UBUNTU.md). XAMPP often ships MariaDB. Check with `mysql --version` or `SELECT VERSION();`. If it is MariaDB, stop and decide before continuing. Do not put `root` in `.env`.
+Create the same MySQL 8 databases and restricted users as on Ubuntu. See [SETUP-UBUNTU.md](SETUP-UBUNTU.md). Put development credentials in `.env` and testing credentials in `.env.testing`. XAMPP often ships MariaDB. Check with `mysql --version` or `SELECT VERSION();`. If it is MariaDB, stop and decide before continuing. Do not put `root` in `.env` or `.env.testing`.
 
 Then:
 

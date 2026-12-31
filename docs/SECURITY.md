@@ -16,11 +16,12 @@ Target: OWASP ASVS Level 2, with the OWASP Top 10 as the minimum. The rules deve
 | CORS | No cross-origin access | In place |
 | CSRF | Laravel middleware on all web routes, with a route test | In place. No forms exist yet. |
 | Database | MySQL root refused at startup | In place |
+| Database | Separate development and test users; tests refuse the development database | In place |
 | Database | Destructive commands blocked in production | In place |
 | Database | Injection tests | From M005 |
 | Source | Test that fails on unescaped output, raw SQL, unguarded models, code execution, unsafe DOM writes | In place. A tripwire, not a full analysis. |
 | Supply chain | Lock files, audits, npm install scripts disabled, no Composer plugins | In place |
-| Secrets | `.env` ignored by Git, not world-readable, empty template | In place. On this Ubuntu Apache host it is `640` so PHP can read it. |
+| Secrets | `.env` and `.env.testing` ignored by Git, not world-readable, empty templates | In place. On this Ubuntu Apache host `.env` is `640` so PHP can read it. `.env.testing` is `600`. |
 | Local Apache | DocumentRoot is `public/`, default-host deny, local-only access | In place on this Ubuntu machine. Windows hosts are not verified. |
 | Authentication | Fortify, throttling, two-factor for admins | M005 |
 | Authorization | Policies, ownership checks, access tests | M005 onwards |

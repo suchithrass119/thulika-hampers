@@ -23,5 +23,15 @@ class AppServiceProvider extends ServiceProvider
         if (config('database.connections.mysql.username') === 'root') {
             throw new RuntimeException('The application must not connect to MySQL as root. Set DB_USERNAME to a restricted user.');
         }
+
+        if ($this->app->environment('testing')) {
+            if (config('database.connections.mysql.database') !== 'thulika_test') {
+                throw new RuntimeException('Tests must use the thulika_test database.');
+            }
+
+            if (config('database.connections.mysql.username') !== 'thulika_test') {
+                throw new RuntimeException('Tests must use the thulika_test database user.');
+            }
+        }
     }
 }

@@ -159,7 +159,16 @@ if [[ -t 0 && -z "$(env_value DB_PASSWORD)" ]]; then
     fi
 fi
 
+if [[ -e .env.testing ]]; then
+    ok ".env.testing exists and was left unchanged"
+else
+    (umask 077 && cp .env.testing.example .env.testing)
+    chmod 600 .env.testing
+    ok ".env.testing created from the template; put the test password in that file"
+fi
+
 [[ -z "$(find .env -perm /004)" ]] || warn ".env is readable by other users; keep it owner-only, or group-readable only for Apache"
+[[ ! -e .env.testing || -z "$(find .env.testing -perm /004)" ]] || warn ".env.testing is readable by other users; keep it owner-only"
 
 if [[ "$PWD" == /var/www/* && ! -e /etc/apache2/sites-enabled/thulika.localhost.conf \
     && -n "$(find . -maxdepth 0 -perm /055)" ]]; then

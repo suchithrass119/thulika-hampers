@@ -13,7 +13,7 @@
 | ID | Severity | Finding | Reason |
 | --- | --- | --- | --- |
 | SF-014 | Low | Laravel skips the trusted host check when `APP_ENV=local` | Local only; the development server listens on 127.0.0.1. Staging must not use `local`. |
-| SF-015 | Low | The documented development database user has schema rights on its own two databases, including CREATE, ALTER and DROP | Needed for migrations. Production uses separate accounts. Other databases are not granted. |
+| SF-015 | Low | Each local database user has schema rights on its own database, including CREATE, ALTER and DROP | Needed for migrations. Production uses separate accounts. The development user cannot open the test database, and the test user cannot open the development database. |
 | SF-016 | Informational | The `XSRF-TOKEN` cookie is readable by scripts | Laravel's design. It is not the session cookie, which is HttpOnly. |
 
 ## Fixed
@@ -113,13 +113,13 @@ Not tested: other browsers, HTTPS, a real production server, an active scan with
 | 1 | Attack surface | Dedicated Apache host for `thulika.localhost`. Default host denies the project folder. |
 | 2 | Authentication and authorization | No accounts yet. Design routes remain local-only. |
 | 3 | Input validation | Unchanged from M002.1 |
-| 4 | Database queries | Application still has no feature queries. Read-only inspection found that MySQL user `thulika` does not exist. Databases `thulika` and `thulika_test` do not exist. Nothing was created or reset. |
+| 4 | Database queries | Application still has no feature queries. Tests now open `thulika_test` as `thulika_test`. Administrator SQL created only the approved databases and users. |
 | 5 | Output escaping | Unchanged. Browser checks passed on the Apache host. |
 | 6 | Dependencies | Composer and npm audits: no known issues. GitHub Actions pinned to commit SHAs. |
-| 7 | Tests | 59 passed, 2236 assertions. `composer security`: 18 passed. Ubuntu and Windows PHP 8.2 CI passed. |
-| 8 | Secrets | Gitleaks 8.30.1: no leaks. Semgrep 1.190.0: 382 rules on 231 files, 0 findings. |
+| 7 | Tests | 62 passed, 2250 assertions. `composer security`: 20 passed. |
+| 8 | Secrets | Gitleaks 8.30.1: no leaks. Semgrep 1.190.0: 0 findings. `.env` and `.env.testing` are ignored by Git. |
 | 9 | Findings | SF-011 confirmed still present on the default host. Not a Thulika regression. |
-| 10 | Remaining risk | SF-010, SF-011, SF-012. MySQL user creation awaits approval. XAMPP, Laragon, WSL2, reboot and another-device access pending. |
+| 10 | Remaining risk | SF-010, SF-011, SF-012. XAMPP, Laragon, WSL2, reboot and another-device access pending. |
 
 | Protection | State |
 | --- | --- |
@@ -127,6 +127,8 @@ Not tested: other browsers, HTTPS, a real production server, an active scan with
 | Thulika host serves only `public/` | Tested |
 | phpMyAdmin remains on localhost and is refused on `thulika.localhost` | Tested |
 | Apache group cannot write application source | Permission bits checked |
+| Development user cannot open the test database; test user cannot open the development database | Tested |
+| Tests refuse the development database and user | Tested |
 | Windows PHP 8.2 CI | Passed. Does not prove XAMPP or Laragon. |
 | Windows XAMPP / Laragon / WSL2 runtime | Not tested |
 

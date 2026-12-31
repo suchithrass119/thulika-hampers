@@ -3,7 +3,7 @@
 ## Limits
 
 - Active testing only on our own local or staging site. Never on production, and never on other systems on the same machine or network.
-- Dedicated database `thulika_test`, fictitious people only.
+- Dedicated database `thulika_test` and user `thulika_test`, fictitious people only.
 - No destructive commands against real data.
 
 ## Automated tests
@@ -17,6 +17,7 @@ Location: `tests/Feature/Security`. Run with `composer security`.
 | CORS closed; session cookie settings | Exists |
 | State-changing routes use CSRF-protected middleware | Exists |
 | MySQL root refused | Exists |
+| Tests use `thulika_test` and refuse the development database or user | Exists |
 | Risky constructs in source | Exists |
 | SVG files hold nothing active | Exists |
 | Design pages absent in production; hostile input refused; no inline code (`tests/Feature/DesignSystem`) | Exists |

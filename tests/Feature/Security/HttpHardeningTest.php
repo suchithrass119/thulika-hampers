@@ -101,4 +101,22 @@ class HttpHardeningTest extends TestCase
 
         (new AppServiceProvider($this->app))->boot();
     }
+
+    public function test_tests_refuse_the_development_database(): void
+    {
+        config(['database.connections.mysql.database' => 'thulika']);
+
+        $this->expectException(RuntimeException::class);
+
+        (new AppServiceProvider($this->app))->boot();
+    }
+
+    public function test_tests_refuse_the_development_database_user(): void
+    {
+        config(['database.connections.mysql.username' => 'thulika']);
+
+        $this->expectException(RuntimeException::class);
+
+        (new AppServiceProvider($this->app))->boot();
+    }
 }

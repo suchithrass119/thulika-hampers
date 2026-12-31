@@ -22,6 +22,12 @@ class ProjectConfigurationTest extends TestCase
         $this->assertMatchesRegularExpression('/^APP_KEY=$/m', $template);
         $this->assertMatchesRegularExpression('/^DB_PASSWORD=$/m', $template);
         $this->assertMatchesRegularExpression('/^MAIL_PASSWORD=null$/m', $template);
+
+        $testing = (string) file_get_contents(base_path('.env.testing.example'));
+        $this->assertMatchesRegularExpression('/^APP_KEY=$/m', $testing);
+        $this->assertMatchesRegularExpression('/^DB_DATABASE=thulika_test$/m', $testing);
+        $this->assertMatchesRegularExpression('/^DB_USERNAME=thulika_test$/m', $testing);
+        $this->assertMatchesRegularExpression('/^DB_PASSWORD=$/m', $testing);
     }
 
     public function test_environment_file_is_ignored_by_git(): void
@@ -29,6 +35,7 @@ class ProjectConfigurationTest extends TestCase
         $ignored = file(base_path('.gitignore'), FILE_IGNORE_NEW_LINES) ?: [];
 
         $this->assertContains('.env', $ignored);
+        $this->assertContains('.env.testing', $ignored);
         $this->assertContains('/vendor', $ignored);
         $this->assertContains('/node_modules', $ignored);
         $this->assertContains('*.sql', $ignored);
@@ -47,6 +54,7 @@ class ProjectConfigurationTest extends TestCase
             'setup.sh',
             'setup.ps1',
             'setup.bat',
+            '.env.testing.example',
             'scripts/apache/thulika.localhost.ubuntu.conf',
             'scripts/apache/thulika-deny-default.ubuntu.conf',
             'scripts/apache/thulika.localhost.xampp.conf',

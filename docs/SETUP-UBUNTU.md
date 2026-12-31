@@ -43,24 +43,26 @@ Run it again at any time. Use `bash setup.sh --check` to inspect requirements on
 
 The shop can start without a database until accounts and orders exist. Tests need MySQL 8.
 
-Ask a MySQL administrator to create a restricted user. Do not put the MySQL `root` password in `.env`.
+Ask a MySQL administrator to create the databases and restricted users. Do not put the MySQL `root` password in `.env` or `.env.testing`.
 
-Laravel uses `DB_HOST=127.0.0.1`, so create the local account for both `localhost` and `127.0.0.1`. Use a unique password. Do not grant rights on other databases.
+Use two users. `thulika` may use only the development database. `thulika_test` may use only the test database. Give each user a separate unique password. Laravel uses `DB_HOST=127.0.0.1`, so create both accounts for `localhost` and `127.0.0.1`. Do not grant global privileges or `GRANT OPTION`.
 
 ```sql
 CREATE DATABASE thulika CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
 CREATE DATABASE thulika_test CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
 CREATE USER 'thulika'@'localhost' IDENTIFIED BY 'choose-a-strong-password';
 CREATE USER 'thulika'@'127.0.0.1' IDENTIFIED BY 'choose-a-strong-password';
+CREATE USER 'thulika_test'@'localhost' IDENTIFIED BY 'choose-a-different-strong-password';
+CREATE USER 'thulika_test'@'127.0.0.1' IDENTIFIED BY 'choose-a-different-strong-password';
 GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, INDEX, ALTER, REFERENCES, LOCK TABLES, CREATE TEMPORARY TABLES ON thulika.* TO 'thulika'@'localhost';
 GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, INDEX, ALTER, REFERENCES, LOCK TABLES, CREATE TEMPORARY TABLES ON thulika.* TO 'thulika'@'127.0.0.1';
-GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, INDEX, ALTER, REFERENCES, LOCK TABLES, CREATE TEMPORARY TABLES ON thulika_test.* TO 'thulika'@'localhost';
-GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, INDEX, ALTER, REFERENCES, LOCK TABLES, CREATE TEMPORARY TABLES ON thulika_test.* TO 'thulika'@'127.0.0.1';
+GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, INDEX, ALTER, REFERENCES, LOCK TABLES, CREATE TEMPORARY TABLES ON thulika_test.* TO 'thulika_test'@'localhost';
+GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, INDEX, ALTER, REFERENCES, LOCK TABLES, CREATE TEMPORARY TABLES ON thulika_test.* TO 'thulika_test'@'127.0.0.1';
 ```
 
-On the current development machine those accounts have not been created yet. That change needs the owner's approval.
+Put the development password in `DB_PASSWORD` in `.env`. Copy `.env.testing.example` to `.env.testing`, keep the existing `APP_KEY`, and put the test password there. Git ignores both files.
 
-Put the password in `DB_PASSWORD` in `.env`, then:
+Then:
 
 ```bash
 bash setup.sh --migrate
