@@ -47,4 +47,14 @@ php scripts/check-portability.php
 
 ## What is verified where
 
-Ubuntu project scripts can be tested on the development machine. Windows, XAMPP and Laragon stay pending until someone runs them there. A Windows GitHub runner, if it passes, still does not prove those Apache stacks.
+| Check | Status |
+| --- | --- |
+| Ubuntu on the development machine | PASS |
+| Windows PHP 8.2 CI | PASS |
+| Windows XAMPP runtime | PENDING |
+| Windows Laragon runtime | PENDING |
+| WSL2 runtime | PENDING |
+| Fresh GitHub clone prerequisite check | PASS |
+| Complete fresh GitHub clone installation | PASS on this Ubuntu machine |
+
+A Windows CI pass does not prove XAMPP or Laragon.

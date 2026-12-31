@@ -7,7 +7,7 @@ Updated at the end of each milestone. Only verified results are listed as passin
 | M001 Project foundation | Complete, approved for local development |
 | M002 Premium brand design system | Reviewed; choice deferred |
 | M002.1 Additional design exploration | Built, awaiting your choice among six designs |
-| M002.2 Persistent local environment | Ubuntu Apache site verified; Windows runtime pending |
+| M002.2 Persistent local environment | Ubuntu Apache verified; MySQL user awaits approval; XAMPP/Laragon/WSL2 pending |
 | M003 to M012 | Not started |
 
 ## M001: Project foundation (29 December 2026)
@@ -118,6 +118,9 @@ Full details, limits and image specifications are in `M002-1-DESIGN-EXPLORATION.
 - Apache serves `http://thulika.localhost` from `public/` only.
 - The default localhost site still works and cannot read the project folder.
 - Ubuntu setup scripts, Windows scripts, Apache templates and documentation were added.
-- Windows, XAMPP, Laragon and reboot remain unverified.
+- Ubuntu MySQL 8.4 CI and Windows PHP 8.2 CI passed.
+- Fresh GitHub clone installation passed on this Ubuntu machine.
+- The MySQL user `thulika` does not exist yet. Creating it waits for approval.
+- Windows XAMPP, Laragon, WSL2, reboot and another-device access remain unverified.
 
 See `M002-2-LOCAL-ENVIRONMENT-REPORT.md`.

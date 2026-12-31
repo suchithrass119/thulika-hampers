@@ -1,6 +1,6 @@
 # M002.2 local environment report
 
-Status: **Ubuntu local Apache site is working. Windows, XAMPP, Laragon, reboot and a second physical machine remain unverified. This server is not production-ready.**
+Status: **Ubuntu local Apache site is working. Database user creation waits for approval. Windows XAMPP, Laragon, WSL2, reboot and another-device access remain unverified. This server is not production-ready.**
 
 Passing tests do not mean the application is secure.
 
@@ -46,6 +46,8 @@ No ACLs were present. Setgid was preserved.
 
 The deny rule was enabled **before** the folder mode was relaxed.
 
+Runtime write remains only on `storage/` and `bootstrap/cache/`. Rechecked on 31 December 2026: those directories are `2775`, source is not group-writable, `.env` is not world-readable.
+
 ## Localhost security verification
 
 | Check | Status |
@@ -65,10 +67,22 @@ The deny rule was enabled **before** the folder mode was relaxed.
 | Encoded paths such as `/thulika/public/%2e%2e/.env` | PASS 403 |
 | `http://thulika.localhost/.env` | PASS 403 |
 | Unexpected Host `evil.example` | PASS default page, not the shop; `/thulika/.env` 403 |
-| Direct IP with Host `thulika.localhost` | PASS shop, because the request came from this computer |
+| Direct IP with Host `thulika.localhost` from this computer | PASS shop, because `Require local` allows the server's own address |
 | Request from another device | PENDING |
 | Security headers and CSP | PASS |
 | Site without Artisan or Vite | PASS |
+| Live rollback executed | NOT APPLICABLE — backups and original modes are recorded; the working site was left in place |
+
+### Test from another device
+
+Do this from a phone or another computer on the same network. Do not change this server.
+
+1. On this computer, note the LAN address with `hostname -I`. On 31 December 2026 it was `192.168.13.205`.
+2. From the other device, open `http://192.168.13.205/`. Expect the default Apache page or a refusal, not Thulika source files.
+3. From the other device, open `http://192.168.13.205/thulika/.env`. Expect 403 or no file contents.
+4. From the other device, open `http://thulika.localhost/`. Expect failure unless that device has a hosts entry. If you add a temporary hosts entry pointing at this computer, expect 403, because `Require local` allows only this machine.
+
+Remove any temporary hosts entry afterwards.
 
 ## Design verification
 
@@ -90,17 +104,60 @@ No design was chosen.
 
 ## Database access
 
-Status: **BLOCKED for application use, not changed.**
+Status: **BLOCKED until the owner approves creating the missing user and databases.**
+
+Read-only administrator inspection on 31 December 2026, without printing secrets:
 
 | Question | Finding |
 | --- | --- |
-| Credentials | `DB_USERNAME=thulika`, `DB_PASSWORD` is empty. Password was not printed. |
-| Host | `127.0.0.1` and `localhost` both returned 1045 access denied |
-| User / database | Could not be listed without an administrator login. No root login was attempted. |
-| Privileges | Unknown until a successful login |
+| Exact cause | MySQL user `thulika` does not exist. Databases `thulika` and `thulika_test` do not exist. |
+| `.env` | `DB_USERNAME=thulika`, `DB_HOST=127.0.0.1`, `DB_PASSWORD` empty. Password was not printed. |
+| Client error | 1045 access denied for both `127.0.0.1` and `localhost` |
+| Other databases | `hms` and `phpmyadmin` exist and were not changed |
 | Laravel root refusal | Still in place |
 
-The current pages do not need MySQL. Creating the user or setting a password needs a separate approval. See `docs/SETUP-UBUNTU.md`.
+No user, password, privilege or database was created or reset.
+
+### Proposed SQL, waiting for approval
+
+Create a unique password at approval time. Store it only in `.env`. Do not commit it.
+
+Laravel uses `DB_HOST=127.0.0.1`, so the account is needed for both `localhost` and `127.0.0.1`. Both are local only.
+
+```sql
+CREATE DATABASE thulika CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+CREATE DATABASE thulika_test CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+
+CREATE USER 'thulika'@'localhost' IDENTIFIED BY 'replace-with-a-unique-password';
+CREATE USER 'thulika'@'127.0.0.1' IDENTIFIED BY 'replace-with-a-unique-password';
+
+GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, INDEX, ALTER, REFERENCES,
+      LOCK TABLES, CREATE TEMPORARY TABLES
+  ON thulika.* TO 'thulika'@'localhost';
+GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, INDEX, ALTER, REFERENCES,
+      LOCK TABLES, CREATE TEMPORARY TABLES
+  ON thulika.* TO 'thulika'@'127.0.0.1';
+GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, INDEX, ALTER, REFERENCES,
+      LOCK TABLES, CREATE TEMPORARY TABLES
+  ON thulika_test.* TO 'thulika'@'localhost';
+GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, INDEX, ALTER, REFERENCES,
+      LOCK TABLES, CREATE TEMPORARY TABLES
+  ON thulika_test.* TO 'thulika'@'127.0.0.1';
+```
+
+These grants do not include `hms`, `phpmyadmin`, or MySQL administration rights.
+
+### Migrations reviewed, not executed
+
+| File | `up()` | Destructive? |
+| --- | --- | --- |
+| `0001_01_01_000000_create_users_table.php` | Creates `users`, `password_reset_tokens`, `sessions` | No |
+| `0001_01_01_000001_create_cache_table.php` | Creates `cache`, `cache_locks` | No |
+| `0001_01_01_000002_create_jobs_table.php` | Creates `jobs`, `job_batches`, `failed_jobs` | No |
+
+`down()` methods drop those tables. After approval, only `php artisan migrate --force` would run. `migrate:fresh`, `migrate:rollback` and `db:wipe` would not.
+
+The current pages still do not need MySQL.
 
 ## Automated tests and security gate
 
@@ -120,14 +177,27 @@ The current pages do not need MySQL. Creating the user or setting a password nee
 | --- | --- |
 | Ubuntu on this machine | PASS |
 | Ubuntu 22.04 / 24.04 / 26.04 elsewhere | PENDING |
-| Windows 10 / 11 runtime | PENDING |
-| XAMPP | PENDING |
-| Laragon | PENDING |
-| WSL2 | PENDING |
-| GitHub Actions Ubuntu | PENDING until the M002.2 push finishes |
-| GitHub Actions Windows | PENDING until the M002.2 push finishes |
+| Windows PHP 8.2 CI | PASS — GitHub Actions job `Windows, PHP 8.2 (no XAMPP or Laragon)` |
+| Windows XAMPP runtime | PENDING |
+| Windows Laragon runtime | PENDING |
+| WSL2 runtime | PENDING |
+| Fresh GitHub clone prerequisite check | PASS |
+| Complete fresh GitHub clone installation | PASS — `bash setup.sh` in `/tmp/thulika-m0022-github-full` from `e5ea01e`; clone Artisan page returned 200 |
+| GitHub Actions Ubuntu, PHP 8.2, MySQL 8.4 | PASS |
 
-A Windows runner, if it later passes, does not prove XAMPP or Laragon.
+A Windows CI pass does not prove XAMPP or Laragon.
+
+## Reboot verification checklist
+
+Do not restart unless you choose to. After a manual reboot:
+
+1. Sign in and wait for the desktop or network.
+2. Run `systemctl is-active apache2 mysql`. Both should be `active`.
+3. Open `http://thulika.localhost/`. The holding page should load with CSS.
+4. Open `http://thulika.localhost/dev/design-system/compare`. All six designs should still be listed.
+5. Open `http://localhost/`. The previous default site should still work.
+6. Open `http://localhost/thulika/.env`. Expect 403.
+7. Confirm no terminal is running `php artisan serve` or `npm run dev`.
 
 ## Existing server findings, not introduced by Thulika
 
@@ -143,21 +213,25 @@ Do not treat this computer as production-ready while those findings remain.
 
 | Item | Status |
 | --- | --- |
-| M002.1 commit `8dd203e` pushed | PASS |
-| M002.2 commit | See the conversation report after commit |
+| M002.1 commit `8dd203e` | PASS pushed |
+| M002.2 commit `e5ea01e` | PASS pushed |
+| Remaining-work documentation | Recorded after this report update |
 | Force push | Not used |
 
 ## Pending requirements
 
+- Approval to create the MySQL user and databases
 - Reboot persistence
-- Windows, XAMPP, Laragon, WSL2
-- Fresh GitHub clone of M002.2
+- Windows XAMPP, Laragon and WSL2 runtime
 - Access from another device
-- MySQL application user
 - Owner action on SF-011
 - Design choice before M003
 
 ## Rollback
+
+Live rollback was not executed.
+
+Apache and deny-rule backups are in `/var/backups/thulika-m0022-20261231-094837`.
 
 ```bash
 sudo a2dissite thulika.localhost.conf
@@ -166,8 +240,16 @@ sudo rm -f /etc/apache2/sites-available/thulika.localhost.conf
 sudo rm -f /etc/apache2/conf-available/thulika-deny-default.conf
 sudo apache2ctl configtest
 sudo systemctl reload apache2
+```
+
+Exact original ownership and modes:
+
+```bash
+chown keltron:www-data /var/www/html/thulika /var/www/html/thulika/.env
 chmod 2700 /var/www/html/thulika
 chmod 600 /var/www/html/thulika/.env
 ```
 
-Restore source modes from `/home/keltron/.local/share/thulika-m0022-permissions/before-source-tighten.txt` if those write bits must return. Set `APP_URL` back only if you want the Artisan address again. Leave other websites unchanged.
+The snapshot `/home/keltron/.local/share/thulika-m0022-permissions/before-source-tighten.txt` was taken after the folder became `2750`, and before source write bits were removed. Use it only to restore source modes such as `2775` directories and `664` files. Then apply `2700` and `600` as above. There were no ACLs to restore.
+
+Leave `rewrite` enabled if other sites need it. Set `APP_URL` back only if you want the Artisan address again. Leave other websites unchanged.

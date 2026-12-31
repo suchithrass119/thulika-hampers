@@ -44,15 +44,7 @@ While editing styles or scripts, run `npm run build` before viewing the site on 
 
 ## Database
 
-Not needed to start the site until M005. Create the databases once, as a MySQL administrator:
-
-```sql
-CREATE DATABASE thulika CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
-CREATE DATABASE thulika_test CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
-CREATE USER 'thulika'@'localhost' IDENTIFIED BY 'choose-a-strong-password';
-GRANT ALL PRIVILEGES ON thulika.* TO 'thulika'@'localhost';
-GRANT ALL PRIVILEGES ON thulika_test.* TO 'thulika'@'localhost';
-```
+Not needed to start the site until M005. Create the databases once, as a MySQL administrator. Create the local account for both `localhost` and `127.0.0.1`. Full SQL is in [SETUP-UBUNTU.md](SETUP-UBUNTU.md). Do not grant rights on other databases, and do not put the MySQL `root` password in `.env`.
 
 The application refuses to start with the MySQL `root` account. Put the password in `DB_PASSWORD` in `.env`, then run `./setup.sh --migrate`.
 

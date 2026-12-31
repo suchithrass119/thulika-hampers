@@ -71,7 +71,7 @@ sudo apache2ctl configtest
 sudo systemctl reload apache2
 ```
 
-Restore the exact original modes recorded in the M002.2 report: project `2700`, `.env` `600`. If source write bits were tightened, restore them from the permission snapshot taken before that change. Leave `rewrite` enabled if other sites need it.
+Restore exact original ownership and modes from the M002.2 report: project `keltron:www-data` `2700`, `.env` `keltron:www-data` `600`. The source-mode snapshot restores `2775`/`664` on application files; it was taken after the folder became `2750`, so still apply `2700` and `600` afterwards. There were no ACLs. Leave `rewrite` enabled if other sites need it. Do not change other websites.
 
 ## Windows XAMPP
 
@@ -132,3 +132,17 @@ The virtual host denies the project root and common secret files. After enabling
 - `/setup.sh`
 
 Each must fail. A 403 or 404 is acceptable. A 200 with file contents is not.
+
+## Another device
+
+`Require local` allows only this computer. From another device on the same network:
+
+1. Open this computer's LAN address on port 80. Expect the default site or a refusal, not Thulika source files.
+2. Request `/thulika/.env` on that address. Expect 403 or no file contents.
+3. If you add a temporary hosts entry for `thulika.localhost` pointing at this computer, expect 403.
+
+Do not open the site to other devices. Remove any temporary hosts entry afterwards.
+
+## After a reboot
+
+Do not restart unless you choose to. After a manual reboot, confirm Apache and MySQL are active, then open `http://thulika.localhost/`. Details are in [M002-2-LOCAL-ENVIRONMENT-REPORT.md](M002-2-LOCAL-ENVIRONMENT-REPORT.md).

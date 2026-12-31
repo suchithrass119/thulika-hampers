@@ -2,7 +2,7 @@
 
 This guide covers Windows 10 and Windows 11, including XAMPP, Laragon and WSL2. Application source code does not change between these setups.
 
-Windows runtime, XAMPP and Laragon have not been tested on this project yet. Treat those steps as instructions, not as verified results.
+Windows PHP 8.2 CI has passed. Windows XAMPP runtime, Windows Laragon runtime and WSL2 runtime have not been tested. Treat those steps as instructions, not as verified results. A Windows CI pass does not prove XAMPP or Laragon.
 
 ## What you need
 

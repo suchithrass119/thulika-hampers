@@ -45,13 +45,20 @@ The shop can start without a database until accounts and orders exist. Tests nee
 
 Ask a MySQL administrator to create a restricted user. Do not put the MySQL `root` password in `.env`.
 
+Laravel uses `DB_HOST=127.0.0.1`, so create the local account for both `localhost` and `127.0.0.1`. Use a unique password. Do not grant rights on other databases.
+
 ```sql
 CREATE DATABASE thulika CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
 CREATE DATABASE thulika_test CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
 CREATE USER 'thulika'@'localhost' IDENTIFIED BY 'choose-a-strong-password';
-GRANT ALL PRIVILEGES ON thulika.* TO 'thulika'@'localhost';
-GRANT ALL PRIVILEGES ON thulika_test.* TO 'thulika'@'localhost';
+CREATE USER 'thulika'@'127.0.0.1' IDENTIFIED BY 'choose-a-strong-password';
+GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, INDEX, ALTER, REFERENCES, LOCK TABLES, CREATE TEMPORARY TABLES ON thulika.* TO 'thulika'@'localhost';
+GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, INDEX, ALTER, REFERENCES, LOCK TABLES, CREATE TEMPORARY TABLES ON thulika.* TO 'thulika'@'127.0.0.1';
+GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, INDEX, ALTER, REFERENCES, LOCK TABLES, CREATE TEMPORARY TABLES ON thulika_test.* TO 'thulika'@'localhost';
+GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, INDEX, ALTER, REFERENCES, LOCK TABLES, CREATE TEMPORARY TABLES ON thulika_test.* TO 'thulika'@'127.0.0.1';
 ```
+
+On the current development machine those accounts have not been created yet. That change needs the owner's approval.
 
 Put the password in `DB_PASSWORD` in `.env`, then:
 
