@@ -20,3 +20,7 @@ Only the current `main` branch is maintained. The project is in development and 
 - [Test plan](docs/SECURITY-TEST-PLAN.md)
 - [Findings](docs/SECURITY-FINDINGS.md)
 - [Production security](docs/PRODUCTION-SECURITY.md)
+- [Local Apache setup](docs/LOCAL-APACHE-SETUP.md)
+- [Backup and restore](docs/BACKUP-RESTORE.md)
+
+Local development uses HTTP on `thulika.localhost` only. Production requires HTTPS. The Apache site must serve `public/` and refuse `.env`, Git files, logs, dumps and setup scripts.

@@ -139,7 +139,7 @@ Two gates are mandatory: every milestone ends with the security gate in `SECURIT
 
 ### Development folder inside Apache's web root
 
-The project sits in `/var/www/html`, which Apache serves. By default the project folder is readable only by its owner, so Apache cannot read any of it, and development uses `php artisan serve`. The optional `scripts/apache-local.sh` adds a rule that serves only `public/`, only to the same computer. In production, the web server must point at `public/` only.
+The project may sit in a folder Apache already serves. The dedicated local site is `http://thulika.localhost`, with DocumentRoot set to `public/` only, and access limited to this computer. Until that site is enabled, keep the project folder private. `php artisan serve` remains available for troubleshooting. In production, the web server must point at `public/` only.
 
 ## 7. Frontend
 

@@ -35,6 +35,14 @@ Three more concepts (D, E, F) as full homepage previews, and a comparison of all
 
 - **You choose one design before M003 starts.**
 
+## M002.2: Persistent local development and cross-platform portability
+
+Apache serves `http://thulika.localhost` from `public/` only. Setup scripts, Apache templates and documentation cover Ubuntu and Windows. Design concepts stay unchanged.
+
+- The site works without `php artisan serve` and without `npm run dev`.
+- System Apache changes wait for the owner's approval.
+- **M003 still waits for the design choice.**
+
 ## M003: Extraordinary homepage
 
 Cinematic hero, ribbon journey, occasion index, seasonal feature, story, product edit, hamper invitation, bag drawer with mock contents.

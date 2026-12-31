@@ -23,20 +23,23 @@ The project never installs or upgrades system software. If something is missing,
 ## Install
 
 ```bash
-git clone <repository> thulika
-cd thulika
-./setup.sh
-php artisan serve
+git clone https://github.com/suchithrass119/thulika-hampers.git
+cd thulika-hampers
+bash setup.sh
 ```
 
-Open http://127.0.0.1:8000. While editing styles or scripts, run `npm run dev` in a second terminal.
+Windows uses `.\setup.ps1` or `setup.bat`. Details: [SETUP-UBUNTU.md](SETUP-UBUNTU.md), [SETUP-WINDOWS.md](SETUP-WINDOWS.md).
 
-`setup.sh` checks requirements, installs from the lock files, creates `.env` if there is none, and builds assets. It refuses to run as root, never changes an existing `.env`, and can be run again at any time.
+The permanent local address is `http://thulika.localhost` after Apache is configured. See [LOCAL-APACHE-SETUP.md](LOCAL-APACHE-SETUP.md). `php artisan serve` is optional.
+
+While editing styles or scripts, run `npm run build` before viewing the site on Apache. `npm run dev` is optional.
+
+`setup.sh` checks requirements, installs from the lock files, creates `.env` if there is none, and builds assets. It refuses to run as root, never overwrites credentials, and can be run again at any time.
 
 | Command | Effect |
 | --- | --- |
 | `./setup.sh --check` | Checks requirements, changes nothing |
-| `./setup.sh --migrate` | Also runs migrations |
+| `./setup.sh --migrate` | Also runs migrations and the seeder when the database is ready |
 | `PHP_BIN=php8.2 ./setup.sh` | Uses a specific PHP |
 
 ## Database
@@ -55,20 +58,9 @@ The application refuses to start with the MySQL `root` account. Put the password
 
 ## If the project is inside a web server folder
 
-Under `/var/www/html`, Apache would serve the source code and `.env`. Without changing Apache, keep the folder private:
+Under `/var/www/html`, Apache would serve the source code and `.env` if the project root were reachable. Enable the default-host deny rule before relaxing folder permissions. The dedicated host serves only `public/`, only to this computer. See [LOCAL-APACHE-SETUP.md](LOCAL-APACHE-SETUP.md).
 
-```bash
-chmod 700 /var/www/html/thulika
-```
-
-To open the site through Apache as well, at `http://localhost/thulika/public/index.php`, run this optional script. It adds one Apache rule that serves only `public/`, only to the same computer, and blocks everything else:
-
-```bash
-sudo ./scripts/apache-local.sh            # enable
-sudo ./scripts/apache-local.sh --remove   # undo
-```
-
-Git does not store folder permissions, so repeat the step you chose on each machine where the project is in such a folder. `setup.sh` warns if it is needed. A clone in your home directory avoids the issue.
+The older helper `scripts/apache-local.sh` is kept for the previous `localhost/.../public` rule. Prefer the `thulika.localhost` site.
 
 ## Quality checks
 
@@ -90,8 +82,8 @@ With the site running, open `/dev/design-system`. It exists only when `APP_ENV` 
 
 | Command | Purpose |
 | --- | --- |
-| `node scripts/verify-design.mjs http://127.0.0.1:8000` | Browser checks at seven widths. Needs Google Chrome. Screenshots go to `.tools/design-review`. |
-| `node scripts/verify-concepts.mjs http://127.0.0.1:8000` | Browser checks for the six homepage previews. Compare them at `/dev/design-system/compare`. |
+| `node scripts/verify-design.mjs` | Browser checks at seven widths. Defaults to `http://thulika.localhost`. Needs Google Chrome. |
+| `node scripts/verify-concepts.mjs` | Browser checks for the six homepage previews. Compare them at `/dev/design-system/compare`. |
 | `composer images` | Prepares photographs after one is replaced. `setup.sh` also runs it. |
 | `npm run icons` | Rebuilds the icon file after changing the list in `scripts/build-icons.mjs` |
 

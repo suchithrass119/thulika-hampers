@@ -8,28 +8,51 @@ The project is in development. See [progress](docs/PROGRESS.md) for what exists 
 
 ## Quick start
 
-Needs PHP 8.2+, Composer 2, Node.js 22.12+ and npm.
+Needs PHP 8.2 for local development, Composer 2, Node.js 22.12+ and npm.
+
+Ubuntu:
 
 ```bash
-./setup.sh
-php artisan serve
+git clone https://github.com/suchithrass119/thulika-hampers.git
+cd thulika-hampers
+bash setup.sh
 ```
 
-Then open http://127.0.0.1:8000. No database is needed yet.
+Windows:
+
+```powershell
+git clone https://github.com/suchithrass119/thulika-hampers.git
+cd thulika-hampers
+.\setup.ps1
+```
+
+Or `setup.bat` from Command Prompt.
+
+The permanent local address is [http://thulika.localhost](http://thulika.localhost), served by Apache. See [local Apache setup](docs/LOCAL-APACHE-SETUP.md). `php artisan serve` remains available for troubleshooting.
+
+No database is needed to open the current pages. Tests need MySQL 8.
 
 ## Common commands
 
 | Command | Purpose |
 | --- | --- |
-| `npm run dev` | Rebuild assets while editing |
-| `npm run build` | Production assets |
+| `npm run build` | Compile CSS and JavaScript for Apache |
+| `npm run dev` | Optional live rebuild while editing |
 | `composer check` | Every quality check and test |
 | `composer security` | Package audits and security tests |
 | `composer format` | Fix code style |
 
+After frontend edits, run `npm run build` before reviewing the site on Apache.
+
 ## Documentation
 
-- [Installation](docs/INSTALLATION.md)
+- [Ubuntu setup](docs/SETUP-UBUNTU.md)
+- [Windows setup](docs/SETUP-WINDOWS.md)
+- [Local Apache setup](docs/LOCAL-APACHE-SETUP.md)
+- [Installation notes](docs/INSTALLATION.md)
+- [Database transfer](docs/DATABASE-TRANSFER.md)
+- [Backup and restore](docs/BACKUP-RESTORE.md)
+- [Cross-platform compatibility](docs/CROSS-PLATFORM-COMPATIBILITY.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Database design](docs/DATABASE.md)
 - [Roadmap](docs/ROADMAP.md)
@@ -40,4 +63,4 @@ Then open http://127.0.0.1:8000. No database is needed yet.
 
 ## Before going live
 
-PHP 8.2 is for local development only. Production needs a security-supported PHP and Laravel version, and the [release gate](docs/SECURITY-CHECKLIST.md#production-release-gate) must be complete.
+PHP 8.2 is for local development only. Production needs a security-supported PHP and Laravel version, HTTPS, and the [release gate](docs/SECURITY-CHECKLIST.md#production-release-gate).

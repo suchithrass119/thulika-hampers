@@ -24,3 +24,8 @@ Homestead.json
 Homestead.yaml
 Thumbs.db
 /.tools
+*.sql
+*.sql.gz
+*.dump
+/backups
+/storage/backups

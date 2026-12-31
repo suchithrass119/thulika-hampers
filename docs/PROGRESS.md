@@ -7,6 +7,7 @@ Updated at the end of each milestone. Only verified results are listed as passin
 | M001 Project foundation | Complete, approved for local development |
 | M002 Premium brand design system | Reviewed; choice deferred |
 | M002.1 Additional design exploration | Built, awaiting your choice among six designs |
+| M002.2 Persistent local environment | Ubuntu Apache site verified; Windows runtime pending |
 | M003 to M012 | Not started |
 
 ## M001: Project foundation (29 December 2026)
@@ -111,3 +112,12 @@ Compressed sizes: styles 12 KB, scripts 26 KB, animation 46 KB loaded separately
 | Security gate | Passed for local development |
 
 Full details, limits and image specifications are in `M002-1-DESIGN-EXPLORATION.md`.
+
+## M002.2: Persistent local environment (31 December 2026)
+
+- Apache serves `http://thulika.localhost` from `public/` only.
+- The default localhost site still works and cannot read the project folder.
+- Ubuntu setup scripts, Windows scripts, Apache templates and documentation were added.
+- Windows, XAMPP, Laragon and reboot remain unverified.
+
+See `M002-2-LOCAL-ENVIRONMENT-REPORT.md`.

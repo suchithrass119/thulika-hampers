@@ -20,6 +20,8 @@ Location: `tests/Feature/Security`. Run with `composer security`.
 | Risky constructs in source | Exists |
 | SVG files hold nothing active | Exists |
 | Design pages absent in production; hostile input refused; no inline code (`tests/Feature/DesignSystem`) | Exists |
+| Portable setup files, Apache templates, no machine paths in source | Exists |
+| Apache refuses `.env`, Git files, logs and setup scripts on `thulika.localhost` | After the virtual host is enabled |
 
 ### To be added with each feature
 

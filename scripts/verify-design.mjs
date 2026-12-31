@@ -10,13 +10,17 @@ import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-const base = new URL(process.argv[2] ?? 'http://127.0.0.1:8000');
+const base = new URL(process.argv[2] ?? process.env.THULIKA_URL ?? 'http://thulika.localhost');
 const out = process.argv[3] ?? '.tools/design-review';
 const directions = ['timeless', 'romantic', 'artisan'];
 const widths = [320, 375, 390, 768, 1024, 1440, 1920];
 
-if (!['127.0.0.1', 'localhost'].includes(base.hostname)) {
+if (!isLocalHost(base.hostname)) {
     throw new Error('This script only checks a local site.');
+}
+
+function isLocalHost(hostname) {
+    return hostname === '127.0.0.1' || hostname === 'localhost' || hostname.endsWith('.localhost');
 }
 
 mkdirSync(out, { recursive: true });

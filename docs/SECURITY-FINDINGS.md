@@ -105,3 +105,30 @@ Not tested: other browsers, real phones, screen readers, text contrast over phot
 Not tested: other browsers, HTTPS, a real production server, an active scan with OWASP ZAP.
 
 **Gate result:** no open Critical or High finding applies to local development. SF-010 blocks public release. Awaiting the owner's approval.
+
+## Gate record: M002.2, 31 December 2026
+
+| # | Review | Result |
+| --- | --- | --- |
+| 1 | Attack surface | Dedicated Apache host for `thulika.localhost`. Default host denies the project folder. |
+| 2 | Authentication and authorization | No accounts yet. Design routes remain local-only. |
+| 3 | Input validation | Unchanged from M002.1 |
+| 4 | Database queries | Application still has no feature queries. The `thulika` database user cannot log in; nothing was changed. |
+| 5 | Output escaping | Unchanged. Browser checks passed on the Apache host. |
+| 6 | Dependencies | Composer and npm audits: no known issues. GitHub Actions pinned to commit SHAs. |
+| 7 | Tests | 59 passed, 2236 assertions. `composer security`: 18 passed. |
+| 8 | Secrets | Gitleaks: no leaks. Semgrep: 0 findings. |
+| 9 | Findings | SF-011 confirmed still present on the default host. Not a Thulika regression. |
+| 10 | Remaining risk | SF-010, SF-011, SF-012. Windows runtime, reboot, and remote-device access pending. |
+
+| Protection | State |
+| --- | --- |
+| Default host cannot read Thulika source, `.env`, Git, logs, docs or setup scripts | Tested, 403 |
+| Thulika host serves only `public/` | Tested |
+| phpMyAdmin remains on localhost and is refused on `thulika.localhost` | Tested |
+| Apache group cannot write application source | Permission bits checked |
+| Windows / XAMPP / Laragon | Not tested |
+
+Not tested: another device on the LAN, reboot, HTTPS, production.
+
+**Gate result:** no open Critical or High finding was introduced by this local Apache setup. SF-010 blocks public release. SF-011 remains an owner action. The server is not production-ready.

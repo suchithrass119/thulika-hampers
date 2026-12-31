@@ -31,5 +31,52 @@ class ProjectConfigurationTest extends TestCase
         $this->assertContains('.env', $ignored);
         $this->assertContains('/vendor', $ignored);
         $this->assertContains('/node_modules', $ignored);
+        $this->assertContains('*.sql', $ignored);
+    }
+
+    public function test_local_url_template_uses_the_apache_hostname(): void
+    {
+        $template = (string) file_get_contents(base_path('.env.example'));
+
+        $this->assertMatchesRegularExpression('/^APP_URL=http:\/\/thulika\.localhost$/m', $template);
+    }
+
+    public function test_portable_setup_and_apache_templates_exist(): void
+    {
+        foreach ([
+            'setup.sh',
+            'setup.ps1',
+            'setup.bat',
+            'scripts/apache/thulika.localhost.ubuntu.conf',
+            'scripts/apache/thulika-deny-default.ubuntu.conf',
+            'scripts/apache/thulika.localhost.xampp.conf',
+            'scripts/apache/thulika.localhost.laragon.conf',
+        ] as $file) {
+            $this->assertFileExists(base_path($file), $file);
+        }
+
+        $ubuntu = (string) file_get_contents(base_path('scripts/apache/thulika.localhost.ubuntu.conf'));
+        $this->assertStringContainsString('ServerName thulika.localhost', $ubuntu);
+        $this->assertStringContainsString('PROJECT_ROOT/public', $ubuntu);
+        $this->assertStringContainsString('Require local', $ubuntu);
+        $this->assertStringContainsString('AllowOverride None', $ubuntu);
+        $this->assertStringNotContainsString('AllowOverride All', $ubuntu);
+        $this->assertStringNotContainsString('/var/www/html/thulika', $ubuntu);
+
+        $deny = (string) file_get_contents(base_path('scripts/apache/thulika-deny-default.ubuntu.conf'));
+        $this->assertStringContainsString('Require all denied', $deny);
+        $this->assertStringContainsString('PROJECT_ROOT', $deny);
+    }
+
+    public function test_application_source_has_no_machine_paths(): void
+    {
+        $script = base_path('scripts/check-portability.php');
+        $this->assertFileExists($script);
+
+        $output = [];
+        $status = 0;
+        exec(escapeshellarg(PHP_BINARY).' '.escapeshellarg($script), $output, $status);
+
+        $this->assertSame(0, $status, implode("\n", $output));
     }
 }

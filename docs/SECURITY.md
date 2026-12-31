@@ -21,6 +21,7 @@ Target: OWASP ASVS Level 2, with the OWASP Top 10 as the minimum. The rules deve
 | Source | Test that fails on unescaped output, raw SQL, unguarded models, code execution, unsafe DOM writes | In place. A tripwire, not a full analysis. |
 | Supply chain | Lock files, audits, npm install scripts disabled, no Composer plugins | In place |
 | Secrets | `.env` ignored by Git and owner-readable, empty template | In place |
+| Local Apache | DocumentRoot is `public/`, default-host deny, local-only access | In place on this Ubuntu machine. Windows hosts are not verified. |
 | Authentication | Fortify, throttling, two-factor for admins | M005 |
 | Authorization | Policies, ownership checks, access tests | M005 onwards |
 | Uploads | Validation, re-encoding, private storage | M006 |

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 #
-# Optional. Lets the local Apache serve this project at
-#   http://localhost/<folder>/public/index.php
-# Only public/ is served, and only to this computer. The rest stays blocked.
+# Optional legacy helper. The permanent local site is the dedicated virtual host
+# for http://thulika.localhost, documented in docs/LOCAL-APACHE-SETUP.md.
+# This script still serves only public/, and only to this computer.
 #
 #   sudo ./scripts/apache-local.sh            enable
 #   sudo ./scripts/apache-local.sh --remove   undo
