@@ -14,7 +14,7 @@ A PHP version and a Laravel version that both receive security updates. PHP 8.2 
 | `APP_DEBUG` | `false` |
 | `APP_URL` | The real `https://` address. Requests for any other host are refused, including health checks by IP address. |
 | `APP_KEY` | Unique to production, stored in a password manager |
-| `DB_USERNAME` | The restricted runtime account |
+| `DB_USERNAME` | The restricted runtime account. Review privileges again before production and keep migration rights on a separate account wherever practical. |
 | `LOG_LEVEL` | `warning` |
 | `SESSION_DRIVER` | `database` |
 | `SESSION_SECURE_COOKIE` | Leave unset; it is secure in production |

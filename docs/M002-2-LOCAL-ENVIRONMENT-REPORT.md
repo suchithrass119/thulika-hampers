@@ -1,6 +1,8 @@
 # M002.2 local environment report
 
-Status: **Ubuntu local Apache site and restricted MySQL users are working. Windows XAMPP, Laragon, WSL2, reboot and another-device access remain unverified. This server is not production-ready.**
+Status: **APPROVED FOR LOCAL DEVELOPMENT — PENDING PLATFORM AND ENVIRONMENT VERIFICATION.**
+
+Ubuntu local Apache and restricted MySQL users are working. Windows XAMPP, Laragon, WSL2, reboot and another-device access remain unverified. This server is not production-ready. Before production deployment, review database privileges again and separate runtime privileges from migration privileges wherever practical.
 
 Passing tests do not mean the application is secure.
 
@@ -195,15 +197,20 @@ Do not treat this computer as production-ready while those findings remain.
 | M002.1 commit `8dd203e` | PASS pushed |
 | M002.2 commit `e5ea01e` | PASS pushed |
 | Remaining-work documentation `acdcec6` | PASS pushed |
-| Database configuration | Recorded after this report update |
+| Database configuration `a13b070` | PASS pushed |
+| Local-development approval | Recorded after this report update |
 | Force push | Not used |
 
 ## Pending requirements
 
-- Reboot persistence
-- Windows XAMPP, Laragon and WSL2 runtime
-- Access from another device
-- Owner action on SF-011
+These items are not passed:
+
+- Reboot persistence verification — PENDING
+- Windows XAMPP runtime verification — PENDING
+- Windows Laragon runtime verification — PENDING
+- WSL2 runtime verification — PENDING
+- Network isolation verification from another device — PENDING
+- Existing server security finding SF-011 — OPEN
 - Design choice before M003
 
 ## Rollback

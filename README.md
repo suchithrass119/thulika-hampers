@@ -4,7 +4,7 @@
 
 A premium gifting storefront and administration, built with Laravel 12, Blade, Tailwind CSS and MySQL 8.
 
-The project is in development. See [progress](docs/PROGRESS.md) for what exists today.
+The project is in development. M002.2 is approved for local development, with platform and environment checks still pending. See [progress](docs/PROGRESS.md) for what exists today.
 
 ## Quick start
 

@@ -4,17 +4,17 @@
 
 ## How to view
 
-Start the site with `php artisan serve`. These pages exist only when `APP_ENV` is `local` or `testing`.
+Open the permanent local Apache address. These pages exist only when `APP_ENV` is `local` or `testing`. `php artisan serve` remains optional for troubleshooting.
 
 | Page | Address |
 | --- | --- |
-| Compare all six | http://127.0.0.1:8000/dev/design-system/compare |
-| A. Timeless Luxury | http://127.0.0.1:8000/dev/design-system/preview/timeless |
-| B. Romantic Boutique | http://127.0.0.1:8000/dev/design-system/preview/romantic |
-| C. Contemporary Artisan | http://127.0.0.1:8000/dev/design-system/preview/artisan |
-| D. Royal Botanical Luxury | http://127.0.0.1:8000/dev/design-system/preview/royal |
-| E. Modern Minimalist Luxury | http://127.0.0.1:8000/dev/design-system/preview/minimal |
-| F. Enchanted Floral Boutique | http://127.0.0.1:8000/dev/design-system/preview/enchanted |
+| Compare all six | http://thulika.localhost/dev/design-system/compare |
+| A. Timeless Luxury | http://thulika.localhost/dev/design-system/preview/timeless |
+| B. Romantic Boutique | http://thulika.localhost/dev/design-system/preview/romantic |
+| C. Contemporary Artisan | http://thulika.localhost/dev/design-system/preview/artisan |
+| D. Royal Botanical Luxury | http://thulika.localhost/dev/design-system/preview/royal |
+| E. Modern Minimalist Luxury | http://thulika.localhost/dev/design-system/preview/minimal |
+| F. Enchanted Floral Boutique | http://thulika.localhost/dev/design-system/preview/enchanted |
 
 - The **Switch design** button in the lower left moves between designs.
 - Add `?view=clean`, or choose **Hide this**, to see a page with no review controls.

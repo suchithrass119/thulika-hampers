@@ -13,7 +13,7 @@
 | ID | Severity | Finding | Reason |
 | --- | --- | --- | --- |
 | SF-014 | Low | Laravel skips the trusted host check when `APP_ENV=local` | Local only; the development server listens on 127.0.0.1. Staging must not use `local`. |
-| SF-015 | Low | Each local database user has schema rights on its own database, including CREATE, ALTER and DROP | Needed for migrations. Production uses separate accounts. The development user cannot open the test database, and the test user cannot open the development database. |
+| SF-015 | Low | Each local database user has schema rights on its own database, including CREATE, ALTER and DROP | Needed for migrations. Production uses separate accounts. The development user cannot open the test database, and the test user cannot open the development database. Before production, review privileges again and separate runtime rights from migration rights wherever practical. |
 | SF-016 | Informational | The `XSRF-TOKEN` cookie is readable by scripts | Laravel's design. It is not the session cookie, which is HttpOnly. |
 
 ## Fixed
@@ -135,3 +135,5 @@ Not tested: other browsers, HTTPS, a real production server, an active scan with
 Not tested: another device on the LAN, reboot, HTTPS, production, live Apache rollback.
 
 **Gate result:** no open Critical or High finding was introduced by this local Apache setup. SF-010 blocks public release. SF-011 remains an owner action. The server is not production-ready.
+
+**Owner decision, 31 December 2026:** APPROVED FOR LOCAL DEVELOPMENT — PENDING PLATFORM AND ENVIRONMENT VERIFICATION. Reboot persistence, Windows XAMPP, Windows Laragon, WSL2, another-device isolation and SF-011 are not marked as passed.

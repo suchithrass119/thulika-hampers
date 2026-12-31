@@ -7,8 +7,37 @@ Updated at the end of each milestone. Only verified results are listed as passin
 | M001 Project foundation | Complete, approved for local development |
 | M002 Premium brand design system | Reviewed; choice deferred |
 | M002.1 Additional design exploration | Built, awaiting your choice among six designs |
-| M002.2 Persistent local environment | Ubuntu Apache and restricted MySQL users verified; XAMPP/Laragon/WSL2 pending |
+| M002.2 Persistent local environment | APPROVED FOR LOCAL DEVELOPMENT — PENDING PLATFORM AND ENVIRONMENT VERIFICATION |
 | M003 to M012 | Not started |
+
+## Standing project requirements
+
+These remain mandatory throughout the project:
+
+- Maximum security.
+- Windows and Ubuntu portability.
+- Permanent Apache localhost access.
+- Separate development and testing databases.
+- Restricted database users.
+- Strong, unique passwords.
+- GitHub synchronization.
+- Mandatory security gate at every milestone.
+- Zero additional development expenses.
+
+Before production deployment, review database privileges again and separate runtime privileges from migration privileges wherever practical.
+
+## Pending platform and environment verification
+
+These items are not passed:
+
+| Item | Status |
+| --- | --- |
+| Reboot persistence verification | PENDING |
+| Windows XAMPP runtime verification | PENDING |
+| Windows Laragon runtime verification | PENDING |
+| WSL2 runtime verification | PENDING |
+| Network isolation verification from another device | PENDING |
+| Existing server security finding SF-011 | OPEN |
 
 ## M001: Project foundation (29 December 2026)
 
@@ -115,12 +144,15 @@ Full details, limits and image specifications are in `M002-1-DESIGN-EXPLORATION.
 
 ## M002.2: Persistent local environment (31 December 2026)
 
+**Status: APPROVED FOR LOCAL DEVELOPMENT — PENDING PLATFORM AND ENVIRONMENT VERIFICATION.**
+
 - Apache serves `http://thulika.localhost` from `public/` only.
 - The default localhost site still works and cannot read the project folder.
 - Ubuntu setup scripts, Windows scripts, Apache templates and documentation were added.
 - Ubuntu MySQL 8.4 CI and Windows PHP 8.2 CI passed.
 - Fresh GitHub clone installation passed on this Ubuntu machine.
 - Dedicated databases and restricted local users `thulika` and `thulika_test` were created. Passwords were not committed.
-- Windows XAMPP, Laragon, WSL2, reboot and another-device access remain unverified.
+- All six design concepts remain available. No design was chosen. M003 has not started.
+- Reboot persistence, Windows XAMPP, Windows Laragon, WSL2, another-device isolation and SF-011 remain pending or open.
 
 See `M002-2-LOCAL-ENVIRONMENT-REPORT.md`.

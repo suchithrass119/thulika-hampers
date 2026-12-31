@@ -41,6 +41,8 @@ Apache serves `http://thulika.localhost` from `public/` only. Setup scripts, Apa
 
 - The site works without `php artisan serve` and without `npm run dev`.
 - System Apache changes wait for the owner's approval.
+- **Status: APPROVED FOR LOCAL DEVELOPMENT — PENDING PLATFORM AND ENVIRONMENT VERIFICATION.**
+- Reboot, Windows XAMPP, Laragon, WSL2, another-device isolation and SF-011 remain pending or open.
 - **M003 still waits for the design choice.**
 
 ## M003: Extraordinary homepage

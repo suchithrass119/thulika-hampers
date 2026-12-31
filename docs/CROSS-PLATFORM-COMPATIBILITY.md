@@ -54,7 +54,9 @@ php scripts/check-portability.php
 | Windows XAMPP runtime | PENDING |
 | Windows Laragon runtime | PENDING |
 | WSL2 runtime | PENDING |
+| Reboot persistence | PENDING |
+| Network isolation from another device | PENDING |
 | Fresh GitHub clone prerequisite check | PASS |
 | Complete fresh GitHub clone installation | PASS on this Ubuntu machine |
 
-A Windows CI pass does not prove XAMPP or Laragon.
+A Windows CI pass does not prove XAMPP or Laragon. M002.2 is approved for local development while those pending items remain open.
