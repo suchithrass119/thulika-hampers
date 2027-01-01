@@ -36,6 +36,7 @@ class ProjectConfigurationTest extends TestCase
 
         $this->assertContains('.env', $ignored);
         $this->assertContains('.env.testing', $ignored);
+        $this->assertContains('/deploy', $ignored);
         $this->assertContains('/vendor', $ignored);
         $this->assertContains('/node_modules', $ignored);
         $this->assertContains('*.sql', $ignored);
@@ -55,6 +56,12 @@ class ProjectConfigurationTest extends TestCase
             'setup.ps1',
             'setup.bat',
             '.env.testing.example',
+            'scripts/export-static-demo.php',
+            'scripts/scan-static-demo.php',
+            'scripts/deploy-infinityfree.php',
+            'scripts/deploy-infinityfree.sh',
+            'scripts/deploy-infinityfree.ps1',
+            'scripts/verify-infinityfree-demo.php',
             'scripts/apache/thulika.localhost.ubuntu.conf',
             'scripts/apache/thulika-deny-default.ubuntu.conf',
             'scripts/apache/thulika.localhost.xampp.conf',

@@ -137,3 +137,60 @@ Not tested: another device on the LAN, reboot, HTTPS, production, live Apache ro
 **Gate result:** no open Critical or High finding was introduced by this local Apache setup. SF-010 blocks public release. SF-011 remains an owner action. The server is not production-ready.
 
 **Owner decision, 31 December 2026:** APPROVED FOR LOCAL DEVELOPMENT — PENDING PLATFORM AND ENVIRONMENT VERIFICATION. Reboot persistence, Windows XAMPP, Windows Laragon, WSL2, another-device isolation and SF-011 are not marked as passed.
+
+## Gate record: M002.4, 1 January 2027
+
+| # | Review | Result |
+| --- | --- | --- |
+| 1 | Attack surface | No new public Laravel routes. A local export command writes an ignored static package. Full Laravel on InfinityFree was rejected because `htdocs` cannot isolate `public/`. |
+| 2 | Authentication and authorization | No accounts, registration, checkout or orders in the demonstration package. |
+| 3 | Input validation | The export takes no visitor input. Local preview routes remain local and testing only. |
+| 4 | Database queries | No new application queries. The export renders existing local pages. |
+| 5 | Output escaping | Existing Blade escaping is preserved. The demonstration notice is fixed text. |
+| 6 | Dependencies | Composer and npm audits: no known issues. No new packages. |
+| 7 | Tests | 62 passed, 2252 assertions. `composer security`: 20 passed, 135 assertions. |
+| 8 | Secrets | Gitleaks 8.30.1: no leaks. Semgrep 1.190.0: 0 findings, including the export script. The package scan found no `.env`, PHP, Git metadata, `APP_KEY` or database password. |
+| 9 | Findings | No new Critical, High or Medium finding. |
+| 10 | Remaining risk | SF-010 still blocks a real public shop. InfinityFree itself was not tested, because nothing was published. |
+
+| Check | Result |
+| --- | --- |
+| Package has no PHP, `.env`, Git metadata, Laravel source, docs or dumps | Pass |
+| Package has no `thulika.localhost`, `127.0.0.1`, `localhost` or `/dev/design-system` | Pass |
+| HTML, JavaScript and `.htaccess` stay inside InfinityFree size limits | Pass |
+| Comparison page and designs A–F open from the static package on `127.0.0.1` | Pass |
+| Desktop and phone-width layouts reviewed locally | Pass |
+| Live local Apache site still serves `http://thulika.localhost` | Pass |
+| Ubuntu Apache exposed, port-forwarded or tunnelled | Not done |
+
+Not tested: an InfinityFree account, file upload, live HTTPS on `thulikahampers.gt.tc`, Windows export, other browsers, and an active scan of a public host.
+
+**Gate result:** no open Critical or High finding was introduced by this static demonstration work. SF-010 still blocks a real production shop. The demonstration package is ready for the owner's review and has not been published.
+
+## Gate record: M002.4 automated upload attempt, 1 January 2027
+
+| # | Review | Result |
+| --- | --- | --- |
+| 1 | Attack surface | Local FTPS deploy scripts were added. No new Laravel routes. The scripts refuse plain FTP and do not delete unrelated remote files. |
+| 2 | Authentication and authorization | No shop accounts. The FTP password is requested only after explicit FTPS is confirmed, then kept out of Git. |
+| 3 | Input validation | Host, port, username and remote directory are checked before upload. |
+| 4 | Database queries | None. |
+| 5 | Output escaping | The scripts print file names and progress, never the password. |
+| 6 | Dependencies | Composer and npm audits: no known issues. No new packages. `curl`, PHP cURL and FileZilla were already installed. `lftp` was not installed. |
+| 7 | Tests | 62 passed, 2257 assertions. `composer security`: 20 passed, 135 assertions. |
+| 8 | Secrets | Gitleaks 8.30.1: no leaks. Semgrep 1.190.0: 0 findings. No FTP password is in the repository. |
+| 9 | Findings | No new Critical, High or Medium finding. |
+| 10 | Remaining risk | SF-010 still blocks a real public shop. The demonstration was not uploaded because outbound FTP port 21 timed out from this machine. |
+
+| Check | Result |
+| --- | --- |
+| `https://thulikahampers.gt.tc` reachable | Yes. InfinityFree placeholder is still shown |
+| Certificate for `*.gt.tc` | Valid, expires 17 February 2027 |
+| Designs A–F on the public host | Not present. Upload did not occur |
+| Outbound FTPS to `ftpupload.net:21` | Timed out again after the owner supplied FTP username, hostname, port and `/htdocs/`. Password was not requested |
+| Website IP `185.27.134.127` | Reachable on HTTPS. Not used as the FTP host |
+| Local Apache still local | Pass |
+
+Not tested: a successful FTPS login, file upload, public design pages, Windows deploy, and rollback on the live host.
+
+**Gate result:** no open Critical or High finding was introduced by the deploy scripts. The public demonstration is not live. SF-010 still blocks a real production shop.

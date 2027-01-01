@@ -8,6 +8,7 @@ Updated at the end of each milestone. Only verified results are listed as passin
 | M002 Premium brand design system | Reviewed; choice deferred |
 | M002.1 Additional design exploration | Built, awaiting your choice among six designs |
 | M002.2 Persistent local environment | APPROVED FOR LOCAL DEVELOPMENT — PENDING PLATFORM AND ENVIRONMENT VERIFICATION |
+| M002.4 Zero-cost public demonstration | Upload approved; blocked because outbound FTP port 21 timed out |
 | M003 to M012 | Not started |
 
 ## Standing project requirements
@@ -156,3 +157,16 @@ Full details, limits and image specifications are in `M002-1-DESIGN-EXPLORATION.
 - Reboot persistence, Windows XAMPP, Windows Laragon, WSL2, another-device isolation and SF-011 remain pending or open.
 
 See `M002-2-LOCAL-ENVIRONMENT-REPORT.md`.
+
+## M002.4: Zero-cost public demonstration (1 January 2027)
+
+**Status: upload approved. The public demonstration has not been uploaded.**
+
+- Full Laravel deployment on InfinityFree is unsuitable, because `htdocs` cannot be limited to `public/`.
+- A static demonstration export was prepared for designs A–F. Design G is not implemented.
+- Reusable FTPS deploy scripts were added for Ubuntu and Windows.
+- `https://thulikahampers.gt.tc` currently shows the InfinityFree placeholder. HTTPS for `*.gt.tc` is present.
+- Outbound connections from this Ubuntu machine to FTP port 21 timed out again after the owner supplied the FTP username, hostname, port and `/htdocs/` destination. The password was not requested and no files were uploaded. `ftpupload.net` remains the FTP host; the website IP is not used for FTP.
+- Local Apache remains local-only. No port forwarding or public tunnel was created.
+
+See `M002-4-FREE-HOSTING.md`.

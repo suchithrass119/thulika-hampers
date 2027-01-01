@@ -45,6 +45,14 @@ Apache serves `http://thulika.localhost` from `public/` only. Setup scripts, Apa
 - Reboot, Windows XAMPP, Laragon, WSL2, another-device isolation and SF-011 remain pending or open.
 - **M003 still waits for the design choice.**
 
+## M002.4: Zero-cost public demonstration
+
+A static export of the current design previews, intended for InfinityFree at `https://thulikahampers.gt.tc` if approved. Full Laravel deployment on that host is unsuitable. Details in `M002-4-FREE-HOSTING.md`.
+
+- No design is chosen.
+- M003 still waits for the design choice.
+- Upload was approved. The public demonstration is not live yet, because outbound FTP from the current machine timed out.
+
 ## M003: Extraordinary homepage
 
 Cinematic hero, ribbon journey, occasion index, seasonal feature, story, product edit, hamper invitation, bag drawer with mock contents.

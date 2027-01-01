@@ -22,6 +22,9 @@ Location: `tests/Feature/Security`. Run with `composer security`.
 | SVG files hold nothing active | Exists |
 | Design pages absent in production; hostile input refused; no inline code (`tests/Feature/DesignSystem`) | Exists |
 | Portable setup files, Apache templates, no machine paths in source | Exists |
+| Static demonstration export script exists; `/deploy` is ignored by Git | Exists |
+| Exported package scanned for PHP, secrets, localhost addresses and InfinityFree file-size limits | Run by `php scripts/export-static-demo.php` and `php scripts/scan-static-demo.php` |
+| InfinityFree deploy scripts exist and do not store FTP passwords | Exists |
 | Apache refuses `.env`, Git files, logs and setup scripts on `thulika.localhost` | Verified on this Ubuntu host after the virtual host was enabled |
 
 ### To be added with each feature

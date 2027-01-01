@@ -4,6 +4,8 @@
 
 Open the live previews at [http://thulika.localhost/dev/design-system/compare](http://thulika.localhost/dev/design-system/compare).
 
+A static demonstration package of the same six designs can be exported with `php scripts/export-static-demo.php`. That package has not been published. See `M002-4-FREE-HOSTING.md`.
+
 ## A. Timeless Luxury
 
 [Live preview](http://thulika.localhost/dev/design-system/preview/timeless)

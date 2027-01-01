@@ -77,6 +77,8 @@ With the site running, open `/dev/design-system`. It exists only when `APP_ENV` 
 | `node scripts/verify-design.mjs` | Browser checks at seven widths. Defaults to `http://thulika.localhost`. Needs Google Chrome. |
 | `node scripts/verify-concepts.mjs` | Browser checks for the six homepage previews. Compare them at `/dev/design-system/compare`. |
 | `composer images` | Prepares photographs after one is replaced. `setup.sh` also runs it. |
+| `php scripts/export-static-demo.php` | Builds the ignored static demonstration package. Run `npm run build` first. |
+| `./scripts/deploy-infinityfree.sh` | Builds, scans and uploads the demonstration to InfinityFree over FTPS. Asks for the password locally. |
 | `npm run icons` | Rebuilds the icon file after changing the list in `scripts/build-icons.mjs` |
 
 ## PHP version policy

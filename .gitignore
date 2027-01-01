@@ -30,3 +30,5 @@ Thumbs.db
 *.dump
 /backups
 /storage/backups
+/deploy
+
