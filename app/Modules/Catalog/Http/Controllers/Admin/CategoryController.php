@@ -4,24 +4,58 @@ namespace App\Modules\Catalog\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Modules\Catalog\Enums\CategoryStatus;
+use App\Modules\Catalog\Http\Requests\AdminIndexRequest;
 use App\Modules\Catalog\Http\Requests\CategoryRequest;
 use App\Modules\Catalog\Models\Category;
 use App\Modules\Catalog\Services\CategoryGuard;
 use App\Modules\Catalog\Services\ImageService;
 use App\Modules\Content\Services\AuditLogger;
 use Illuminate\Contracts\View\View;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
 final class CategoryController extends Controller
 {
-    public function index(): View
+    public function index(AdminIndexRequest $request): View
     {
         $this->authorize('viewAny', Category::class);
 
+        $query = Category::query()->with('parent')->withCount('products');
+        $search = $request->search();
+
+        if ($search !== '') {
+            $like = '%'.addcslashes($search, '%_\\').'%';
+            $query->where(function (Builder $inner) use ($like): void {
+                $inner->where('name', 'like', $like)->orWhere('slug', 'like', $like);
+            });
+        }
+
+        if ($request->filter('status') !== '') {
+            $query->where('status', $request->filter('status'));
+        }
+
+        $parent = $request->filter('parent');
+        if ($parent === 'root') {
+            $query->whereNull('parent_id');
+        } elseif ($parent !== '') {
+            $query->whereHas('parent', fn (Builder $parents) => $parents->where('slug', $parent));
+        }
+
+        match ($request->sort('order')) {
+            'name' => $query->orderBy('name'),
+            'newest' => $query->orderByDesc('created_at'),
+            'oldest' => $query->orderBy('created_at'),
+            'status' => $query->orderBy('status')->orderBy('name'),
+            default => $query->orderBy('sort_order')->orderBy('name'),
+        };
+
         return view('admin.categories.index', [
-            'categories' => Category::query()->with('parent')->orderBy('sort_order')->orderBy('name')->get(),
+            'categories' => $query->paginate($request->perPage())->withQueryString(),
+            'filters' => $request->queryValues(),
+            'parents' => Category::query()->orderBy('name')->get(['id', 'name', 'slug']),
+            'statuses' => CategoryStatus::cases(),
         ]);
     }
 
@@ -41,6 +75,15 @@ final class CategoryController extends Controller
         $audit->record($request->user(), 'category.created', $category, ['slug' => $category->slug]);
 
         return redirect()->route('admin.categories.edit', $category)->with('status', 'Category saved.');
+    }
+
+    public function show(Category $category): View
+    {
+        $this->authorize('view', $category);
+
+        return view('admin.categories.show', [
+            'category' => $category->load(['parent', 'primaryImage', 'products' => fn ($query) => $query->orderBy('name')->limit(20)]),
+        ]);
     }
 
     public function edit(Category $category): View
@@ -70,6 +113,17 @@ final class CategoryController extends Controller
         $audit->record($request->user(), 'category.archived', $category, ['slug' => $category->slug]);
 
         return redirect()->route('admin.categories.index')->with('status', 'Category archived.');
+    }
+
+    public function restore(Request $request, Category $category, AuditLogger $audit): RedirectResponse
+    {
+        $this->authorize('restore', $category);
+        abort_unless($category->status === CategoryStatus::Archived, 404);
+        $category->status = CategoryStatus::Disabled;
+        $category->save();
+        $audit->record($request->user(), 'category.restored', $category, ['slug' => $category->slug]);
+
+        return redirect()->route('admin.categories.edit', $category)->with('status', 'Category restored as inactive.');
     }
 
     private function persist(Category $category, CategoryRequest $request, CategoryGuard $guard, ImageService $images): Category

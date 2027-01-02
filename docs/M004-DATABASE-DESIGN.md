@@ -1,6 +1,6 @@
 # M004: Database Design
 
-2 January 2027. Catalogue tables for local development. Money is stored as integer paise. Floating-point arithmetic is not used.
+2 January 2027. Catalogue tables for local development. Money is stored as integer paise. Floating-point arithmetic is not used. M004.1 added an additive migration only.
 
 The earlier project plan placed catalogue tables in a later milestone. The owner's M004 brief required the schema now. This document describes what was built.
 
@@ -20,11 +20,11 @@ The earlier project plan placed catalogue tables in a later milestone. The owner
 | --- | --- |
 | `users` | Adds `role` and `is_active`. Fortify two-factor columns are also present. |
 | `categories` | Name, slug, description, parent, image, order, status |
-| `occasions` | Public occasion navigation |
-| `collections` | Curated homepage groups, including bestsellers |
+| `occasions` | Public occasion navigation. M004.1 added `status`. |
+| `collections` | Curated homepage groups, including bestsellers. M004.1 added `status`. |
 | `products` | Public ULID, slug, text, status, featured, customizable, demo flag, order |
 | `product_variants` | Default SKU, prices, stock. Ready for later variants. |
-| `product_images` | Private file paths for product or category photographs |
+| `product_images` | Private file paths for product, category, occasion or collection photographs |
 | `category_product` | Product-category links |
 | `occasion_product` | Product-occasion links |
 | `collection_product` | Product-collection links |
@@ -43,8 +43,10 @@ erDiagram
     CATEGORIES ||--o{ PRODUCT_IMAGES : has
     OCCASIONS ||--o{ OCCASION_PRODUCT : contains
     PRODUCTS ||--o{ OCCASION_PRODUCT : belongs
+    OCCASIONS ||--o{ PRODUCT_IMAGES : has
     COLLECTIONS ||--o{ COLLECTION_PRODUCT : contains
     PRODUCTS ||--o{ COLLECTION_PRODUCT : belongs
+    COLLECTIONS ||--o{ PRODUCT_IMAGES : has
     PRODUCT_VARIANTS ||--o{ STOCK_MOVEMENTS : records
     USERS ||--o{ AUDIT_LOGS : writes
 ```
@@ -62,9 +64,22 @@ Availability is derived from the default variant:
 
 Stock cannot be negative. Database columns for stock and prices are unsigned.
 
+## M004.1 additive change
+
+Migration: `database/migrations/2027_01_02_130000_add_catalogue_admin_status_and_images.php`
+
+- Adds `status` to `occasions` and `collections`, default `active`
+- Copies inactive rows to `disabled`
+- Adds nullable `occasion_id` and `collection_id` to `product_images`, with restrict-on-delete foreign keys
+- Adds supporting indexes
+
+`is_active` remains and is kept in step with `status`. Public pages still require an active status.
+
+This migration does not drop tables or delete catalogue rows.
+
 ## Prepared, not finished
 
-The schema can later add more variants, customization, orders and fuller inventory tracking. Those modules are not implemented in M004. Price and stock already live on `product_variants`, matching `docs/DATABASE.md`.
+The schema can later add more variants, customization, orders and fuller inventory tracking. Those modules are not implemented in M004.1. Price and stock already live on `product_variants`, matching `docs/DATABASE.md`. Inventory administration writes `stock_movements`.
 
 ## Migration procedure
 
@@ -79,10 +94,20 @@ Do not run `migrate:fresh`, `migrate:reset` or `db:wipe` against an existing dat
 
 The development and test databases stay separate. Tests use `thulika_test`.
 
+After pulling M004.1, run `php artisan migrate` and `npm run build`. Seeding is optional and remains local only.
+
 ## Rollback
 
 1. Take a database backup first. See `BACKUP-RESTORE.md`.
-2. If M004 must be reversed on a local copy, roll back the M004 batch:
+2. To reverse only the M004.1 columns on a local copy:
+
+```bash
+php artisan migrate:rollback --step=1
+```
+
+That removes `occasions.status`, `collections.status` and the occasion and collection image foreign keys. Occasion and collection rows stay. Uploaded occasion or collection files are not deleted by the migration.
+
+3. If M004 itself must be reversed on a local copy, roll back the M004 batch after M004.1:
 
 ```bash
 php artisan migrate:rollback --step=1

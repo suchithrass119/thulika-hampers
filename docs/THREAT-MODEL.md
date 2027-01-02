@@ -1,6 +1,6 @@
 # Threat Model
 
-Reviewed at the end of every milestone. Last review: M003, 2 January 2027. Most threats below concern features that do not exist yet; they are listed so the design accounts for them.
+Reviewed at the end of every milestone. Last review: M004.1, 2 January 2027. Most threats below concern features that do not exist yet; they are listed so the design accounts for them.
 
 ## What we protect
 
@@ -52,13 +52,13 @@ Everything from any browser is untrusted, including admin browsers, hidden field
 | Full Laravel files placed in InfinityFree `htdocs` | Marked unsuitable. The static demonstration is used instead, so `.env` and application code stay off that host. | M002.4 |
 | Active content in SVG files | Our own files only, shown as images, tested for scripts and links; SVG uploads refused | M002, in place; uploads in M006 |
 | Clickjacking | Framing denied | M001, in place |
-| SQL injection in search, filters, sorting | Bindings, allowlists, tests | M005, M006 |
-| Password guessing, account discovery | Throttling, identical responses, two-factor for admins | M005 |
+| SQL injection in search, filters, sorting | Bindings, allowlists, tests | M004 and M004.1, in place for the catalogue |
+| Password guessing, account discovery | Throttling, identical responses, two-factor for admins | M004, in place for administrators |
 | Reading another customer's order (IDOR) | Owner-scoped queries, policies, tests | M005, M009 |
 | Guessing guest orders | Order number plus contact match, rate limit, random numbers | M009 |
 | Staff raising their own role | Role not mass assignable, owner-only change, audit | M005, M010 |
-| Harmful upload or decompression bomb | Limits before decoding, re-encoding, no execution | M006 |
-| Changed prices or negative quantities | Server calculation, validation | M008, M009 |
+| Harmful upload or decompression bomb | Limits before decoding, re-encoding, no execution | M004 and M004.1, in place for catalogue photographs |
+| Changed prices or negative quantities | Server calculation, validation | M004 and M004.1, in place for catalogue prices and stock |
 | Overselling, coupon or slot races | Row locks, concurrency tests | M009 |
 | Double orders | Idempotency key | M009 |
 | Fake payment proof | Staff check the bank record; screenshots never count | M009 |

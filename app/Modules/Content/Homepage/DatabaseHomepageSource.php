@@ -15,7 +15,7 @@ final class DatabaseHomepageSource implements HomepageSource
 
     public function content(): HomepageContent
     {
-        $occasions = Occasion::query()->where('is_active', true)->orderBy('sort_order')->get()
+        $occasions = Occasion::query()->publiclyVisible()->with('primaryImage')->orderBy('sort_order')->get()
             ->map(fn (Occasion $occasion): OccasionCard => $this->presenter->occasionCard($occasion))
             ->values()
             ->all();
@@ -29,7 +29,7 @@ final class DatabaseHomepageSource implements HomepageSource
             ->values()
             ->all();
 
-        $bestsellersCollection = Collection::query()->where('slug', 'bestsellers')->where('is_active', true)->first();
+        $bestsellersCollection = Collection::query()->publiclyVisible()->where('slug', 'bestsellers')->first();
         $bestsellers = $bestsellersCollection === null
             ? []
             : $bestsellersCollection->products()->published()->with(['defaultVariant', 'images', 'primaryImage'])->limit(4)->get()
@@ -38,7 +38,8 @@ final class DatabaseHomepageSource implements HomepageSource
                 ->all();
 
         $collections = Collection::query()
-            ->where('is_active', true)
+            ->publiclyVisible()
+            ->with('primaryImage')
             ->where('slug', '!=', 'bestsellers')
             ->orderBy('sort_order')
             ->limit(5)

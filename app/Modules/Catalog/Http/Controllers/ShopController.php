@@ -28,8 +28,8 @@ final class ShopController
             'products' => $cards,
             'paginator' => $products,
             'categories' => Category::query()->where('status', CategoryStatus::Active)->orderBy('sort_order')->orderBy('name')->get(),
-            'occasions' => Occasion::query()->where('is_active', true)->orderBy('sort_order')->get(),
-            'collections' => Collection::query()->where('is_active', true)->orderBy('sort_order')->get(),
+            'occasions' => Occasion::query()->publiclyVisible()->orderBy('sort_order')->get(),
+            'collections' => Collection::query()->publiclyVisible()->orderBy('sort_order')->get(),
             'availabilities' => Availability::cases(),
             'sampleData' => Product::query()->published()->where('is_demo', true)->exists(),
         ]);

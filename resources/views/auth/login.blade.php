@@ -8,17 +8,19 @@
     @vite(['resources/css/app.css', 'resources/css/admin.css'])
 </head>
 <body class="stage admin-body" data-direction="timeless">
-<main class="admin-auth wrap">
+<main class="admin-auth">
+    <p class="admin-brand__name">Thulika</p>
+    <p class="admin-brand__mark">Hampers</p>
     <h1>Administrator sign in</h1>
     <p>Public registration is closed. Accounts are created only with the local administrator command.</p>
     @if ($errors->any())
-        <p class="field__error" role="alert">{{ $errors->first() }}</p>
+        <p class="admin-alert admin-alert--error" role="alert">{{ $errors->first() }}</p>
     @endif
     <form method="post" action="{{ route('login') }}" class="admin-form">
         @csrf
         <x-ui.field id="email" label="Email" type="email" value="{{ old('email') }}" autocomplete="username" required/>
         <x-ui.field id="password" label="Password" type="password" autocomplete="current-password" required/>
-        <x-ui.button type="submit">Sign in</x-ui.button>
+        <button class="admin-btn" type="submit">Sign in</button>
     </form>
     <p><a href="{{ route('password.request') }}">Forgot password</a></p>
 </main>

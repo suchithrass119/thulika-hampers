@@ -8,7 +8,7 @@
     @vite(['resources/css/app.css', 'resources/css/admin.css'])
 </head>
 <body class="stage admin-body" data-direction="timeless">
-<main class="admin-auth wrap">
+<main class="admin-auth">
     <h1>Two-factor authentication</h1>
     <p>Administrator catalogue pages stay closed until two-factor authentication is confirmed.</p>
     @if (session('status'))
@@ -22,13 +22,13 @@
         <p role="status">{{ $statusMessages[session('status')] ?? session('status') }}</p>
     @endif
     @if ($errors->any())
-        <p class="field__error" role="alert">{{ $errors->first() }}</p>
+        <p class="admin-alert admin-alert--error" role="alert">{{ $errors->first() }}</p>
     @endif
 
     @if (! $enabled)
         <form method="post" action="{{ url('/user/two-factor-authentication') }}">
             @csrf
-            <x-ui.button type="submit">Start two-factor setup</x-ui.button>
+            <button class="admin-btn" type="submit">Start two-factor setup</button>
         </form>
         @if ($user->two_factor_secret)
             <p>Scan this code with an authenticator app, then confirm a current code.</p>
@@ -36,7 +36,7 @@
             <form method="post" action="{{ url('/user/confirmed-two-factor-authentication') }}" class="admin-form">
                 @csrf
                 <x-ui.field id="code" label="Authentication code" inputmode="numeric" required/>
-                <x-ui.button type="submit">Confirm</x-ui.button>
+                <button class="admin-btn" type="submit">Confirm</button>
             </form>
             <h2>Recovery codes</h2>
             <ul>
@@ -47,12 +47,12 @@
         @endif
     @else
         <p>Two-factor authentication is on.</p>
-        <p><a href="{{ route('admin.dashboard') }}">Open catalogue admin</a></p>
+        <p><a href="{{ route('admin.dashboard') }}">Open administration</a></p>
     @endif
 
     <form method="post" action="{{ route('logout') }}">
         @csrf
-        <x-ui.button type="submit" variant="secondary">Sign out</x-ui.button>
+        <button class="admin-btn admin-btn--ghost" type="submit">Sign out</button>
     </form>
 </main>
 </body>

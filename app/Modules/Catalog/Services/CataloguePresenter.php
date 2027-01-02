@@ -50,24 +50,30 @@ final class CataloguePresenter
 
     public function occasionCard(Occasion $occasion): OccasionCard
     {
+        $image = $occasion->primaryImage;
+
         return new OccasionCard(
             slug: $occasion->slug,
             name: $occasion->name,
             line: (string) $occasion->tagline,
             image: $occasion->image_key ?: 'occasion-birthday',
             imageAlt: $occasion->image_alt ?: $occasion->name,
+            imageUrl: $image?->url('card'),
             href: route('shop.index', ['occasion' => $occasion->slug]),
         );
     }
 
     public function collectionCard(Collection $collection): OccasionCard
     {
+        $image = $collection->primaryImage;
+
         return new OccasionCard(
             slug: $collection->slug,
             name: $collection->name,
             line: (string) $collection->tagline,
             image: $collection->image_key ?: 'occasion-birthday',
             imageAlt: $collection->image_alt ?: $collection->name,
+            imageUrl: $image?->url('card'),
             href: route('shop.index', ['collection' => $collection->slug]),
         );
     }

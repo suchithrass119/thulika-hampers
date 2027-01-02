@@ -20,7 +20,9 @@ class ProductImageRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'image' => ['required', 'file', 'max:2048'],
+            'image' => ['required_without:images', 'nullable', 'file', 'max:2048'],
+            'images' => ['required_without:image', 'nullable', 'array', 'max:8'],
+            'images.*' => ['file', 'max:2048'],
             'alt_text' => ['required', 'string', 'max:180'],
         ];
     }

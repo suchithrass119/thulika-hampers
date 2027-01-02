@@ -36,12 +36,12 @@ final class CatalogueQuery
 
         if (($filters['occasion'] ?? '') !== '') {
             $slug = (string) $filters['occasion'];
-            $query->whereHas('occasions', fn (Builder $occasions) => $occasions->where('slug', $slug)->where('is_active', true));
+            $query->whereHas('occasions', fn (Builder $occasions) => $occasions->where('slug', $slug)->where('is_active', true)->where('status', 'active'));
         }
 
         if (($filters['collection'] ?? '') !== '') {
             $slug = (string) $filters['collection'];
-            $query->whereHas('collections', fn (Builder $collections) => $collections->where('slug', $slug)->where('is_active', true));
+            $query->whereHas('collections', fn (Builder $collections) => $collections->where('slug', $slug)->where('is_active', true)->where('status', 'active'));
         }
 
         $availability = (string) ($filters['availability'] ?? '');

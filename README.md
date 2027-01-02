@@ -4,7 +4,7 @@
 
 A premium gifting storefront and administration, built with Laravel 12, Blade, Tailwind CSS and MySQL 8.
 
-The project is in development. Design A is the approved visual direction and the official foundation for later customer-facing pages. The local homepage is [http://thulika.localhost/](http://thulika.localhost/). The local shop is [http://thulika.localhost/shop](http://thulika.localhost/shop). M003 is **APPROVED FOR LOCAL DEVELOPMENT**. M004 is ready for review and is not approved. See [progress](docs/PROGRESS.md).
+The project is in development. Design A is the approved visual direction and the official foundation for later customer-facing pages. The local homepage is [http://thulika.localhost/](http://thulika.localhost/). The local shop is [http://thulika.localhost/shop](http://thulika.localhost/shop). Administration is [http://thulika.localhost/admin](http://thulika.localhost/admin). M003 is **APPROVED FOR LOCAL DEVELOPMENT**. M004 and M004.1 are ready for review and are not approved. See [progress](docs/PROGRESS.md).
 
 ## Quick start
 
@@ -30,7 +30,7 @@ Or `setup.bat` from Command Prompt.
 
 The permanent local address is [http://thulika.localhost](http://thulika.localhost), served by Apache. See [local Apache setup](docs/LOCAL-APACHE-SETUP.md). `php artisan serve` remains available for troubleshooting.
 
-The homepage and shop read the local catalogue database. After pulling M004, run `php artisan migrate` and, for sample data, `php artisan db:seed`. Tests need MySQL 8.
+The homepage and shop read the local catalogue database. After pulling M004 or M004.1, run `php artisan migrate` and `npm run build`. For sample data, `php artisan db:seed`. Tests need MySQL 8.
 
 ## Common commands
 
@@ -73,6 +73,11 @@ After frontend edits, run `npm run build` before reviewing the site on Apache.
 - [M004 administrator guide](docs/M004-ADMIN-GUIDE.md)
 - [M004 security report](docs/M004-SECURITY-REPORT.md)
 - [M004 visual review](docs/M004-VISUAL-REVIEW.md)
+- [M004.1 administration design system](docs/M004-1-ADMIN-DESIGN-SYSTEM.md)
+- [M004.1 catalogue completion](docs/M004-1-CATALOGUE-COMPLETION.md)
+- [M004.1 security report](docs/M004-1-SECURITY-REPORT.md)
+- [M004.1 functional test report](docs/M004-1-FUNCTIONAL-TEST-REPORT.md)
+- [M004.1 visual review](docs/M004-1-VISUAL-REVIEW.md)
 - [Image credits](docs/IMAGE-CREDITS.md)
 - [Security](SECURITY.md)
 

@@ -10,6 +10,8 @@ use Illuminate\Support\Str;
  * @property string $public_id
  * @property int|null $product_id
  * @property int|null $category_id
+ * @property int|null $occasion_id
+ * @property int|null $collection_id
  * @property int $sort_order
  * @property string $path
  * @property string $thumb_path
@@ -50,6 +52,18 @@ class ProductImage extends Model
     public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
+    }
+
+    /** @return BelongsTo<Occasion, $this> */
+    public function occasion(): BelongsTo
+    {
+        return $this->belongsTo(Occasion::class);
+    }
+
+    /** @return BelongsTo<Collection, $this> */
+    public function collection(): BelongsTo
+    {
+        return $this->belongsTo(Collection::class);
     }
 
     public function url(string $size = 'card'): string

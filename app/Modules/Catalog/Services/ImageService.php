@@ -3,6 +3,8 @@
 namespace App\Modules\Catalog\Services;
 
 use App\Modules\Catalog\Models\Category;
+use App\Modules\Catalog\Models\Collection;
+use App\Modules\Catalog\Models\Occasion;
 use App\Modules\Catalog\Models\Product;
 use App\Modules\Catalog\Models\ProductImage;
 use Illuminate\Http\UploadedFile;
@@ -24,20 +26,22 @@ final class ImageService
 
     public function storeForProduct(Product $product, UploadedFile $file, string $altText): ProductImage
     {
-        return $this->store($file, $altText, $product->id, null, $product->images()->count());
+        return $this->store($file, $altText, ['product_id' => $product->id], $product->images()->count());
     }
 
     public function storeForCategory(Category $category, UploadedFile $file, string $altText): ProductImage
     {
-        $created = $this->store($file, $altText, null, $category->id, 0);
+        return $this->storeExclusive($file, $altText, 'category_id', $category->id);
+    }
 
-        ProductImage::query()
-            ->where('category_id', $category->id)
-            ->whereKeyNot($created->id)
-            ->get()
-            ->each(fn (ProductImage $existing) => $this->delete($existing));
+    public function storeForOccasion(Occasion $occasion, UploadedFile $file, string $altText): ProductImage
+    {
+        return $this->storeExclusive($file, $altText, 'occasion_id', $occasion->id);
+    }
 
-        return $created;
+    public function storeForCollection(Collection $collection, UploadedFile $file, string $altText): ProductImage
+    {
+        return $this->storeExclusive($file, $altText, 'collection_id', $collection->id);
     }
 
     public function delete(ProductImage $image): void
@@ -60,6 +64,8 @@ final class ImageService
         ProductImage::query()
             ->whereNull('product_id')
             ->whereNull('category_id')
+            ->whereNull('occasion_id')
+            ->whereNull('collection_id')
             ->each(function (ProductImage $image) use (&$removed): void {
                 $this->delete($image);
                 $removed++;
@@ -68,7 +74,26 @@ final class ImageService
         return $removed;
     }
 
-    private function store(UploadedFile $file, string $altText, ?int $productId, ?int $categoryId, int $sortOrder): ProductImage
+    /**
+     * @param  'category_id'|'occasion_id'|'collection_id'  $column
+     */
+    private function storeExclusive(UploadedFile $file, string $altText, string $column, int $ownerId): ProductImage
+    {
+        $created = $this->store($file, $altText, [$column => $ownerId], 0);
+
+        ProductImage::query()
+            ->where($column, $ownerId)
+            ->whereKeyNot($created->id)
+            ->get()
+            ->each(fn (ProductImage $existing) => $this->delete($existing));
+
+        return $created;
+    }
+
+    /**
+     * @param  array<string, int>  $owners
+     */
+    private function store(UploadedFile $file, string $altText, array $owners, int $sortOrder): ProductImage
     {
         $this->assertSafeUpload($file);
 
@@ -91,8 +116,10 @@ final class ImageService
             $written[] = $thumb;
 
             $image = new ProductImage;
-            $image->product_id = $productId;
-            $image->category_id = $categoryId;
+            $image->product_id = $owners['product_id'] ?? null;
+            $image->category_id = $owners['category_id'] ?? null;
+            $image->occasion_id = $owners['occasion_id'] ?? null;
+            $image->collection_id = $owners['collection_id'] ?? null;
             $image->disk = 'local';
             $image->path = $full;
             $image->card_path = $card;

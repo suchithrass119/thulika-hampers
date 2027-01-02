@@ -230,3 +230,20 @@ Not tested: a successful FTPS login, file upload, public design pages, Windows d
 | 10 | Remaining risk | SF-010 still blocks a public shop. Windows verification, ZAP and a live admin-form submit after two-factor authentication were not completed. |
 
 **Gate result:** M004 is ready for the owner's visual and functional review. It is not approved. SF-010 still blocks a real production shop.
+
+## Gate record: M004.1, 2 January 2027
+
+| # | Review | Result |
+| --- | --- | --- |
+| 1 | Attack surface | Occasion, collection and inventory administration, restore, image order, account pages. Production returns 404 for those routes. |
+| 2 | Authentication and authorization | Fortify, administrator roles, two-factor authentication, catalogue policies, guest and customer refusal. |
+| 3 | Input validation | Form Requests and allowlisted filters, sorts, page sizes, stock reasons and image order. |
+| 4 | Database queries | Bound Eloquent queries. Search wildcards escaped. No raw SQL. |
+| 5 | Output escaping | Escaped Blade. Hostile search terms and stored occasion names tested. |
+| 6 | Dependencies | No new packages. Composer and npm audits: no known issues. |
+| 7 | Tests | 104 passed, 2632 assertions. `composer security`: 35 passed, 187 assertions. |
+| 8 | Secrets | Gitleaks 8.30.1: no leaks in Git history or application source directories. Semgrep 1.190.0: 0 findings on tracked files, 42 untracked implementation files and 34 modified tracked files. |
+| 9 | Findings | No new Critical, High or Medium finding. |
+| 10 | Remaining risk | SF-010 still blocks a public shop. Windows verification, ZAP and a production scan were not completed. |
+
+**Gate result:** M004.1 is ready for the owner's visual and functional review. It is not approved. SF-010 still blocks a real production shop.

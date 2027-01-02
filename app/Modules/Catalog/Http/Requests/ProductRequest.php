@@ -36,6 +36,8 @@ class ProductRequest extends FormRequest
             'sku' => ['required', 'string', 'max:40', 'regex:/^[A-Z0-9][A-Z0-9._-]*$/', Rule::unique(ProductVariant::class, 'sku')->ignore($variantId)],
             'price' => ['required', 'string', 'regex:/^\d{1,7}(?:\.\d{1,2})?$/'],
             'compare_at' => ['nullable', 'string', 'regex:/^\d{1,7}(?:\.\d{1,2})?$/'],
+            'regular_price' => ['nullable', 'string', 'regex:/^\d{1,7}(?:\.\d{1,2})?$/'],
+            'discounted_price' => ['nullable', 'string', 'regex:/^\d{1,7}(?:\.\d{1,2})?$/'],
             'stock' => ['required', 'integer', 'min:0', 'max:100000'],
             'status' => ['required', Rule::enum(ProductStatus::class)],
             'is_featured' => ['sometimes', 'boolean'],
@@ -61,5 +63,22 @@ class ProductRequest extends FormRequest
             'made_to_order' => $this->boolean('made_to_order'),
             'sku' => strtoupper((string) $this->input('sku')),
         ]);
+
+        $regular = $this->input('regular_price');
+        $discounted = $this->input('discounted_price');
+
+        if (is_string($regular) && $regular !== '') {
+            if (is_string($discounted) && $discounted !== '') {
+                $this->merge([
+                    'price' => $discounted,
+                    'compare_at' => $regular,
+                ]);
+            } else {
+                $this->merge([
+                    'price' => $regular,
+                    'compare_at' => $this->input('compare_at'),
+                ]);
+            }
+        }
     }
 }

@@ -92,6 +92,13 @@ final class ProductWriter
         $this->audit->record($user, 'product.archived', $product, ['slug' => $product->slug]);
     }
 
+    public function restore(Product $product, User $user): void
+    {
+        $product->status = ProductStatus::Draft;
+        $product->save();
+        $this->audit->record($user, 'product.restored', $product, ['slug' => $product->slug, 'status' => ProductStatus::Draft->value]);
+    }
+
     public function uniqueSlug(string $name, ?int $ignoreId = null): string
     {
         $base = Str::slug($name) ?: 'hamper';

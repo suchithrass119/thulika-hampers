@@ -32,7 +32,7 @@ final class InventoryService
             $movement->note = $note;
             $movement->save();
 
-            return $locked;
+            return $locked->fresh() ?? $locked;
         });
     }
 }

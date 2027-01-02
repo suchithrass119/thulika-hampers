@@ -15,7 +15,7 @@ final class MediaController
         abort_unless(in_array($size, ['thumb', 'card', 'full'], true), 404);
         abort_unless(preg_match('/^[0-9A-HJKMNP-TV-Z]{26}$/', $image) === 1, 404);
 
-        $record = ProductImage::query()->where('public_id', $image)->with(['product', 'category'])->firstOrFail();
+        $record = ProductImage::query()->where('public_id', $image)->with(['product', 'category', 'occasion', 'collection'])->firstOrFail();
         $user = $request->user();
         $admin = $user !== null
             && $user->is_active
@@ -23,13 +23,9 @@ final class MediaController
             && $user->hasEnabledTwoFactorAuthentication();
 
         if (! $admin) {
-            if ($record->product !== null && ! $record->product->isPublic()) {
-                abort(404);
-            }
-            if ($record->category !== null && ! $record->category->isPublic()) {
-                abort(404);
-            }
-            if ($record->product === null && $record->category === null) {
+            $owners = collect([$record->product, $record->category, $record->occasion, $record->collection])->filter();
+
+            if ($owners->isEmpty() || $owners->contains(fn ($owner): bool => ! $owner->isPublic())) {
                 abort(404);
             }
         }

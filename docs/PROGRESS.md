@@ -11,6 +11,7 @@ Updated at the end of each milestone. Only verified results are listed as passin
 | M002.4 Zero-cost public demonstration | Upload approved; later completed by the owner. Designs were not changed. |
 | M003 Production homepage | APPROVED FOR LOCAL DEVELOPMENT |
 | M004 Dynamic product catalogue | Ready for the owner's review. Not approved. |
+| M004.1 Professional admin panel and catalogue completion | Ready for the owner's review. Not approved. |
 | M005 to M012 | Not started. M005 waits for M004 approval. |
 | M013 Investigate Laravel and MySQL on InfinityFree | Recorded for later. Not started. Deferred. |
 
@@ -223,6 +224,28 @@ See `M003-APPROVAL.md`, `M003-PRODUCTION-HOMEPAGE.md`, `M003-SECURITY-REPORT.md`
 | Public shop, indexing and real catalogue | Not approved |
 
 See `M004-PRODUCT-CATALOGUE.md`, `M004-DATABASE-DESIGN.md`, `M004-ADMIN-GUIDE.md`, `M004-SECURITY-REPORT.md` and `M004-VISUAL-REVIEW.md`.
+
+## M004.1: Professional admin panel, catalogue completion and security verification (2 January 2027)
+
+**Status: ready for the owner's visual and functional review. Not approved.**
+
+- Burgundy administration layout, catalogue dashboard, and product, category, occasion, collection and inventory pages are in place for local development.
+- Browser workflows after two-factor authentication were completed with a disposable administrator and disposable records, then those records were removed.
+- `composer check`: 104 tests, 2632 assertions. `composer security`: 35 tests, 187 assertions.
+- M004 remains unapproved. M005 has not started.
+
+### Outstanding limitations
+
+| Item | Status |
+| --- | --- |
+| SF-010, production PHP and Laravel compatibility | Open. PHP 8.2 is local-development only. |
+| Windows administration verification | Not tested |
+| Placeholder images | Present |
+| Sample product data | Present and marked |
+| Screen-reader and measured contrast review | Not tested |
+| Public shop, indexing and real catalogue | Not approved |
+
+See `M004-1-ADMIN-DESIGN-SYSTEM.md`, `M004-1-CATALOGUE-COMPLETION.md`, `M004-1-SECURITY-REPORT.md`, `M004-1-FUNCTIONAL-TEST-REPORT.md` and `M004-1-VISUAL-REVIEW.md`.
 
 ## M013: Investigate Laravel and MySQL on InfinityFree
 

@@ -8,16 +8,16 @@
     @vite(['resources/css/app.css', 'resources/css/admin.css'])
 </head>
 <body class="stage admin-body" data-direction="timeless">
-<main class="admin-auth wrap">
+<main class="admin-auth">
     <h1>Two-factor check</h1>
     @if ($errors->any())
-        <p class="field__error" role="alert">{{ $errors->first() }}</p>
+        <p class="admin-alert admin-alert--error" role="alert">{{ $errors->first() }}</p>
     @endif
     <form method="post" action="{{ route('two-factor.login') }}" class="admin-form">
         @csrf
         <x-ui.field id="code" label="Authentication code" inputmode="numeric" autocomplete="one-time-code"/>
         <x-ui.field id="recovery_code" label="Or a recovery code" autocomplete="one-time-code"/>
-        <x-ui.button type="submit">Continue</x-ui.button>
+        <button class="admin-btn" type="submit">Continue</button>
     </form>
 </main>
 </body>

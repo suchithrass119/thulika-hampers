@@ -3,16 +3,24 @@
 namespace App\Providers;
 
 use App\Modules\Catalog\Models\Category;
+use App\Modules\Catalog\Models\Collection;
+use App\Modules\Catalog\Models\Occasion;
 use App\Modules\Catalog\Models\Product;
+use App\Modules\Catalog\Models\ProductVariant;
 use App\Modules\Catalog\Policies\CategoryPolicy;
+use App\Modules\Catalog\Policies\CollectionPolicy;
+use App\Modules\Catalog\Policies\OccasionPolicy;
 use App\Modules\Catalog\Policies\ProductPolicy;
+use App\Modules\Catalog\Support\AdminNavigation;
 use App\Modules\Content\Homepage\DatabaseHomepageSource;
 use App\Modules\Content\Homepage\HomepageSource;
 use App\Modules\Customers\Console\CreateAdministratorCommand;
+use App\Modules\Inventory\Policies\InventoryPolicy;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\URL;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 use RuntimeException;
 
@@ -33,6 +41,13 @@ class AppServiceProvider extends ServiceProvider
 
         Gate::policy(Product::class, ProductPolicy::class);
         Gate::policy(Category::class, CategoryPolicy::class);
+        Gate::policy(Occasion::class, OccasionPolicy::class);
+        Gate::policy(Collection::class, CollectionPolicy::class);
+        Gate::policy(ProductVariant::class, InventoryPolicy::class);
+
+        View::composer(['admin.layout', 'admin.partials.sidebar', 'components.admin.sidebar'], function ($view): void {
+            $view->with('adminNav', app(AdminNavigation::class)->groups(auth()->user()));
+        });
 
         if ($this->app->runningInConsole()) {
             $this->commands([CreateAdministratorCommand::class]);

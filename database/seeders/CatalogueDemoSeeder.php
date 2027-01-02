@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Modules\Catalog\Enums\CategoryStatus;
 use App\Modules\Catalog\Enums\CollectionType;
 use App\Modules\Catalog\Enums\ProductStatus;
+use App\Modules\Catalog\Enums\RecordStatus;
 use App\Modules\Catalog\Models\Category;
 use App\Modules\Catalog\Models\Collection;
 use App\Modules\Catalog\Models\Occasion;
@@ -74,6 +75,7 @@ class CatalogueDemoSeeder extends Seeder
             $occasion->image_key = $row[3];
             $occasion->image_alt = $row[4];
             $occasion->sort_order = $order;
+            $occasion->status = RecordStatus::Active;
             $occasion->is_active = true;
             $occasion->save();
             $occasions[$row[0]] = $occasion;
@@ -96,6 +98,7 @@ class CatalogueDemoSeeder extends Seeder
             $collection->image_key = $row[3];
             $collection->image_alt = $row[4];
             $collection->sort_order = $order;
+            $collection->status = RecordStatus::Active;
             $collection->is_active = true;
             $collection->is_demo = true;
             $collection->save();

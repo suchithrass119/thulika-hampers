@@ -2,8 +2,12 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const names = [
-    'arrow-left', 'arrow-right', 'arrow-up-right', 'check', 'chevron-down', 'circle-alert', 'gift', 'heart',
-    'menu', 'minus', 'plus', 'rotate-ccw', 'search', 'shopping-bag', 'trash-2', 'user', 'x',
+    'arrow-left', 'arrow-right', 'arrow-up-right', 'archive', 'badge-percent', 'boxes', 'calendar-heart',
+    'chart-column', 'check', 'chevron-down', 'chevron-right', 'circle-alert', 'circle-dollar-sign',
+    'clipboard-list', 'eye', 'folder-tree', 'gift', 'heart', 'image', 'layers', 'layout-dashboard',
+    'lock', 'log-out', 'menu', 'message-square', 'minus', 'package', 'panel-left', 'pencil', 'plus',
+    'rotate-ccw', 'scroll-text', 'search', 'settings', 'shield', 'shopping-bag', 'shopping-cart',
+    'trash-2', 'truck', 'user', 'users', 'x',
 ];
 
 const symbols = names.map((name) => {

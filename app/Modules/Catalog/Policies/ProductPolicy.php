@@ -31,4 +31,9 @@ class ProductPolicy
     {
         return $this->viewAny($user);
     }
+
+    public function restore(User $user, Product $product): bool
+    {
+        return $this->viewAny($user);
+    }
 }

@@ -31,4 +31,9 @@ class CategoryPolicy
     {
         return $this->viewAny($user);
     }
+
+    public function restore(User $user, Category $category): bool
+    {
+        return $this->viewAny($user);
+    }
 }
