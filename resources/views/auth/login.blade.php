@@ -5,7 +5,7 @@
 @section('content')
     <h1>Welcome Back</h1>
     @include('auth.partials.ornament')
-    <p class="auth-kicker">Administrator sign in</p>
+    <p class="auth-subtitle">Administrator sign in</p>
     <p class="auth-lede">Access your Thulika Hampers administration portal.</p>
     @include('auth.partials.errors')
     <form method="post" action="{{ route('login') }}" class="auth-form" data-auth-enter data-auth-form>

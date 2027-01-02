@@ -54,7 +54,7 @@ if (!reduceMotion) {
         gsap.fromTo(photo, { scale: 1.04, opacity: 0.72 }, { scale: 1, opacity: 1, duration: 0.9, ease: 'power2.out', clearProps: 'transform,opacity' });
     }
     if (brand) {
-        gsap.fromTo(brand, { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: 'power2.out', clearProps: 'transform,opacity' });
+        gsap.fromTo(brand, { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: 'power2.out', clearProps: 'opacity' });
     }
     if (logo) {
         gsap.fromTo(logo, { opacity: 0 }, { opacity: 1, duration: 0.55, ease: 'power1.out', clearProps: 'opacity' });

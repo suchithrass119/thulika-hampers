@@ -14,7 +14,6 @@
 <div class="auth-split">
     <section class="auth-split__art" aria-label="Thulika Hampers">
         <x-ui.picture class="auth-split__photo" name="auth-royal" alt="" sizes="(min-width: 48rem) 54vw, 100vw" eager/>
-        <div class="auth-split__veil"></div>
         <div class="auth-brand" data-auth-brand>
             <span class="auth-brand__mark"><x-ui.icon name="gift" size="28"/></span>
             <img class="auth-brand__logo" src="{{ asset('brand/brush-wordmark-dark.svg') }}" alt="Thulika Hampers" width="240" height="93">

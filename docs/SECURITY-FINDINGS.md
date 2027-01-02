@@ -326,7 +326,7 @@ Login Design A became the official authentication design. Dashboard Designs A, B
 
 ## Gate record: M004.2C, 2 January 2027
 
-Login A+ became the official authentication design pending implementation approval. Authentication logic was not changed. The official dashboard, Design A and InfinityFree were left unchanged.
+Login A+ became the official authentication design pending implementation approval. The later owner reference updated the photograph and presentation only. Authentication logic was not changed. The official dashboard, Design A and InfinityFree were left unchanged.
 
 | # | Review | Result |
 | --- | --- | --- |
@@ -337,7 +337,7 @@ Login A+ became the official authentication design pending implementation approv
 | 5 | Output escaping | Escaped Blade. No inline scripts or styles. |
 | 6 | Dependencies | No new packages. Composer and npm audits: no known issues. |
 | 7 | Tests | 144 passed, 2890 assertions. `composer security`: 35 passed, 187 assertions. |
-| 8 | Secrets | Screenshots contain no passwords, QR codes or recovery codes. |
+| 8 | Secrets | Screenshots contain no passwords, QR codes or recovery codes. Gitleaks 8.30.1 found no leaks. Semgrep 1.190.0 reported 0 findings. |
 | 9 | Findings | No new Critical, High or Medium finding. |
 | 10 | Remaining risk | SF-010 still blocks a public shop. Windows, ZAP, HTTPS and a screen-reader review were not tested. |
 

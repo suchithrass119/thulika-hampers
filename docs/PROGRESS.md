@@ -295,7 +295,7 @@ See `M004-2A-DESIGN-REVISION.md` and `M004-2A-SECURITY-REPORT.md`.
 
 **Status: Login A+ is ready for the owner's implementation review. M004.2C is not approved.**
 
-- Official authentication screens now use Login A+.
+- Official authentication screens now use Login A+, matched to the owner login reference.
 - Screenshots are in `docs/m004-2c-login/`. Details are in `M004-2C-LOGIN.md`.
 - `composer check`: 144 tests, 2890 assertions. `composer security`: 35 tests, 187 assertions.
 - Design A, the official dashboard and InfinityFree were left unchanged. M005 has not started.

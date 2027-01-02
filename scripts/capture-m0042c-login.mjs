@@ -11,7 +11,8 @@ const origin = process.env.APP_URL?.replace(/\/$/, '') || 'http://thulika.localh
 const outDir = new URL('../docs/m004-2c-login/', import.meta.url);
 const chromePath = process.env.CHROME_PATH || 'google-chrome';
 const axeSource = await readFile(new URL('../node_modules/axe-core/axe.min.js', import.meta.url), 'utf8');
-const referencePath = '/tmp/thulika-m0042c/reference.png';
+const referencePath = '/tmp/thulika-m0042c/login-reference.jpg';
+const docsReference = new URL('login-reference.jpg', outDir);
 
 function freePort() {
     return new Promise((resolve, reject) => {
@@ -143,9 +144,9 @@ async function runAxe(cdp) {
 
 await mkdir(outDir, { recursive: true });
 try {
-    await copyFile(referencePath, new URL('provided-attachment.png', outDir));
+    await copyFile(referencePath, docsReference);
 } catch {
-    // The attachment copy is optional if the temporary file is gone.
+    // Keep the committed reference if the temporary copy is gone.
 }
 
 const port = await freePort();

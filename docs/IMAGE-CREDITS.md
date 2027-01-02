@@ -1,6 +1,6 @@
 # Image Credits
 
-Every storefront photograph is a **placeholder** in the public domain (CC0 1.0: free for commercial use, no permission or credit required). They were cropped and colour graded for this project. They do not show Thulika Hampers products.
+Every storefront photograph is a **placeholder** in the public domain (CC0 1.0: free for commercial use, no permission or credit required). They were cropped and colour graded for this project. They do not show Thulika Hampers products. The authentication panel photograph `auth-royal` is owner-supplied login artwork, not a CC0 placeholder.
 
 Replace a photograph by saving your own JPEG under the same name in `resources/images/storefront/`, then run `composer images`. Aim for at least 1600px on the long side, and 2400px for `hero`.
 
@@ -25,7 +25,7 @@ Replace a photograph by saving your own JPEG under the same name in `resources/i
 | `gallery-peonies` | Leonardo Wong nardoleo | [Source](https://commons.wikimedia.org/wiki/File:Valentine%27s_bouquet_(Unsplash).jpg) | CC0 1.0 |
 | `gallery-garden` | Kawin Harasai | [Source](https://stocksnap.io/photo/gift-box-Y1VVIQAQNV) | CC0 1.0 |
 | `romantic-scene` | Leonardo Wong nardoleo; Altered Reality | Composite of `gallery-peonies` and `product-blush`: backgrounds removed, ribbon recoloured burgundy | CC0 1.0 |
-| `auth-royal` | Altered Reality | Portrait crop and colour grade of `hero` for the authentication panel | CC0 1.0 |
+| `auth-royal` | Owner-supplied login artwork | Left-panel crop of the approved Login A+ reference, with branding removed so the official logo can be rendered in HTML | Owner artwork |
 
 ## Other artwork
 
