@@ -77,7 +77,7 @@ Inactive or archived occasions left the homepage and shop navigation. Inactive o
 
 Tools: the project's WCAG contrast helper and axe-core 4.14.1 in local Chrome. No paid service was used.
 
-Administration token pairs all met WCAG AA 4.5:1. The lowest administration pair was muted text on blush rows at 5.43:1. Champagne on the sidebar measured 6.35:1.
+Twenty-four administration token pairs all met WCAG AA 4.5:1. The lowest measured pair was the warning badge at 5.16:1. Muted text on blush rows measured 5.43:1. Champagne on the sidebar measured 6.35:1.
 
 Live axe-core `color-contrast` results:
 
@@ -165,7 +165,7 @@ Status values: PASSED, FAILED, UNTESTED, BLOCKED.
 | `composer check` | PASSED. 130 tests, 2719 assertions. |
 | `composer security` | PASSED. 35 tests, 187 assertions. Composer and npm audits clean. |
 | Documentation listed in the original prompt | PASSED |
-| Verified changes pushed to GitHub | Recorded in the delivery note after the push |
+| Verified changes pushed to GitHub | PASSED. Commit `12ba608` is on `origin/main`. |
 | M004.1 marked approved | Not done. Waiting for the owner. |
 
 ## Remaining untested requirements
@@ -180,6 +180,9 @@ Status values: PASSED, FAILED, UNTESTED, BLOCKED.
 - HTTPS and a production PHP version
 - Manual penetration testing beyond the automated and browser checks already recorded
 - A full visual pass of every tablet screenshot in this approval sitting; earlier M004.1 captures remain in `docs/m004-1-admin/`
+- Live browser upload of category, occasion and collection images. Product image upload was tested. Inactive occasion images are covered by automated tests.
+- Live restore of archived occasions and collections. Product restore to draft is covered by PHPUnit.
+- Live visual confirmation of submit loading states and empty-result tables. The empty-state component is present on list pages.
 
 ## Security gate after this evidence
 

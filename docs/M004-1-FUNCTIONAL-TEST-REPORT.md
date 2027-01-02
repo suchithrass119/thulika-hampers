@@ -104,7 +104,7 @@ PHPUnit and Chrome both tested occasion and collection creation, editing, activa
 
 ## Contrast and concurrent stock
 
-Administration text pairs met WCAG AA. axe-core reported no `color-contrast` violations on the reviewed administration pages. Concurrent stock adjustments kept a consistent ledger on the test database.
+Twenty-four administration text pairs met WCAG AA. The lowest measured pair was the warning badge at 5.16:1. axe-core reported no `color-contrast` violations on the reviewed administration pages. Concurrent stock adjustments kept a consistent ledger on the test database.
 
 ## Untested
 
@@ -114,4 +114,6 @@ Administration text pairs met WCAG AA. axe-core reported no `color-contrast` vio
 - Reduced-motion preference in a live browser
 - Measured contrast of Design A text over photographs
 - Live concurrent stock edits from two browser sessions
+- Live browser upload of category, occasion and collection images
+- Live restore of archived occasions and collections
 - Production hosting
