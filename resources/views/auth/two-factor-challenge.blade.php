@@ -1,24 +1,21 @@
-<!DOCTYPE html>
-<html lang="en-IN">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="robots" content="noindex, nofollow">
-    <title>Two-factor check | {{ config('app.name') }}</title>
-    @vite(['resources/css/app.css', 'resources/css/admin.css'])
-</head>
-<body class="stage admin-body" data-direction="timeless">
-<main class="admin-auth">
+@extends('auth.layout')
+
+@section('title', 'Two-factor check')
+
+@section('content')
     <h1>Two-factor check</h1>
-    @if ($errors->any())
-        <p class="admin-alert admin-alert--error" role="alert">{{ $errors->first() }}</p>
-    @endif
-    <form method="post" action="{{ route('two-factor.login') }}" class="admin-form">
+    <p class="auth-lede">Enter an authentication code, or use a recovery code if you cannot open your authenticator.</p>
+    @include('auth.partials.errors')
+    <form method="post" action="{{ route('two-factor.login') }}" class="auth-form" data-auth-enter>
         @csrf
-        <x-ui.field id="code" label="Authentication code" inputmode="numeric" autocomplete="one-time-code"/>
-        <x-ui.field id="recovery_code" label="Or a recovery code" autocomplete="one-time-code"/>
-        <x-admin.button type="submit">Continue</x-admin.button>
+        <div class="auth-field">
+            <label for="code">Authentication code</label>
+            <input id="code" name="code" inputmode="numeric" autocomplete="one-time-code">
+        </div>
+        <div class="auth-field">
+            <label for="recovery_code">Or a recovery code</label>
+            <input id="recovery_code" name="recovery_code" autocomplete="one-time-code">
+        </div>
+        <button class="auth-submit" type="submit">Continue</button>
     </form>
-</main>
-</body>
-</html>
+@endsection

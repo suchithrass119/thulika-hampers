@@ -1,0 +1,24 @@
+.m42-preview-banner,
+.m42-sample {
+    margin: 0 0 0.75rem;
+    padding: 0.55rem 0.75rem;
+    font-size: 0.88rem;
+}
+
+.m42-preview-banner {
+    background: #3f1c27;
+    color: #faf3e8;
+}
+
+.m42-preview-banner a {
+    color: #c6a46c;
+}
+
+.m42-sample {
+    background: #f6e8e6;
+    color: #3f1c27;
+}
+
+[x-cloak] {
+    display: none !important;
+}

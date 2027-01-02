@@ -12,7 +12,8 @@ Updated at the end of each milestone. Only verified results are listed as passin
 | M003 Production homepage | APPROVED FOR LOCAL DEVELOPMENT |
 | M004 Dynamic product catalogue | Ready for the owner's review. Not approved. |
 | M004.1 Professional admin panel and catalogue completion | Ready for the owner's review. Not approved. |
-| M004.2 Premium login and dashboard redesign | Ready for the owner's visual review. Not approved. No design selected. |
+| M004.2 Premium login and dashboard redesign | Login A approved in M004.2A. Original dashboard alternatives rejected. |
+| M004.2A Design revision | Login A is official. Dashboards D to G await visual approval. |
 | M005 to M012 | Not started. M005 waits for M004 approval. |
 | M013 Investigate Laravel and MySQL on InfinityFree | Recorded for later. Not started. Deferred. |
 
@@ -254,9 +255,10 @@ See `M004-1-ADMIN-DESIGN-SYSTEM.md`, `M004-1-CATALOGUE-COMPLETION.md`, `M004-1-S
 
 ## M004.2: Premium login and dashboard redesign (2 January 2027)
 
-**Status: ready for the owner's visual review. Not approved. No design selected.**
+**Status: superseded for the active comparison by M004.2A. Not approved.**
 
-- Three login previews and three dashboard previews are available locally. The official sign-in page and dashboard remain unchanged.
+- M004.2A later approved Login Design A and rejected Dashboard Designs A, B and C.
+- Three login previews and three dashboard previews were originally available locally.
 - Dashboard previews require administrator sign-in and confirmed two-factor authentication.
 - Catalogue figures on the dashboard previews come from the local database. Sales statistics are not shown.
 - Screenshots, overflow, contrast and performance measurements are in `M004-2-DESIGN-PREVIEWS.md` and `docs/m004-2-designs/`.
@@ -274,6 +276,19 @@ See `M004-1-ADMIN-DESIGN-SYSTEM.md`, `M004-1-CATALOGUE-COMPLETION.md`, `M004-1-S
 | Photograph contrast on Login A and Dashboard B | axe-core incomplete |
 
 See `M004-2-DESIGN-PREVIEWS.md` and `M004-2-SECURITY-REPORT.md`.
+
+## M004.2A: Design revision (2 January 2027)
+
+**Status: Login Design A is official. Dashboard choice is waiting. M004.2A is not approved.**
+
+- Official authentication screens now use the approved Luxury Split Screen design.
+- Dashboard Designs A, B and C were rejected. The current dashboard remains in use.
+- Dashboards D, E, F and G are available as local previews behind administrator two-factor authentication.
+- Screenshots are in `docs/m004-2a-designs/`. Details are in `M004-2A-DESIGN-REVISION.md`.
+- `composer check`: 143 tests, 2871 assertions. `composer security`: 35 tests, 187 assertions.
+- Design A was not redesigned. InfinityFree was not modified. M005 has not started.
+
+See `M004-2A-DESIGN-REVISION.md` and `M004-2A-SECURITY-REPORT.md`.
 
 ## M013: Investigate Laravel and MySQL on InfinityFree
 

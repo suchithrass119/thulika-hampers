@@ -1,0 +1,144 @@
+.m42-dash-g .admin-content {
+    background: #efeae3;
+}
+
+.erp {
+    display: grid;
+    gap: 0.7rem;
+    min-width: 0;
+    color: #2b2422;
+    font-size: 0.9rem;
+}
+
+.erp-toolbar,
+.erp-toolbar nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.erp h1,
+.erp h2 {
+    margin: 0;
+    color: #3f1c27;
+}
+
+.erp h1 {
+    font-size: 1.15rem;
+}
+
+.erp h2 {
+    margin-bottom: 0.4rem;
+    font-size: 0.88rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.erp-toolbar a {
+    padding: 0.28rem 0.5rem;
+    border: 1px solid #632d3c;
+    color: #632d3c;
+    text-decoration: none;
+    background: #fffdf9;
+}
+
+.erp-kpis {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border: 1px solid #cfc0b0;
+    background: #fffdf9;
+}
+
+.erp-kpis li {
+    min-width: 5.4rem;
+    padding: 0.4rem 0.65rem;
+    border-right: 1px solid #e4d5c6;
+}
+
+.erp-kpis span {
+    display: block;
+    color: #6a5b56;
+    font-size: 0.72rem;
+}
+
+.erp-kpis strong {
+    color: #3f1c27;
+}
+
+.erp-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(15rem, 0.8fr);
+    gap: 0.7rem;
+}
+
+.erp section,
+.erp aside {
+    min-width: 0;
+    padding: 0.6rem;
+    border: 1px solid #cfc0b0;
+    background: #fffdf9;
+    overflow-x: auto;
+}
+
+.erp table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.erp th,
+.erp td {
+    padding: 0.35rem 0.4rem;
+    border-bottom: 1px solid #eadfd3;
+    text-align: left;
+}
+
+.erp th {
+    color: #6a5b56;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.erp a {
+    color: #632d3c;
+}
+
+.erp-index {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.erp-index li {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.25rem 0;
+    border-bottom: 1px solid #eadfd3;
+}
+
+@media (max-width: 63.99rem) {
+    .erp-split {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 24.99rem) {
+    .erp-kpis li {
+        min-width: calc(50% - 1px);
+    }
+
+    .erp-toolbar nav a {
+        flex: 1 1 8rem;
+        text-align: center;
+    }
+}
+
+.m42-force-mobile .erp-split,
+.m42-force-tablet .erp-split {
+    grid-template-columns: 1fr;
+}

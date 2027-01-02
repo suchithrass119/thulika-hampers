@@ -1,26 +1,20 @@
-<!DOCTYPE html>
-<html lang="en-IN">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="robots" content="noindex, nofollow">
-    <title>Choose a new password | {{ config('app.name') }}</title>
-    @vite(['resources/css/app.css', 'resources/css/admin.css'])
-</head>
-<body class="stage admin-body" data-direction="timeless">
-<main class="admin-auth wrap">
+@extends('auth.layout')
+
+@section('title', 'Choose a new password')
+
+@section('content')
     <h1>Choose a new password</h1>
-    @if ($errors->any())
-        <p class="field__error" role="alert">{{ $errors->first() }}</p>
-    @endif
-    <form method="post" action="{{ route('password.update') }}" class="admin-form">
+    <p class="auth-lede">Set a new administrator password, then sign in again.</p>
+    @include('auth.partials.errors')
+    <form method="post" action="{{ route('password.update') }}" class="auth-form" data-auth-enter>
         @csrf
         <input type="hidden" name="token" value="{{ $request->route('token') }}">
-        <x-ui.field id="email" label="Email" type="email" value="{{ old('email', $request->email) }}" required/>
-        <x-ui.field id="password" label="New password" type="password" required/>
-        <x-ui.field id="password_confirmation" label="Confirm password" type="password" required/>
-        <x-ui.button type="submit">Save password</x-ui.button>
+        <div class="auth-field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" value="{{ old('email', $request->email) }}" autocomplete="username" required>
+        </div>
+        @include('auth.partials.password-field', ['id' => 'password', 'label' => 'New password', 'autocomplete' => 'new-password'])
+        @include('auth.partials.password-field', ['id' => 'password_confirmation', 'label' => 'Confirm password', 'autocomplete' => 'new-password'])
+        <button class="auth-submit" type="submit">Save password</button>
     </form>
-</main>
-</body>
-</html>
+@endsection

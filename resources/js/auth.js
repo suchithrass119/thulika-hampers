@@ -21,7 +21,7 @@ document.querySelectorAll('[data-password-toggle]').forEach((button) => {
 });
 
 if (!reduceMotion) {
-    const items = document.querySelectorAll('[data-m42-enter]');
+    const items = document.querySelectorAll('[data-auth-enter]');
     if (items.length > 0) {
         gsap.fromTo(items, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, stagger: 0.08, ease: 'power2.out', clearProps: 'transform,opacity' });
     }

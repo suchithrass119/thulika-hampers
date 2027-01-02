@@ -304,3 +304,22 @@ This review added local login and dashboard design previews. The official sign-i
 | 10 | Remaining risk | SF-010 still blocks a public shop. Windows, ZAP, HTTPS, photograph contrast and a screen-reader review were not tested. |
 
 **Gate result:** M004.2 is ready for the owner's visual review. It is not approved. M004.1 remains unapproved. M005 has not started.
+
+## Gate record: M004.2A, 2 January 2027
+
+Login Design A became the official authentication design. Dashboard Designs A, B and C were removed from the active comparison. New dashboard previews D to G remain local and protected. The official dashboard was left unchanged.
+
+| # | Review | Result |
+| --- | --- | --- |
+| 1 | Attack surface | Authentication views restyled. Login preview routes removed. Dashboard preview routes remain local and allowlisted to D–G. |
+| 2 | Authentication and authorization | Fortify, two-factor authentication, rate limits and password confirmation remain. Dashboard previews still require an administrator and confirmed two-factor authentication. |
+| 3 | Input validation | Existing authentication field names and Fortify validation remain. |
+| 4 | Database queries | Bound Eloquent queries for catalogue figures. No raw SQL. |
+| 5 | Output escaping | Escaped Blade. Two-factor QR output remains a data URI from the existing helper. |
+| 6 | Dependencies | No new packages. Composer and npm audits: no known issues. |
+| 7 | Tests | 143 passed, 2871 assertions. `composer security`: 35 passed, 187 assertions. |
+| 8 | Secrets | Screenshots contain no passwords, QR codes or recovery codes. |
+| 9 | Findings | No new Critical, High or Medium finding. |
+| 10 | Remaining risk | SF-010 still blocks a public shop. Windows, ZAP, HTTPS and a screen-reader review were not tested. |
+
+**Gate result:** M004.2A is ready for dashboard visual review. It is not approved. M004.1 remains unapproved. M005 has not started.

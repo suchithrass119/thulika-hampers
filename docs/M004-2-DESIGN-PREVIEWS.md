@@ -1,6 +1,6 @@
 # M004.2: Premium login and dashboard design previews
 
-2 January 2027. Ready for the owner's visual review. **M004.1 is not approved. M004.2 is not approved.** No design has been selected. M005 has not started.
+2 January 2027. This pack records the first M004.2 comparison. M004.2A later approved Login Design A and replaced the dashboard alternatives. See `M004-2A-DESIGN-REVISION.md`. **M004.1 and M004.2 remain unapproved.**
 
 The official administrator sign-in page and the official administration dashboard remain the current implementations. The six alternatives below are local previews for visual comparison.
 

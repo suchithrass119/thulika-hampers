@@ -87,8 +87,15 @@ The owner asked for three login alternatives and three dashboard alternatives be
 
 - Official sign-in and dashboard stay unchanged until a design is selected.
 - Previews are local only. Dashboard previews require administrator authentication and two-factor authentication.
-- **Status: ready for the owner's visual review. Not approved. No design selected.**
+- **Status: Login A approved in M004.2A. Original dashboard alternatives rejected.**
 - **M004.2 does not start M005.**
+
+## M004.2A: Design revision
+
+Login Design A is the official authentication design. Four new dashboard alternatives await visual approval. The current dashboard remains in use until a replacement is chosen.
+
+- **Status: waiting for dashboard approval. Not approved.**
+- **M004.2A does not start M005.**
 
 ## M005: Database and authentication
 

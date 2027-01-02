@@ -4,75 +4,62 @@ namespace App\Modules\DesignSystem;
 
 enum M0042Design: string
 {
-    case LoginA = 'login-a';
-    case LoginB = 'login-b';
-    case LoginC = 'login-c';
-    case DashboardA = 'dashboard-a';
-    case DashboardB = 'dashboard-b';
-    case DashboardC = 'dashboard-c';
+    case DashboardD = 'dashboard-d';
+    case DashboardE = 'dashboard-e';
+    case DashboardF = 'dashboard-f';
+    case DashboardG = 'dashboard-g';
 
     public function letter(): string
     {
         return match ($this) {
-            self::LoginA, self::DashboardA => 'A',
-            self::LoginB, self::DashboardB => 'B',
-            self::LoginC, self::DashboardC => 'C',
+            self::DashboardD => 'D',
+            self::DashboardE => 'E',
+            self::DashboardF => 'F',
+            self::DashboardG => 'G',
         };
     }
 
     public function label(): string
     {
         return match ($this) {
-            self::LoginA => 'Luxury Split Screen',
-            self::LoginB => 'Royal Burgundy',
-            self::LoginC => 'Modern Minimalist',
-            self::DashboardA => 'Executive Professional',
-            self::DashboardB => 'Luxury Business',
-            self::DashboardC => 'Modern Business Analytics',
+            self::DashboardD => 'Premium Business Command Centre',
+            self::DashboardE => 'Luxury Editorial Dashboard',
+            self::DashboardF => 'Modern Bento Dashboard',
+            self::DashboardG => 'Advanced Enterprise Dashboard',
         };
     }
 
     public function idea(): string
     {
         return match ($this) {
-            self::LoginA => 'A full-screen gift photograph beside a warm ivory sign-in panel.',
-            self::LoginB => 'A deep burgundy field with a centred champagne-edged card.',
-            self::LoginC => 'A quiet ivory page, generous space and a minimal sign-in card.',
-            self::DashboardA => 'A structured operations dashboard with compact catalogue figures.',
-            self::DashboardB => 'A premium business dashboard with photography and a welcome banner.',
-            self::DashboardC => 'A data-led catalogue dashboard with CSS and SVG charts.',
+            self::DashboardD => 'A compact command centre with inventory tables and a low-stock watch.',
+            self::DashboardE => 'A magazine layout with catalogue photography and editorial statistics.',
+            self::DashboardF => 'A modular bento grid with inventory tabs and product previews.',
+            self::DashboardG => 'An information-rich operations board for everyday catalogue work.',
         };
     }
 
     public function isLogin(): bool
     {
-        return str_starts_with($this->value, 'login-');
+        return false;
     }
 
     /**
-     * @return 'dev.m004-2.login-a'|'dev.m004-2.login-b'|'dev.m004-2.login-c'|'dev.m004-2.dashboard-a'|'dev.m004-2.dashboard-b'|'dev.m004-2.dashboard-c'
+     * @return 'dev.m004-2.dashboard-d'|'dev.m004-2.dashboard-e'|'dev.m004-2.dashboard-f'|'dev.m004-2.dashboard-g'
      */
     public function view(): string
     {
         return match ($this) {
-            self::LoginA => 'dev.m004-2.login-a',
-            self::LoginB => 'dev.m004-2.login-b',
-            self::LoginC => 'dev.m004-2.login-c',
-            self::DashboardA => 'dev.m004-2.dashboard-a',
-            self::DashboardB => 'dev.m004-2.dashboard-b',
-            self::DashboardC => 'dev.m004-2.dashboard-c',
+            self::DashboardD => 'dev.m004-2.dashboard-d',
+            self::DashboardE => 'dev.m004-2.dashboard-e',
+            self::DashboardF => 'dev.m004-2.dashboard-f',
+            self::DashboardG => 'dev.m004-2.dashboard-g',
         };
-    }
-
-    /** @return list<self> */
-    public static function logins(): array
-    {
-        return [self::LoginA, self::LoginB, self::LoginC];
     }
 
     /** @return list<self> */
     public static function dashboards(): array
     {
-        return [self::DashboardA, self::DashboardB, self::DashboardC];
+        return [self::DashboardD, self::DashboardE, self::DashboardF, self::DashboardG];
     }
 }

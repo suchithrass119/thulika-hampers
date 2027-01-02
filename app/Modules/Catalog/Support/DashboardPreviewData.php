@@ -54,7 +54,13 @@ final class DashboardPreviewData
             'demoProducts' => Product::query()->where('is_demo', true)->count(),
             'featuredCount' => Product::query()->where('is_featured', true)->where('status', ProductStatus::Active)->count(),
             'recentProducts' => Product::query()->with(['defaultVariant', 'primaryImage'])->latest('id')->limit(6)->get(),
+            'recentlyUpdated' => Product::query()->with(['defaultVariant', 'primaryImage'])->latest('updated_at')->limit(6)->get(),
             'featuredProducts' => Product::query()->with(['defaultVariant', 'primaryImage'])->where('is_featured', true)->latest('id')->limit(4)->get(),
+            'inventoryRows' => Product::query()->with('defaultVariant')->orderBy('name')->limit(12)->get(),
+            'inStockItems' => $this->stockQuery(fn (Builder $query): Builder => $query->where('made_to_order', false)->where(function (Builder $stock): void {
+                $stock->where('track_stock', false)->orWhere('stock_on_hand', '>', 0);
+            }))->with('defaultVariant')->orderBy('name')->limit(6)->get(),
+            'soldOutItems' => $this->stockQuery(fn (Builder $query): Builder => $query->where('track_stock', true)->where('made_to_order', false)->where('stock_on_hand', 0))->with('defaultVariant')->orderBy('name')->limit(6)->get(),
             'lowStockItems' => Product::query()
                 ->with('defaultVariant')
                 ->whereHas('defaultVariant', function (Builder $query): void {

@@ -19,33 +19,23 @@ class M0042PreviewTest extends TestCase
         $this->seed(CatalogueDemoSeeder::class);
     }
 
-    public function test_comparison_page_lists_all_six_previews(): void
+    public function test_comparison_page_lists_the_approved_login_and_new_dashboards(): void
     {
         $page = $this->get('/dev/m004-2')
             ->assertOk()
             ->assertHeader('X-Robots-Tag', 'noindex, nofollow')
-            ->assertSee('Login and dashboard alternatives')
-            ->assertSee('The official sign-in page and dashboard remain unchanged');
+            ->assertSee('Login Design A is the official sign-in design')
+            ->assertSee('Luxury Split Screen')
+            ->assertSee('The official dashboard is unchanged')
+            ->assertDontSee('Royal Burgundy')
+            ->assertDontSee('Modern Minimalist')
+            ->assertDontSee('Executive Professional')
+            ->assertDontSee('Luxury Business')
+            ->assertDontSee('Modern Business Analytics');
 
         foreach (M0042Design::cases() as $design) {
             $page->assertSee($design->label());
         }
-    }
-
-    #[DataProvider('logins')]
-    public function test_login_previews_keep_the_existing_sign_in_form(M0042Design $design): void
-    {
-        $html = (string) $this->get('/dev/m004-2/login/'.$design->value)
-            ->assertOk()
-            ->assertSee('Preview only')
-            ->assertSee(route('login'), false)
-            ->assertSee('name="remember"', false)
-            ->assertSee('data-password-toggle', false)
-            ->assertDontSee('Revenue')
-            ->getContent();
-
-        $this->assertCleanMarkup($html);
-        $this->get('/login')->assertOk()->assertSee('Administrator sign in')->assertDontSee('Preview only');
     }
 
     #[DataProvider('dashboards')]
@@ -80,12 +70,16 @@ class M0042PreviewTest extends TestCase
 
     public function test_hostile_preview_names_are_rejected(): void
     {
-        foreach (["' OR 1=1 --", '<script>alert(1)</script>', 'login-d', 'dashboard-z'] as $value) {
+        foreach (["' OR 1=1 --", '<script>alert(1)</script>', 'login-a', 'dashboard-a', 'dashboard-z'] as $value) {
             $this->get('/dev/m004-2/login/'.rawurlencode($value))->assertNotFound();
             $this->get('/dev/m004-2/dashboard/'.rawurlencode($value))->assertNotFound();
         }
 
-        $this->get('/dev/m004-2/login/login-a?device='.rawurlencode('<script>alert(1)</script>'))
+        $this->get('/dev/m004-2/dashboard/dashboard-d?device='.rawurlencode('<script>alert(1)</script>'))
+            ->assertRedirect('/login');
+
+        $admin = User::factory()->administrator()->create();
+        $this->actingAs($admin)->get('/dev/m004-2/dashboard/dashboard-d?device='.rawurlencode('<script>alert(1)</script>'))
             ->assertOk()
             ->assertDontSee('alert(1)', false)
             ->assertDontSee('m42-force-', false);
@@ -94,8 +88,7 @@ class M0042PreviewTest extends TestCase
     public function test_previews_accept_only_reading(): void
     {
         $this->post('/dev/m004-2')->assertStatus(405);
-        $this->post('/dev/m004-2/login/login-a')->assertStatus(405);
-        $this->post('/dev/m004-2/dashboard/dashboard-a')->assertStatus(405);
+        $this->post('/dev/m004-2/dashboard/dashboard-d')->assertStatus(405);
     }
 
     public function test_production_refuses_m004_2_previews(): void
@@ -103,8 +96,7 @@ class M0042PreviewTest extends TestCase
         $this->app->detectEnvironment(fn (): string => 'production');
 
         $this->get('/dev/m004-2')->assertNotFound();
-        $this->get('/dev/m004-2/login/login-a')->assertNotFound();
-        $this->get('/dev/m004-2/dashboard/dashboard-a')->assertNotFound();
+        $this->get('/dev/m004-2/dashboard/dashboard-d')->assertNotFound();
     }
 
     public function test_production_never_registers_m004_2_routes(): void
@@ -130,19 +122,9 @@ class M0042PreviewTest extends TestCase
             ['#c6a46c', '#3f1c27'],
             ['#8a5a12', '#fffdf9'],
             ['#8a5a12', '#f6efe6'],
-            ['#8a5a12', '#f8efd8'],
             ['#9b2323', '#f8e4e4'],
-            ['#3f4d73', '#e7eaf3'],
         ] as [$text, $background]) {
             $this->assertGreaterThanOrEqual(4.5, DesignTokens::contrast($text, $background), "{$text} on {$background}");
-        }
-    }
-
-    /** @return iterable<string, array{M0042Design}> */
-    public static function logins(): iterable
-    {
-        foreach (M0042Design::logins() as $design) {
-            yield $design->value => [$design];
         }
     }
 
