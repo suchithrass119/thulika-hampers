@@ -20,7 +20,7 @@
         @csrf
         <x-ui.field id="email" label="Email" type="email" value="{{ old('email') }}" autocomplete="username" required/>
         <x-ui.field id="password" label="Password" type="password" autocomplete="current-password" required/>
-        <button class="admin-btn" type="submit">Sign in</button>
+        <x-admin.button type="submit">Sign in</x-admin.button>
     </form>
     <p><a href="{{ route('password.request') }}">Forgot password</a></p>
 </main>

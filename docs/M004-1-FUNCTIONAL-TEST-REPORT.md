@@ -2,6 +2,8 @@
 
 2 January 2027. Local Chrome verification against `http://thulika.localhost`. **M004.1 is not approved.**
 
+A Bootstrap 5 migration was started in the working tree and then cancelled. Those uncommitted changes were restored from the M004.1 commit without a Git reset. Tailwind CSS remains the official frontend. After that reversal, and after the reusable administration Blade components were added, the catalogue workflows below were run again.
+
 A disposable local administrator and disposable catalogue records were used. Authentication was not bypassed. After verification, the disposable records and administrator were removed. The five demonstration products and the existing local administrator were kept.
 
 Two-factor authentication in the browser used a recovery code. Authenticator-app codes, QR codes and recovery codes are not recorded here.

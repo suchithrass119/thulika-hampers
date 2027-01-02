@@ -247,3 +247,22 @@ Not tested: a successful FTPS login, file upload, public design pages, Windows d
 | 10 | Remaining risk | SF-010 still blocks a public shop. Windows verification, ZAP and a production scan were not completed. |
 
 **Gate result:** M004.1 is ready for the owner's visual and functional review. It is not approved. SF-010 still blocks a real production shop.
+
+## Gate record: M004.1 Tailwind restoration, 2 January 2027
+
+A Bootstrap 5 migration was started in the working tree and then cancelled. The uncommitted Bootstrap files were restored from the M004.1 commit without a Git reset. Tailwind CSS 4 remains the official frontend. Administration pages then received reusable Blade components. The attack surface did not grow.
+
+| # | Review | Result |
+| --- | --- | --- |
+| 1 | Attack surface | No new routes, uploads, jobs or integrations. |
+| 2 | Authentication and authorization | Unchanged. Catalogue pages still require an administrator, two-factor authentication and policies. |
+| 3 | Input validation | Unchanged. Filters, sorts, page sizes, stock reasons and image order remain allowlisted. |
+| 4 | Database queries | No new queries. No raw SQL. |
+| 5 | Output escaping | New Blade components use escaped output only. No `{!! !!}`, `innerHTML` or inline scripts. |
+| 6 | Dependencies | Bootstrap is not installed. Tailwind CSS 4 remains. Composer and npm audits: no known issues. |
+| 7 | Tests | 104 passed, 2632 assertions. `composer security`: 35 passed, 187 assertions. |
+| 8 | Secrets | Gitleaks 8.30.1: no leaks in Git history or application source directories. Semgrep 1.190.0: 0 findings on tracked files and on the new Blade components. |
+| 9 | Findings | No new Critical, High or Medium finding. |
+| 10 | Remaining risk | SF-010 still blocks a public shop. Windows verification, ZAP, HTTPS and a production PHP version were not tested. |
+
+**Gate result:** M004.1 remains ready for the owner's visual and functional review. It is not approved. SF-010 still blocks a real production shop. M005 has not started.

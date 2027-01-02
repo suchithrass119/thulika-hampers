@@ -70,7 +70,21 @@ Menu search filters the visible items. Groups can be expanded or collapsed. Keyb
 | Empty state | `x-admin.empty` |
 | Footer | `x-admin.footer` |
 
-Forms reuse the existing `x-ui.field` labels and controls, styled for the administration pages. Buttons, filters, tables, statistics cards and image previews use shared administration CSS classes rather than page-specific copies.
+Forms reuse the existing `x-ui.field` labels and controls, styled for the administration pages.
+
+List and form pages also use these Blade wrappers, so maintainers can change a button or table once:
+
+| Component | File | Purpose |
+| --- | --- | --- |
+| `x-admin.button` | `resources/views/components/admin/button.blade.php` | Primary or ghost action, as a button or link |
+| `x-admin.card` | `resources/views/components/admin/card.blade.php` | Ivory content panel |
+| `x-admin.stat` | `resources/views/components/admin/stat.blade.php` | Dashboard statistic |
+| `x-admin.filters` | `resources/views/components/admin/filters.blade.php` | Filter form with Apply and Reset |
+| `x-admin.filter` | `resources/views/components/admin/filter.blade.php` | One labelled filter field |
+| `x-admin.table` | `resources/views/components/admin/table.blade.php` | Scrollable data table |
+| `x-admin.toolbar` | `resources/views/components/admin/toolbar.blade.php` | Add-button row above a list |
+
+The visual appearance still comes from the shared `admin-*` classes in `resources/css/admin.css`. Tailwind CSS 4 remains the official frontend framework. Image previews use the existing preview markup.
 
 JavaScript is in `resources/js/admin.js`. It uses no `innerHTML`, `eval` or inline scripts. Image previews use `FileReader` data URLs, which the current CSP allows through `img-src 'self' data:`.
 

@@ -51,6 +51,6 @@
             <div class="admin-preview" id="category-preview"></div>
             <x-ui.field id="image_alt" label="Image description" value="{{ old('image_alt', $category->image_alt) }}"/>
         </section>
-        <button class="admin-btn" type="submit">Save category</button>
+        <x-admin.button type="submit">Save category</x-admin.button>
     </form>
 @endsection

@@ -10,7 +10,7 @@
 
 @section('content')
     <x-admin.titlebar :title="$collection->name"/>
-    <section class="admin-card">
+    <x-admin.card>
         <p>{{ $collection->tagline }}</p>
         <p>Type: {{ ucfirst($collection->type->value) }} curated edit</p>
         <p>Status: <x-admin.badge :value="$collection->status->value"/></p>
@@ -23,6 +23,6 @@
         @empty
             <x-admin.empty>No products are assigned to this collection.</x-admin.empty>
         @endforelse
-        <p><a class="admin-btn" href="{{ route('admin.collections.edit', $collection) }}">Edit</a></p>
-    </section>
+        <p><x-admin.button :href="route('admin.collections.edit', $collection)">Edit</x-admin.button></p>
+    </x-admin.card>
 @endsection

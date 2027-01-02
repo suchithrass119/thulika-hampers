@@ -28,7 +28,7 @@
     @if (! $enabled)
         <form method="post" action="{{ url('/user/two-factor-authentication') }}">
             @csrf
-            <button class="admin-btn" type="submit">Start two-factor setup</button>
+            <x-admin.button type="submit">Start two-factor setup</x-admin.button>
         </form>
         @if ($user->two_factor_secret)
             <p>Scan this code with an authenticator app, then confirm a current code.</p>
@@ -36,7 +36,7 @@
             <form method="post" action="{{ url('/user/confirmed-two-factor-authentication') }}" class="admin-form">
                 @csrf
                 <x-ui.field id="code" label="Authentication code" inputmode="numeric" required/>
-                <button class="admin-btn" type="submit">Confirm</button>
+                <x-admin.button type="submit">Confirm</x-admin.button>
             </form>
             <h2>Recovery codes</h2>
             <ul>
@@ -52,7 +52,7 @@
 
     <form method="post" action="{{ route('logout') }}">
         @csrf
-        <button class="admin-btn admin-btn--ghost" type="submit">Sign out</button>
+        <x-admin.button variant="ghost" type="submit">Sign out</x-admin.button>
     </form>
 </main>
 </body>

@@ -10,7 +10,7 @@
 
 @section('content')
     <x-admin.titlebar :title="$category->name"/>
-    <section class="admin-card">
+    <x-admin.card>
         <p>Parent: {{ $category->parent?->name ?? 'None' }}</p>
         <p>Status: <x-admin.badge :value="$category->status->value"/></p>
         <p>{{ $category->description }}</p>
@@ -20,6 +20,6 @@
         @empty
             <x-admin.empty>No products are assigned to this category.</x-admin.empty>
         @endforelse
-        <p><a class="admin-btn" href="{{ route('admin.categories.edit', $category) }}">Edit</a></p>
-    </section>
+        <p><x-admin.button :href="route('admin.categories.edit', $category)">Edit</x-admin.button></p>
+    </x-admin.card>
 @endsection

@@ -17,7 +17,7 @@
         @csrf
         <x-ui.field id="code" label="Authentication code" inputmode="numeric" autocomplete="one-time-code"/>
         <x-ui.field id="recovery_code" label="Or a recovery code" autocomplete="one-time-code"/>
-        <button class="admin-btn" type="submit">Continue</button>
+        <x-admin.button type="submit">Continue</x-admin.button>
     </form>
 </main>
 </body>

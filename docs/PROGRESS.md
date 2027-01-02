@@ -230,6 +230,8 @@ See `M004-PRODUCT-CATALOGUE.md`, `M004-DATABASE-DESIGN.md`, `M004-ADMIN-GUIDE.md
 **Status: ready for the owner's visual and functional review. Not approved.**
 
 - Burgundy administration layout, catalogue dashboard, and product, category, occasion, collection and inventory pages are in place for local development.
+- A cancelled Bootstrap migration was reversed from the working tree without a Git reset. Tailwind CSS 4 remains the official frontend for the customer site and the administration panel.
+- Administration list, form and account pages now use reusable Blade components for buttons, cards, filters, tables and dashboard statistics. The burgundy appearance is unchanged.
 - Browser workflows after two-factor authentication were completed with a disposable administrator and disposable records, then those records were removed.
 - `composer check`: 104 tests, 2632 assertions. `composer security`: 35 tests, 187 assertions.
 - M004 remains unapproved. M005 has not started.

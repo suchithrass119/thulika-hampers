@@ -10,7 +10,7 @@
 
 @section('content')
     <x-admin.titlebar title="Stock movement history"/>
-    <section class="admin-card">
+    <x-admin.card>
         <p>{{ $variant->product?->name }} · {{ $variant->sku }}</p>
         <p>Current stock: {{ $variant->stock_on_hand }}</p>
         <p>Availability: {{ $variant->availability()->label() }}</p>
@@ -28,17 +28,16 @@
                     </select>
                 </div>
                 <x-ui.field id="note" label="Note" value="{{ old('note') }}"/>
-                <button class="admin-btn" type="submit">Save stock</button>
+                <x-admin.button type="submit">Save stock</x-admin.button>
             </section>
         </form>
-    </section>
-    <section class="admin-card">
+    </x-admin.card>
+    <x-admin.card>
         <h2>History</h2>
         @if ($variant->stockMovements->isEmpty())
             <x-admin.empty>No stock movements have been recorded.</x-admin.empty>
         @else
-            <div class="admin-table-wrap">
-                <table class="admin-table">
+            <x-admin.table>
                     <thead><tr><th>Date</th><th>Change</th><th>Balance</th><th>Reason</th><th>Administrator</th><th>Note</th></tr></thead>
                     <tbody>
                         @foreach ($variant->stockMovements as $movement)
@@ -52,8 +51,7 @@
                             </tr>
                         @endforeach
                     </tbody>
-                </table>
-            </div>
+            </x-admin.table>
         @endif
-    </section>
+    </x-admin.card>
 @endsection

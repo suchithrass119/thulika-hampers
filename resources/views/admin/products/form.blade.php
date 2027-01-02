@@ -81,18 +81,18 @@
             <x-ui.field id="sort_order" label="Display order" type="number" value="{{ old('sort_order', $product->sort_order ?? 0) }}"/>
             <p>Draft and archived products stay hidden from the public catalogue.</p>
         </section>
-        <button class="admin-btn admin-form__span" type="submit">Save product</button>
+        <x-admin.button class="admin-form__span" type="submit">Save product</x-admin.button>
     </form>
 
     @if ($product->exists)
-        <section class="admin-card">
+        <x-admin.card>
             <h2>Images</h2>
             <div class="admin-images">
                 @foreach ($product->images as $image)
                     <figure>
                         <img src="{{ $image->url('thumb') }}" alt="{{ $image->alt_text }}" width="120" height="120">
                         <figcaption>{{ $image->alt_text }}</figcaption>
-                        <button class="admin-btn admin-btn--ghost" type="button" data-confirm="remove-image-{{ $image->id }}">Remove</button>
+                        <x-admin.button variant="ghost" type="button" data-confirm="remove-image-{{ $image->id }}">Remove</x-admin.button>
                         <x-admin.confirm id="remove-image-{{ $image->id }}" title="Remove this image?" :action="route('admin.products.images.destroy', [$product, $image])" method="delete" submit="Remove"/>
                     </figure>
                 @endforeach
@@ -107,7 +107,7 @@
                             <input class="control" type="number" name="order[{{ $image->id }}]" value="{{ $loop->iteration }}" min="1" max="20" required>
                         </label>
                     @endforeach
-                    <button class="admin-btn" type="submit">Save image order</button>
+                    <x-admin.button type="submit">Save image order</x-admin.button>
                 </form>
             @endif
             <form class="admin-form" method="post" action="{{ route('admin.products.images.store', $product) }}" enctype="multipart/form-data" data-admin-busy>
@@ -118,14 +118,14 @@
                 </div>
                 <div class="admin-preview" id="image-preview" aria-live="polite"></div>
                 <x-ui.field id="alt_text" label="Alternative text" required/>
-                <button class="admin-btn" type="submit">Upload images</button>
+                <x-admin.button type="submit">Upload images</x-admin.button>
             </form>
-        </section>
+        </x-admin.card>
         @if ($product->status->value === 'archived')
-            <button class="admin-btn" type="button" data-confirm="restore-product">Restore product</button>
+            <x-admin.button type="button" data-confirm="restore-product">Restore product</x-admin.button>
             <x-admin.confirm id="restore-product" title="Restore this product as a draft?" :action="route('admin.products.restore', $product)" submit="Restore"/>
         @else
-            <button class="admin-btn admin-btn--ghost" type="button" data-confirm="archive-product">Archive product</button>
+            <x-admin.button variant="ghost" type="button" data-confirm="archive-product">Archive product</x-admin.button>
             <x-admin.confirm id="archive-product" title="Archive this product?" :action="route('admin.products.archive', $product)" submit="Archive">
                 <p>Archived products leave the public shop.</p>
             </x-admin.confirm>

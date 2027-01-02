@@ -2,7 +2,7 @@
 
 2 January 2027. Ready for the owner's visual review. **M004.1 is not approved.**
 
-The approved reference is Burgundy Professional Administration. Customer-facing Design A was not changed.
+The approved reference is Burgundy Professional Administration. Customer-facing Design A was not changed. The official frontend remains Tailwind CSS. After the cancelled Bootstrap migration was reversed, the administration pages still match this reference, including the reusable Blade components added afterwards.
 
 Screenshots are in `docs/m004-1-admin/`. They were taken in Google Chrome on `http://thulika.localhost` after the disposable catalogue records had been removed. The administrator name in the sidebar is the disposable verification account used for that capture. That account was deleted afterwards. No QR codes, recovery codes or passwords are shown.
 

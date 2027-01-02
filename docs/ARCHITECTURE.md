@@ -9,7 +9,7 @@ Status: **approved with corrections on 29 December 2026** (revision 2). See `PRO
 | Framework | Laravel 12 |
 | PHP | 8.2 compatible. Composer resolves against 8.2.37, and platform checks are never bypassed. |
 | Database | MySQL 8 |
-| Frontend | Blade, Tailwind CSS 4, Alpine.js, GSAP, Vite 7 |
+| Frontend | Blade, Tailwind CSS 4, Alpine.js (CSP build), GSAP, Vite 7 |
 | System software | Only what is already installed. No system changes by the project or its scripts. |
 
 ### Required before public launch
@@ -194,7 +194,7 @@ Public-domain (CC0) photographs in `resources/images/storefront`, listed in `IMA
 | `layout` | storefront, admin, account, announcement-bar, header, mega-menu, mobile-nav, footer, seo |
 | `storefront` | hero, ribbon, reveal, editorial-split, story, occasion-index, collection-feature, product-tile, editorial-tile, product-gallery, variant-picker, personalization-form, gift-options, bag-drawer, filter-panel, delivery-picker, order-summary, order-timeline, review, whatsapp-link |
 | `hamper` | box-picker, item-picker, ribbon-picker, capacity-meter, hamper-preview, gift-box |
-| `admin` | sidebar, data-table, filter-bar, stat, form-section, media-uploader, section-editor, status-badge, bar-chart (plain SVG) |
+| `admin` | sidebar, topbar, breadcrumbs, titlebar, button, card, stat, filters, filter, table, toolbar, pagination, confirm, badge, alert, empty, footer. Later modules may add form-section, media-uploader, section-editor and a plain-SVG bar-chart |
 
 ### SEO, accessibility, performance
 

@@ -10,7 +10,7 @@
 
 @section('content')
     <x-admin.titlebar :title="$product->name"/>
-    <section class="admin-card">
+    <x-admin.card>
         <p>Status: <x-admin.badge :value="$product->status->value"/></p>
         <p>SKU: {{ $product->defaultVariant?->sku }}</p>
         <p>Price: {{ $product->defaultVariant ? \App\Support\Money::format($product->defaultVariant->price_paise) : '—' }}</p>
@@ -25,6 +25,6 @@
                 <img src="{{ $image->url('card') }}" alt="{{ $image->alt_text }}" width="180" height="180">
             @endforeach
         </div>
-        <p><a class="admin-btn" href="{{ route('admin.products.edit', $product) }}">Edit</a></p>
-    </section>
+        <p><x-admin.button :href="route('admin.products.edit', $product)">Edit</x-admin.button></p>
+    </x-admin.card>
 @endsection

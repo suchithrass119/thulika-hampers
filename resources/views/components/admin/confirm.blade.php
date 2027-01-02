@@ -8,8 +8,8 @@
             @method($method)
         @endif
         <div class="admin-actions">
-            <button class="admin-btn" type="submit">{{ $submit }}</button>
-            <button class="admin-btn admin-btn--ghost" type="button" data-close>Cancel</button>
+            <x-admin.button type="submit">{{ $submit }}</x-admin.button>
+            <x-admin.button variant="ghost" type="button" data-close>Cancel</x-admin.button>
         </div>
     </form>
 </dialog>

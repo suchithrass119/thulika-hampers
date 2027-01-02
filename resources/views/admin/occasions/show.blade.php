@@ -10,7 +10,7 @@
 
 @section('content')
     <x-admin.titlebar :title="$occasion->name"/>
-    <section class="admin-card">
+    <x-admin.card>
         <p>{{ $occasion->tagline }}</p>
         <p>Status: <x-admin.badge :value="$occasion->status->value"/></p>
         <h2>Associated products</h2>
@@ -19,6 +19,6 @@
         @empty
             <x-admin.empty>No products are assigned to this occasion.</x-admin.empty>
         @endforelse
-        <p><a class="admin-btn" href="{{ route('admin.occasions.edit', $occasion) }}">Edit</a></p>
-    </section>
+        <p><x-admin.button :href="route('admin.occasions.edit', $occasion)">Edit</x-admin.button></p>
+    </x-admin.card>
 @endsection

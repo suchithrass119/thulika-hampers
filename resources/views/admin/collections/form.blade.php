@@ -60,6 +60,6 @@
                 @endforeach
             </div>
         </section>
-        <button class="admin-btn" type="submit">Save collection</button>
+        <x-admin.button type="submit">Save collection</x-admin.button>
     </form>
 @endsection

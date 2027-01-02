@@ -4,6 +4,8 @@
 
 **Result: no new Critical, High or Medium finding was introduced by M004.1.** SF-010, SF-011 and SF-012 remain open. Passing tests does not mean the application is secure. This is not a production-ready release.
 
+On 2 January 2027 a cancelled Bootstrap migration was reversed without a Git reset. Tailwind CSS remains the official frontend. Administration pages were then moved onto reusable Blade components. The gate below was run again after that work. The attack surface did not grow.
+
 ## Attack surface added
 
 | Surface | Protection |
@@ -27,7 +29,7 @@ Production still returns 404 for shop, media, login and administration.
 | 3 | Input validation | Form Requests. Sort, filters, page size, stock reason and image order are allowlisted. |
 | 4 | Database queries | Eloquent and the query builder with bindings. Search wildcards escaped. No raw SQL. |
 | 5 | Output escaping | Escaped Blade. Stored occasion names with script tags were escaped in tests. |
-| 6 | Dependencies | No new packages. Composer audit: no advisories. npm audit: 0 vulnerabilities. |
+| 6 | Dependencies | No new packages remain. Bootstrap was never committed. Composer audit: no advisories. npm audit: 0 vulnerabilities. Tailwind CSS 4 remains installed. |
 | 7 | Regression tests | `composer check`: 104 passed, 2632 assertions. `composer security`: 35 passed, 187 assertions. |
 | 8 | Secrets | Gitleaks 8.30.1: no leaks in Git history or in `app`, `bootstrap`, `config`, `database`, `docs`, `resources`, `routes`, `scripts` and `tests`. Semgrep 1.190.0: 0 findings. |
 | 9 | Findings | No new Critical, High or Medium finding. |
@@ -72,7 +74,7 @@ Production still returns 404 for shop, media, login and administration.
 | `composer check` | Pass. Pint, Larastan level 8, 104 tests, 2632 assertions |
 | `composer security` | Pass. Composer audit clean, npm audit clean, 35 security tests, 187 assertions |
 | Gitleaks 8.30.1 | No leaks in Git history or application source directories |
-| Semgrep 1.190.0 | 382 rules on 381 tracked files: 0 findings. 146 rules on 42 untracked implementation files: 0 findings. 146 rules on 34 modified tracked files: 0 findings. |
+| Semgrep 1.190.0 | 356 rules on 315 tracked files: 0 findings. Changed administration views and the new Blade components: 0 findings. |
 | Live headers | CSP remains without `unsafe-inline` or `unsafe-eval` |
 
 ## Tests added
