@@ -71,7 +71,7 @@ Production still returns 404 for shop, media, login and administration.
 
 | Check | Result |
 | --- | --- |
-| `composer check` | Pass. Pint, Larastan level 8, 104 tests, 2632 assertions |
+| `composer check` | Pass. Pint, Larastan level 8, 130 tests, 2719 assertions |
 | `composer security` | Pass. Composer audit clean, npm audit clean, 35 security tests, 187 assertions |
 | Gitleaks 8.30.1 | No leaks in Git history or application source directories |
 | Semgrep 1.190.0 | 356 rules on 315 tracked files: 0 findings. Changed administration views and the new Blade components: 0 findings. |
@@ -79,7 +79,7 @@ Production still returns 404 for shop, media, login and administration.
 
 ## Tests added
 
-`tests/Feature/AdminCatalogueTest.php` and `tests/Feature/Security/AdminCatalogueSecurityTest.php`.
+`tests/Feature/AdminCatalogueTest.php`, `tests/Feature/AdminContrastTest.php`, `tests/Feature/ConcurrentStockTest.php` and `tests/Feature/Security/AdminCatalogueSecurityTest.php`.
 
 ## Not tested
 
@@ -87,7 +87,7 @@ Production still returns 404 for shop, media, login and administration.
 - Windows browsers, XAMPP, Laragon and WSL2
 - A production PHP version
 - Screen-reader review
-- A measured WCAG contrast audit
-- Live concurrent stock adjustments from two browsers
+- Measured contrast of Design A text over photographs
+- Live concurrent stock adjustments from two browsers. A local two-process ledger test passed.
 - HTTPS
 - Manual penetration testing beyond the checks above

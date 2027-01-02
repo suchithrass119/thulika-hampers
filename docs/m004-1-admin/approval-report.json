@@ -1,0 +1,113 @@
+{
+  "origin": "http://thulika.localhost",
+  "screenshots": [
+    "customer-home-1440.png",
+    "customer-shop-1440.png",
+    "admin-dashboard-1440.png",
+    "admin-products-1440.png",
+    "admin-product-create-1440.png",
+    "admin-product-edit-1440.png",
+    "admin-categories-1440.png",
+    "admin-occasions-1440.png",
+    "admin-collections-1440.png",
+    "admin-inventory-1440.png",
+    "admin-inventory-history-1440.png",
+    "admin-sidebar-collapsed-1440.png",
+    "admin-dashboard-375.png",
+    "admin-products-375.png"
+  ],
+  "contrast": {
+    "home": {
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 27
+        }
+      ],
+      "passes": 79
+    },
+    "shop": {
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 5
+        }
+      ],
+      "passes": 93
+    },
+    "dashboard": {
+      "violations": [],
+      "incomplete": [],
+      "passes": 82
+    },
+    "products": {
+      "violations": [],
+      "incomplete": [],
+      "passes": 102
+    },
+    "productCreate": {
+      "violations": [],
+      "incomplete": [],
+      "passes": 81
+    },
+    "productEdit": {
+      "violations": [],
+      "incomplete": [],
+      "passes": 99
+    },
+    "categories": {
+      "violations": [],
+      "incomplete": [],
+      "passes": 116
+    },
+    "occasions": {
+      "violations": [],
+      "incomplete": [],
+      "passes": 78
+    },
+    "collections": {
+      "violations": [],
+      "incomplete": [],
+      "passes": 100
+    },
+    "inventory": {
+      "violations": [],
+      "incomplete": [],
+      "passes": 72
+    },
+    "inventoryHistory": {
+      "violations": [],
+      "incomplete": [],
+      "passes": 49
+    },
+    "dashboardMobile": {
+      "violations": [],
+      "incomplete": [],
+      "passes": 66
+    },
+    "productsMobile": {
+      "violations": [],
+      "incomplete": [],
+      "passes": 86
+    }
+  },
+  "workflows": {
+    "collapsedSidebar": true,
+    "occasionCreate": true,
+    "occasionPublic": true,
+    "occasionAssigned": true,
+    "occasionEdit": true,
+    "occasionDeactivated": true,
+    "occasionActivated": true,
+    "occasionArchived": true,
+    "collectionCreate": true,
+    "collectionPublic": true,
+    "collectionAssigned": true,
+    "collectionEdit": true,
+    "collectionDeactivated": true,
+    "collectionActivated": true,
+    "collectionArchived": true
+  }
+}

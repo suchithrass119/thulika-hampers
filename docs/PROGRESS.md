@@ -233,7 +233,8 @@ See `M004-PRODUCT-CATALOGUE.md`, `M004-DATABASE-DESIGN.md`, `M004-ADMIN-GUIDE.md
 - A cancelled Bootstrap migration was reversed from the working tree without a Git reset. Tailwind CSS 4 remains the official frontend for the customer site and the administration panel.
 - Administration list, form and account pages now use reusable Blade components for buttons, cards, filters, tables and dashboard statistics. The burgundy appearance is unchanged.
 - Browser workflows after two-factor authentication were completed with a disposable administrator and disposable records, then those records were removed.
-- `composer check`: 104 tests, 2632 assertions. `composer security`: 35 tests, 187 assertions.
+- Approval screenshots, the reference comparison, the measured contrast audit and the concurrent stock regression are in `M004-1-APPROVAL-EVIDENCE.md`.
+- `composer check`: 130 tests, 2719 assertions. `composer security`: 35 tests, 187 assertions.
 - M004 remains unapproved. M005 has not started.
 
 ### Outstanding limitations
@@ -244,10 +245,11 @@ See `M004-PRODUCT-CATALOGUE.md`, `M004-DATABASE-DESIGN.md`, `M004-ADMIN-GUIDE.md
 | Windows administration verification | Not tested |
 | Placeholder images | Present |
 | Sample product data | Present and marked |
-| Screen-reader and measured contrast review | Not tested |
+| Screen-reader review | Not tested |
+| Measured administration contrast | Completed. Design A photograph overlays remain incomplete in axe-core. |
 | Public shop, indexing and real catalogue | Not approved |
 
-See `M004-1-ADMIN-DESIGN-SYSTEM.md`, `M004-1-CATALOGUE-COMPLETION.md`, `M004-1-SECURITY-REPORT.md`, `M004-1-FUNCTIONAL-TEST-REPORT.md` and `M004-1-VISUAL-REVIEW.md`.
+See `M004-1-ADMIN-DESIGN-SYSTEM.md`, `M004-1-CATALOGUE-COMPLETION.md`, `M004-1-SECURITY-REPORT.md`, `M004-1-FUNCTIONAL-TEST-REPORT.md`, `M004-1-VISUAL-REVIEW.md` and `M004-1-APPROVAL-EVIDENCE.md`.
 
 ## M013: Investigate Laravel and MySQL on InfinityFree
 

@@ -4,7 +4,7 @@
 
 The approved reference is Burgundy Professional Administration. Customer-facing Design A was not changed. The official frontend remains Tailwind CSS. After the cancelled Bootstrap migration was reversed, the administration pages still match this reference, including the reusable Blade components added afterwards.
 
-Screenshots are in `docs/m004-1-admin/`. They were taken in Google Chrome on `http://thulika.localhost` after the disposable catalogue records had been removed. The administrator name in the sidebar is the disposable verification account used for that capture. That account was deleted afterwards. No QR codes, recovery codes or passwords are shown.
+Screenshots are in `docs/m004-1-admin/`. The approval set was recaptured in Google Chrome on `http://thulika.localhost` on 2 January 2027. The administrator name in the sidebar is the disposable approval account used for that capture. That account was deleted afterwards. No QR codes, recovery codes or passwords are shown. Customer homepage and shop captures are `customer-home-1440.png` and `customer-shop-1440.png`.
 
 ## Approved reference and implementation
 
@@ -78,4 +78,4 @@ The implementation follows the same structure: burgundy sidebar, wine top bar, i
 
 ## Notes
 
-The dashboard states that the figures are local sample data. Collections remain labelled as curated samples. Design A homepage copy and sample markers were still present after administration changes.
+The dashboard states that the figures are local sample data. Collections remain labelled as curated samples. Design A homepage copy and sample markers were still present after administration changes. The requested approval screenshots and the reference comparison are listed in `M004-1-APPROVAL-EVIDENCE.md`.

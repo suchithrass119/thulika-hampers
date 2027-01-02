@@ -95,6 +95,127 @@ class AdminCatalogueTest extends TestCase
         $this->get(route('shop.index', ['collection' => 'luxury-gifts']))->assertOk();
     }
 
+    public function test_occasion_and_collection_lifecycle_includes_assignment_and_archive(): void
+    {
+        $admin = User::factory()->administrator()->create();
+        $product = Product::query()->where('slug', 'midnight-keepsake')->firstOrFail();
+
+        $this->actingAs($admin)->post(route('admin.occasions.store'), [
+            'name' => 'Approval occasion',
+            'slug' => 'approval-occasion',
+            'tagline' => 'Created for lifecycle testing',
+            'status' => 'active',
+            'sort_order' => 20,
+            'products' => [$product->id],
+        ])->assertRedirect();
+
+        $occasion = Occasion::query()->where('slug', 'approval-occasion')->firstOrFail();
+        $this->assertTrue($occasion->products()->whereKey($product->id)->exists());
+        $this->get(route('home'))->assertSee('Approval occasion');
+        $this->get(route('shop.index', ['occasion' => 'approval-occasion']))
+            ->assertOk()
+            ->assertSee('The Midnight Keepsake');
+
+        $this->actingAs($admin)->put(route('admin.occasions.update', $occasion), [
+            'name' => 'Approval occasion edited',
+            'slug' => 'approval-occasion',
+            'tagline' => 'Edited for lifecycle testing',
+            'status' => 'active',
+            'sort_order' => 21,
+            'products' => [$product->id],
+        ])->assertRedirect();
+        $this->assertSame('Approval occasion edited', $occasion->fresh()?->name);
+
+        $this->actingAs($admin)->put(route('admin.occasions.update', $occasion), [
+            'name' => 'Approval occasion edited',
+            'slug' => 'approval-occasion',
+            'status' => 'disabled',
+            'sort_order' => 21,
+            'products' => [$product->id],
+        ])->assertRedirect();
+        $this->get(route('home'))->assertDontSee('Approval occasion edited');
+        $this->get(route('shop.index'))->assertDontSee('Approval occasion edited');
+
+        $this->actingAs($admin)->put(route('admin.occasions.update', $occasion), [
+            'name' => 'Approval occasion edited',
+            'slug' => 'approval-occasion',
+            'status' => 'active',
+            'sort_order' => 21,
+            'products' => [$product->id],
+        ])->assertRedirect();
+        $this->get(route('home'))->assertSee('Approval occasion edited');
+
+        $this->actingAs($admin)->post(route('admin.occasions.archive', $occasion))->assertRedirect();
+        $occasion->refresh();
+        $this->assertSame(RecordStatus::Archived, $occasion->status);
+        $this->get(route('home'))->assertDontSee('Approval occasion edited');
+
+        $this->actingAs($admin)->post(route('admin.collections.store'), [
+            'name' => 'Approval collection',
+            'slug' => 'approval-collection',
+            'tagline' => 'Created for lifecycle testing',
+            'type' => 'curated',
+            'status' => 'active',
+            'sort_order' => 20,
+            'products' => [$product->id],
+        ])->assertRedirect();
+
+        $collection = Collection::query()->where('slug', 'approval-collection')->firstOrFail();
+        $this->assertTrue($collection->products()->whereKey($product->id)->exists());
+        $this->assertTrue($collection->isPublic());
+        $this->get(route('shop.index', ['collection' => 'approval-collection']))
+            ->assertOk()
+            ->assertSee('The Midnight Keepsake')
+            ->assertDontSee('Rose Reverie');
+
+        $this->actingAs($admin)->put(route('admin.collections.update', $collection), [
+            'name' => 'Approval collection edited',
+            'slug' => 'approval-collection',
+            'tagline' => 'Edited for lifecycle testing',
+            'type' => 'curated',
+            'status' => 'active',
+            'sort_order' => 21,
+            'products' => [$product->id],
+        ])->assertRedirect();
+        $collection->refresh();
+        $this->assertSame('Approval collection edited', $collection->name);
+
+        $this->actingAs($admin)->put(route('admin.collections.update', $collection), [
+            'name' => 'Approval collection edited',
+            'slug' => 'approval-collection',
+            'type' => 'curated',
+            'status' => 'disabled',
+            'sort_order' => 21,
+            'products' => [$product->id],
+        ])->assertRedirect();
+        $collection->refresh();
+        $this->assertFalse($collection->isPublic());
+        $this->get(route('shop.index', ['collection' => 'approval-collection']))
+            ->assertOk()
+            ->assertDontSee('The Midnight Keepsake');
+
+        $this->actingAs($admin)->put(route('admin.collections.update', $collection), [
+            'name' => 'Approval collection edited',
+            'slug' => 'approval-collection',
+            'type' => 'curated',
+            'status' => 'active',
+            'sort_order' => 21,
+            'products' => [$product->id],
+        ])->assertRedirect();
+        $collection->refresh();
+        $this->assertTrue($collection->isPublic());
+        $this->get(route('shop.index', ['collection' => 'approval-collection']))
+            ->assertOk()
+            ->assertSee('The Midnight Keepsake');
+
+        $this->actingAs($admin)->post(route('admin.collections.archive', $collection))->assertRedirect();
+        $collection->refresh();
+        $this->assertSame(RecordStatus::Archived, $collection->status);
+        $this->get(route('shop.index', ['collection' => 'approval-collection']))
+            ->assertOk()
+            ->assertDontSee('The Midnight Keepsake');
+    }
+
     public function test_archived_product_can_be_restored_as_a_draft(): void
     {
         $admin = User::factory()->administrator()->create();

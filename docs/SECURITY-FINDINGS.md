@@ -266,3 +266,22 @@ A Bootstrap 5 migration was started in the working tree and then cancelled. The 
 | 10 | Remaining risk | SF-010 still blocks a public shop. Windows verification, ZAP, HTTPS and a production PHP version were not tested. |
 
 **Gate result:** M004.1 remains ready for the owner's visual and functional review. It is not approved. SF-010 still blocks a real production shop. M005 has not started.
+
+## Gate record: M004.1 approval evidence, 2 January 2027
+
+This review added regression tests for occasion and collection lifecycle, administration contrast pairs and concurrent stock adjustments. No new routes or packages were added. Design A was not redesigned.
+
+| # | Review | Result |
+| --- | --- | --- |
+| 1 | Attack surface | No new routes, uploads, jobs or integrations. The concurrent stock script refuses any database other than `thulika_test`. |
+| 2 | Authentication and authorization | Unchanged. Catalogue pages still require an administrator, two-factor authentication and policies. |
+| 3 | Input validation | Unchanged. |
+| 4 | Database queries | Concurrent test uses Eloquent and `lockForUpdate`. No raw SQL. |
+| 5 | Output escaping | Unchanged. |
+| 6 | Dependencies | No new packages. Composer and npm audits: no known issues. |
+| 7 | Tests | 130 passed, 2719 assertions. `composer security`: 35 passed, 187 assertions. |
+| 8 | Secrets | Gitleaks 8.30.1: no leaks in Git history or in `docs`, `tests` and `scripts`. Semgrep 1.190.0: 0 findings on the new tests, scripts and evidence documents. |
+| 9 | Findings | No new Critical, High or Medium finding. |
+| 10 | Remaining risk | SF-010 still blocks a public shop. Windows, ZAP, HTTPS, photograph contrast and two live browser stock sessions were not tested. |
+
+**Gate result:** M004.1 remains ready for the owner's visual and functional review. It is not approved. M005 has not started.

@@ -39,15 +39,18 @@ The same create, publish, stock, archive and logout path was exercised by `scrip
 
 ## Automated tests
 
-`composer check`: 104 passed, 2632 assertions.
+`composer check`: 130 passed, 2719 assertions.
 
 Covered in PHPUnit:
 
 - Shared administration layout and real catalogue counts
 - Allowlisted sort and page size
 - Occasion and collection create, then hide when inactive
+- Occasion and collection edit, activate, deactivate, archive and product assignment
 - Product restore to draft
 - Stock adjustment history and negative rejection
+- Concurrent stock adjustments keeping a consistent ledger
+- Administration colour pairs meeting WCAG AA
 - Customer refusal on catalogue modules
 - Stored XSS, inactive occasion images, stock reason allowlist, guest stock refusal
 
@@ -95,12 +98,20 @@ Environment: PHP 8.2.37, Laravel 12.78.0, MySQL 8.4.13, local demonstration cata
 
 Chrome reported a dashboard navigation load of 53 ms after sign-in. These figures are local measurements only.
 
+## Occasion and collection lifecycle
+
+PHPUnit and Chrome both tested occasion and collection creation, editing, activation, deactivation, archiving and product assignment. Details are in `M004-1-APPROVAL-EVIDENCE.md`.
+
+## Contrast and concurrent stock
+
+Administration text pairs met WCAG AA. axe-core reported no `color-contrast` violations on the reviewed administration pages. Concurrent stock adjustments kept a consistent ledger on the test database.
+
 ## Untested
 
 - Windows browsers
 - Screen-reader review
 - Keyboard-only completion of every form
 - Reduced-motion preference in a live browser
-- A measured colour-contrast audit
-- Live concurrent stock edits from two sessions
+- Measured contrast of Design A text over photographs
+- Live concurrent stock edits from two browser sessions
 - Production hosting

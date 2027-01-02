@@ -106,4 +106,4 @@ Allowed page sizes are 10, 20 and 50. Sort fields are allowlisted in `AdminIndex
 
 ## Accessibility notes
 
-Focus rings use champagne outlines. Form labels are present. Reduced-motion rules disable sidebar transitions. A full screen-reader review and a measured contrast audit were not completed in this milestone.
+Focus rings use champagne outlines. Form labels are present. Reduced-motion rules disable sidebar transitions. Administration token pairs and live axe-core `color-contrast` checks are recorded in `M004-1-APPROVAL-EVIDENCE.md`. A screen-reader review was not completed.
