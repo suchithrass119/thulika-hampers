@@ -1,6 +1,6 @@
 # M002.1: Additional Design Exploration
 
-31 December 2026. **Status: Design A was later approved for M003.** Designs B–F remain available as local previews.
+31 December 2026. **Status: Design A was later approved for M003 and is the official visual foundation.** Designs B–F remain available as local previews. The approved Design A homepage must not change without the owner's permission.
 
 ## How to view
 

@@ -211,3 +211,5 @@ Not tested: a successful FTPS login, file upload, public design pages, Windows d
 | 10 | Remaining risk | SF-010 still blocks a real public shop. Windows homepage rendering and a public scan were not tested. |
 
 **Gate result:** M003 is ready for the owner's visual review. It is not approved. SF-010 still blocks a real production shop.
+
+**Owner decision, 2 January 2027:** APPROVED FOR LOCAL DEVELOPMENT. Design A remains the official visual foundation. SF-010, production PHP compatibility, Windows verification, placeholder images and sample product data remain outstanding. This approval does not authorise a public shop. InfinityFree work is deferred.

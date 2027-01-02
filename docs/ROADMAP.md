@@ -60,12 +60,16 @@ Design A is the approved visual direction. The official homepage lives at `/` on
 - Sample products and prices stay marked until the catalogue is approved.
 - Production refuses mock homepage data.
 - Designs B–F stay available as local previews.
-- **You review the homepage before M004 starts.**
+- **Status: APPROVED FOR LOCAL DEVELOPMENT** on 2 January 2027.
+- Design A is the official visual foundation for all later customer-facing modules. The approved design must not change without the owner's permission.
+- Outstanding limitations remain: SF-010, production PHP compatibility, Windows verification, placeholder images and sample product data. See `M003-APPROVAL.md`.
+- **M004 waits for the next implementation prompt.**
 
 ## M004: Product catalogue UI
 
 Listing, collection and category pages, filters, search results, product page with image and video gallery, personalization and gift option controls.
 
+- Uses the approved Design A homepage as the visual foundation. The approved design must not change without the owner's permission.
 - Built from the same view objects the database will supply.
 - Filters are plain links and forms that work without JavaScript.
 - Empty, sold-out and long-text states are designed.
@@ -137,6 +141,17 @@ Full regression, SEO, accessibility, performance, security assessment, backup, d
 - All Critical and High findings are resolved. Others are resolved or accepted in writing.
 - Lighthouse mobile on home, listing and product pages: 90+ performance, 95+ accessibility and SEO, on a production build.
 - A clean install is tested on a second Ubuntu machine.
+
+## M013: Investigate full Laravel and MySQL on InfinityFree
+
+Future investigation only. Not started. Deferred on 2 January 2027 at the owner's request.
+
+Investigate whether a full Laravel and MySQL application can be demonstrated on InfinityFree, subject to strict security verification.
+
+- Do not begin this investigation until the owner asks.
+- A demonstration must not weaken the security rule, expose `.env`, source or credentials, or treat free hosting as a production shop.
+- Current known constraint: InfinityFree serves `htdocs` and cannot be limited to Laravel's `public/` folder. The investigation must test that constraint rather than bypass it.
+- M012 still requires hosting that can meet the release gate for a real public shop.
 
 ## Needed from you
 

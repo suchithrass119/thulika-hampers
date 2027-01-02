@@ -1,6 +1,8 @@
 # M003: Production Homepage
 
-2 January 2027. **Status: built for local review. Not approved.** M004 has not started.
+2 January 2027. **Status: APPROVED FOR LOCAL DEVELOPMENT.** M004 has not started.
+
+The owner visually approved this homepage. Design A is the official visual foundation for later customer-facing modules. The approved design must not change without the owner's permission. See `M003-APPROVAL.md`.
 
 The owner approved Design A as the visual direction. In the earlier design files this direction is named **Timeless Luxury**. The approval message used the name **Timeless Elegance**. The homepage keeps the approved Design A identity: ivory paper, deep burgundy, Playfair Display, Manrope, the Brush logo, the Design A hero, navigation and product cards.
 
@@ -74,13 +76,23 @@ The homepage is Blade, CSS and JavaScript. No machine path is stored in source. 
 2. Run `npm run build` if CSS or JavaScript changed.
 3. The unused holding view remains at `resources/views/storefront/holding.blade.php`.
 4. Designs B–F previews were not deleted.
-5. Do not upload `deploy/homepage-design-a` unless the owner later approves that export. The public A–F demonstration is a separate package.
+5. The public demonstration is left unchanged. InfinityFree work is deferred.
+
+## Outstanding limitations
+
+- SF-010 remains a release blocker. PHP 8.2 is local-development only.
+- Production PHP and Laravel compatibility have not been verified.
+- Windows runtime of the homepage in XAMPP, Laragon or Windows browsers has not been tested.
+- Photographs are placeholders. `occasion-baby` is only 441px wide.
+- Products, prices and availability are sample data and stay marked.
+- Contact, social, reviews and delivery details remain placeholders.
+- Production still shows a closed storefront.
+- Search-engine indexing remains blocked.
 
 ## Not done in M003
 
-- Owner visual approval
 - Product catalogue pages, database products, checkout or orders
 - Real contact details, social links, reviews or delivery promises
-- Public replacement of the InfinityFree demonstration
+- Public replacement of the current demonstration
 - Search-engine indexing
 - Windows runtime of the homepage in XAMPP or Laragon

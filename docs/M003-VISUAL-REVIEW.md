@@ -1,6 +1,8 @@
 # M003: Visual Review
 
-2 January 2027. **Awaiting the owner's visual review. M003 is not approved.**
+2 January 2027. **The owner visually approved the Design A homepage. M003 is APPROVED FOR LOCAL DEVELOPMENT.**
+
+Design A remains the official visual foundation. The approved homepage must not change without the owner's permission. Outstanding visual limitations remain: placeholder images, including `occasion-baby` at 441px, and sample product data. Windows browsers were not used.
 
 Built-in IDE screenshots timed out, so verification used the installed Google Chrome in headless mode through `scripts/verify-homepage.mjs`. The approved Design A homepage was not redesigned.
 

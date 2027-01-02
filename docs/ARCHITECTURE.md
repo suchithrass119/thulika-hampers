@@ -147,7 +147,7 @@ The storefront should read as a luxury editorial publication that happens to sel
 
 ### Design system
 
-Design A, Timeless Luxury, is the approved visual direction. Designs B–F remain as local previews.
+Design A, Timeless Luxury, is the approved visual direction and the official foundation for later customer-facing modules. The approved homepage must not change without the owner's permission. Designs B–F remain as local previews.
 
 - `resources/css/tokens.css` names every token. `themes/*.css` gives each direction its values under `[data-direction]`. Components use token names only, never a colour value.
 - Component styles are in `resources/css/components`, Blade components in `resources/views/components/ui`.

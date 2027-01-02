@@ -4,7 +4,7 @@
 
 A premium gifting storefront and administration, built with Laravel 12, Blade, Tailwind CSS and MySQL 8.
 
-The project is in development. Design A is the approved visual direction. The local homepage is [http://thulika.localhost/](http://thulika.localhost/). M003 is built for review and is not approved. See [progress](docs/PROGRESS.md) for what exists today.
+The project is in development. Design A is the approved visual direction and the official foundation for later customer-facing pages. The local homepage is [http://thulika.localhost/](http://thulika.localhost/). M003 is **APPROVED FOR LOCAL DEVELOPMENT**. See [progress](docs/PROGRESS.md) and the [M003 approval](docs/M003-APPROVAL.md) for what exists today.
 
 ## Quick start
 
@@ -66,6 +66,7 @@ After frontend edits, run `npm run build` before reviewing the site on Apache.
 - [M003 production homepage](docs/M003-PRODUCTION-HOMEPAGE.md)
 - [M003 visual review](docs/M003-VISUAL-REVIEW.md)
 - [M003 security report](docs/M003-SECURITY-REPORT.md)
+- [M003 approval](docs/M003-APPROVAL.md)
 - [Image credits](docs/IMAGE-CREDITS.md)
 - [Security](SECURITY.md)
 

@@ -6,11 +6,12 @@ Updated at the end of each milestone. Only verified results are listed as passin
 | --- | --- |
 | M001 Project foundation | Complete, approved for local development |
 | M002 Premium brand design system | Reviewed; choice deferred |
-| M002.1 Additional design exploration | Built, awaiting your choice among six designs |
+| M002.1 Additional design exploration | Design A chosen. B–F kept as local previews. |
 | M002.2 Persistent local environment | APPROVED FOR LOCAL DEVELOPMENT — PENDING PLATFORM AND ENVIRONMENT VERIFICATION |
 | M002.4 Zero-cost public demonstration | Upload approved; later completed by the owner. Designs were not changed. |
-| M003 Production homepage | Built for local review. Not approved. M004 has not started. |
-| M004 to M012 | Not started |
+| M003 Production homepage | APPROVED FOR LOCAL DEVELOPMENT |
+| M004 to M012 | Not started. M004 waits for the next implementation prompt. |
+| M013 Investigate Laravel and MySQL on InfinityFree | Recorded for later. Not started. Deferred. |
 
 ## Standing project requirements
 
@@ -39,7 +40,9 @@ These items are not passed:
 | Windows Laragon runtime verification | PENDING |
 | WSL2 runtime verification | PENDING |
 | Network isolation verification from another device | PENDING |
+| Windows homepage verification | PENDING |
 | Existing server security finding SF-011 | OPEN |
+| SF-010 and production PHP compatibility | OPEN |
 
 ## M001: Project foundation (29 December 2026)
 
@@ -174,7 +177,9 @@ See `M002-4-FREE-HOSTING.md`.
 
 ## M003: Production homepage (2 January 2027)
 
-**Status: built for local review. Not approved.**
+**Status: APPROVED FOR LOCAL DEVELOPMENT.**
+
+The owner visually approved the official Design A homepage on 2 January 2027. Design A is the official visual foundation for all future customer-facing modules. The approved design must not change without the owner's permission.
 
 - Design A is the official visual direction. Earlier files call it Timeless Luxury. The approval message called it Timeless Elegance.
 - `/` now serves the Design A homepage on the local site, with sample products and prices clearly marked.
@@ -182,5 +187,22 @@ See `M002-4-FREE-HOSTING.md`.
 - Production refuses sample homepage data and shows a closed storefront.
 - A separate Design A static export was prepared in ignored `deploy/homepage-design-a`. It was not published. The public A–F demonstration was not replaced.
 - `composer check`: 68 tests, 2480 assertions. `composer security`: 20 tests, 135 assertions.
+- M004 has not started.
 
-See `M003-PRODUCTION-HOMEPAGE.md`, `M003-SECURITY-REPORT.md` and `M003-VISUAL-REVIEW.md`.
+### Outstanding limitations
+
+| Item | Status |
+| --- | --- |
+| SF-010, production PHP and Laravel compatibility | Open. PHP 8.2 is local-development only. |
+| Windows homepage verification | Not tested |
+| Placeholder images | Present. `occasion-baby` is 441px wide. |
+| Sample product data | Present and marked |
+| Public shop, indexing and real catalogue | Not approved |
+
+See `M003-APPROVAL.md`, `M003-PRODUCTION-HOMEPAGE.md`, `M003-SECURITY-REPORT.md` and `M003-VISUAL-REVIEW.md`.
+
+## M013: Investigate Laravel and MySQL on InfinityFree
+
+**Status: recorded for later. Not started. Deferred on 2 January 2027.**
+
+The owner asked that a future milestone investigate full Laravel and MySQL deployment on InfinityFree for demonstration purposes, subject to strict security verification. That investigation has not begun. Current rules still require `public/`-only exposure, credentials outside the web root, and a security-supported PHP version for any real shop. InfinityFree work is not in progress.

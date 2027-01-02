@@ -2,7 +2,7 @@
 
 2 January 2027. Gate against `.cursor/rules/security.mdc` and `SECURITY-CHECKLIST.md`.
 
-**Result: no new Critical or High finding was introduced by M003.** SF-010 remains a release blocker for a public shop. PHP 8.2 stays local-development only. M003 is **not approved**.
+**Result: no new Critical or High finding was introduced by M003.** SF-010 remains a release blocker for a public shop. PHP 8.2 stays local-development only. The owner later marked M003 **APPROVED FOR LOCAL DEVELOPMENT**. That approval does not make the shop ready for public use. Production PHP compatibility, Windows verification, placeholder images and sample product data remain outstanding.
 
 ## Attack surface
 
@@ -55,7 +55,7 @@ No new upload, job, mailer, payment or admin route was added.
 - OWASP ZAP or any scan of a public host
 - Windows browser rendering
 - A production PHP version
-- Upload of the Design A export
+- Upload of the Design A export. InfinityFree work is deferred.
 - Manual penetration testing beyond the checks above
 
 Passing tests does not mean the application is secure.
