@@ -194,3 +194,20 @@ Not tested: an InfinityFree account, file upload, live HTTPS on `thulikahampers.
 Not tested: a successful FTPS login, file upload, public design pages, Windows deploy, and rollback on the live host.
 
 **Gate result:** no open Critical or High finding was introduced by the deploy scripts. The public demonstration is not live. SF-010 still blocks a real production shop.
+
+## Gate record: M003, 2 January 2027
+
+| # | Review | Result |
+| --- | --- | --- |
+| 1 | Attack surface | `GET /` serves the Design A homepage locally. Production returns a closed page. Query strings are ignored. The enquiry preview stores nothing. |
+| 2 | Authentication and authorization | Not applicable: no accounts or protected shop routes yet. |
+| 3 | Input validation | No stored homepage form. Hostile query strings were ignored and not reflected. |
+| 4 | Database queries | Homepage requests issued none. |
+| 5 | Output escaping | New views use escaped Blade only. No inline script or style. |
+| 6 | Dependencies | Composer and npm audits: no known issues. No new packages. |
+| 7 | Tests | 68 passed, 2480 assertions. `composer security`: 20 passed, 135 assertions. |
+| 8 | Secrets | Gitleaks 8.30.1: no leaks. Semgrep 1.190.0 after staging: 264 files, 0 findings. A second scan of the new homepage PHP and JavaScript files: 0 findings. |
+| 9 | Findings | No new Critical, High or Medium finding. |
+| 10 | Remaining risk | SF-010 still blocks a real public shop. Windows homepage rendering and a public scan were not tested. |
+
+**Gate result:** M003 is ready for the owner's visual review. It is not approved. SF-010 still blocks a real production shop.

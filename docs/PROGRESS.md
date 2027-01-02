@@ -8,8 +8,9 @@ Updated at the end of each milestone. Only verified results are listed as passin
 | M002 Premium brand design system | Reviewed; choice deferred |
 | M002.1 Additional design exploration | Built, awaiting your choice among six designs |
 | M002.2 Persistent local environment | APPROVED FOR LOCAL DEVELOPMENT — PENDING PLATFORM AND ENVIRONMENT VERIFICATION |
-| M002.4 Zero-cost public demonstration | Upload approved; blocked because outbound FTP port 21 timed out |
-| M003 to M012 | Not started |
+| M002.4 Zero-cost public demonstration | Upload approved; later completed by the owner. Designs were not changed. |
+| M003 Production homepage | Built for local review. Not approved. M004 has not started. |
+| M004 to M012 | Not started |
 
 ## Standing project requirements
 
@@ -170,3 +171,16 @@ See `M002-2-LOCAL-ENVIRONMENT-REPORT.md`.
 - Local Apache remains local-only. No port forwarding or public tunnel was created.
 
 See `M002-4-FREE-HOSTING.md`.
+
+## M003: Production homepage (2 January 2027)
+
+**Status: built for local review. Not approved.**
+
+- Design A is the official visual direction. Earlier files call it Timeless Luxury. The approval message called it Timeless Elegance.
+- `/` now serves the Design A homepage on the local site, with sample products and prices clearly marked.
+- Designs B–F remain available as local previews.
+- Production refuses sample homepage data and shows a closed storefront.
+- A separate Design A static export was prepared in ignored `deploy/homepage-design-a`. It was not published. The public A–F demonstration was not replaced.
+- `composer check`: 68 tests, 2480 assertions. `composer security`: 20 tests, 135 assertions.
+
+See `M003-PRODUCTION-HOMEPAGE.md`, `M003-SECURITY-REPORT.md` and `M003-VISUAL-REVIEW.md`.

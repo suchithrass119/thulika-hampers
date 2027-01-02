@@ -1,5 +1,6 @@
 <?php
 
+use App\Modules\Content\Http\HomepageController;
 use Illuminate\Support\Facades\Route;
 
-Route::view('/', 'storefront.holding')->name('home');
+Route::get('/', HomepageController::class)->name('home');

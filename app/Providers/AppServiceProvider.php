@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Modules\Content\Homepage\HomepageSource;
+use App\Modules\Content\Homepage\Mock\HomepageSource as MockHomepageSource;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\URL;
@@ -10,6 +12,11 @@ use RuntimeException;
 
 class AppServiceProvider extends ServiceProvider
 {
+    public function register(): void
+    {
+        $this->app->bind(HomepageSource::class, MockHomepageSource::class);
+    }
+
     public function boot(): void
     {
         // Surface N+1 queries and mistyped attributes while developing.

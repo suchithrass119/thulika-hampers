@@ -31,7 +31,8 @@ Location: `tests/Feature/Security`. Run with `composer security`.
 
 | Milestone | Tests |
 | --- | --- |
-| M003, M004 | Escaping of search terms and filters; unknown sort and filter values refused |
+| M003 | Homepage sample marker; mock data refused in production; hostile query strings ignored; no inline code (`tests/Feature/HomepageTest.php`) |
+| M004 | Escaping of search terms and filters; unknown sort and filter values refused |
 | M005 | Injection in login and registration; throttling; same response for known and unknown emails; session regeneration and invalidation; reset token reuse; each role against each admin route; role and status not mass assignable; admin without two-factor refused |
 | M006 | Injection in search, filters, sorting and admin forms; stored scripts in products and settings; unsafe link schemes; uploads: script renamed as image, mixed file types, SVG, oversized dimensions, broken file, path in filename |
 | M007 | Capacity and price tampering; hidden or inactive items |

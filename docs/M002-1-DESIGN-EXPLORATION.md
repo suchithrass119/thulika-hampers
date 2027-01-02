@@ -1,6 +1,6 @@
 # M002.1: Additional Design Exploration
 
-31 December 2026. **Status: awaiting the owner's choice.** No design or logo is final, and all six stay available until one is chosen.
+31 December 2026. **Status: Design A was later approved for M003.** Designs B–F remain available as local previews.
 
 ## How to view
 

@@ -81,6 +81,26 @@ export function searchBar() {
     };
 }
 
+/** Links to pages that do not exist yet say so. */
+export function soon() {
+    return {
+        tell() {
+            Alpine.store('toasts').show('This is a design preview. That page is not built yet.');
+        },
+    };
+}
+
+/** A name typed into the personalisation preview. */
+export function monogram() {
+    return {
+        name: '',
+
+        get shown() {
+            return this.name.trim() || this.$root.dataset.fallback;
+        },
+    };
+}
+
 /** Shows how a button looks while something is being saved. */
 export function submitDemo() {
     return {

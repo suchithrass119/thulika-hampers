@@ -13,6 +13,7 @@ export default defineConfig({
                 'resources/css/concepts/enchanted.css',
                 'resources/css/concepts/classic.css',
                 'resources/css/concepts/compare.css',
+                'resources/css/homepage.css',
                 'resources/js/app.js',
                 'resources/js/concepts/preview.js',
                 ...['royal-spray.svg', 'royal-corner.svg', 'royal-crest.svg', 'garden-bouquet.webp', 'garden-stem.webp', 'garden-garland.webp'].map((file) => `resources/images/art/${file}`),

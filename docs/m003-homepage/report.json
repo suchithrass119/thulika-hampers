@@ -1,0 +1,153 @@
+{
+  "origin": "http://thulika.localhost",
+  "startedAt": "2027-01-02T06:19:58.366Z",
+  "widths": {
+    "320": {
+      "clientWidth": 320,
+      "scrollWidth": 320,
+      "overflow": false,
+      "overflowing": [],
+      "broken": [],
+      "menuDisplay": "grid",
+      "navDisplay": "none",
+      "footerVisible": true,
+      "cards": 8,
+      "buttons": 20,
+      "mobileNavOpen": true,
+      "fullPage": {
+        "width": 320,
+        "height": 17586
+      }
+    },
+    "375": {
+      "clientWidth": 375,
+      "scrollWidth": 375,
+      "overflow": false,
+      "overflowing": [],
+      "broken": [],
+      "menuDisplay": "grid",
+      "navDisplay": "none",
+      "footerVisible": true,
+      "cards": 8,
+      "buttons": 20,
+      "mobileNavOpen": true,
+      "fullPage": {
+        "width": 375,
+        "height": 16533
+      }
+    },
+    "390": {
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "overflowing": [],
+      "broken": [],
+      "menuDisplay": "grid",
+      "navDisplay": "none",
+      "footerVisible": true,
+      "cards": 8,
+      "buttons": 20,
+      "mobileNavOpen": true,
+      "fullPage": {
+        "width": 390,
+        "height": 16810
+      }
+    },
+    "768": {
+      "clientWidth": 768,
+      "scrollWidth": 768,
+      "overflow": false,
+      "overflowing": [],
+      "broken": [],
+      "menuDisplay": "grid",
+      "navDisplay": "none",
+      "footerVisible": true,
+      "cards": 8,
+      "buttons": 20,
+      "mobileNavOpen": true,
+      "fullPage": {
+        "width": 768,
+        "height": 15554
+      }
+    },
+    "1024": {
+      "clientWidth": 1009,
+      "scrollWidth": 1009,
+      "overflow": false,
+      "overflowing": [],
+      "broken": [],
+      "menuDisplay": "grid",
+      "navDisplay": "none",
+      "footerVisible": true,
+      "cards": 8,
+      "buttons": 20,
+      "mobileNavOpen": true,
+      "fullPage": {
+        "width": 1009,
+        "height": 11087
+      }
+    },
+    "1440": {
+      "clientWidth": 1425,
+      "scrollWidth": 1425,
+      "overflow": false,
+      "overflowing": [],
+      "broken": [],
+      "menuDisplay": "none",
+      "navDisplay": "flex",
+      "footerVisible": true,
+      "cards": 8,
+      "buttons": 20,
+      "navLinkWrap": false,
+      "fullPage": {
+        "width": 1425,
+        "height": 12200
+      }
+    },
+    "1920": {
+      "clientWidth": 1905,
+      "scrollWidth": 1905,
+      "overflow": false,
+      "overflowing": [],
+      "broken": [],
+      "menuDisplay": "none",
+      "navDisplay": "flex",
+      "footerVisible": true,
+      "cards": 8,
+      "buttons": 20,
+      "navLinkWrap": false,
+      "fullPage": {
+        "width": 1905,
+        "height": 12315
+      }
+    }
+  },
+  "interactions": {
+    "title": "Thulika Hampers | Thoughtfully Curated. Beautifully Gifted.",
+    "h1": 1,
+    "sample": true,
+    "missingAnchors": [],
+    "noindex": "noindex, nofollow",
+    "addToBag": {
+      "bagOpen": true,
+      "bagText": "Your bag\n\nThe Midnight Keepsake added to your bag\n\nThe Midnight Keepsake\n\n1\n₹3,450\n\nSubtotal\n₹3,450\n\nDelivery and any discount are worked out at checkout.\n\nGo to checkout"
+    },
+    "personalise": "For Meera, with love",
+    "enquiry": true,
+    "searchOpen": true,
+    "reducedMotionCss": "smooth"
+  },
+  "console": [],
+  "network": [],
+  "performance": {
+    "domContentLoadedMs": 219,
+    "loadMs": 223,
+    "transferBytes": 390062,
+    "resourceCount": 20,
+    "paint": {
+      "first-paint": 184,
+      "first-contentful-paint": 184
+    },
+    "layoutShift": 0
+  }
+}

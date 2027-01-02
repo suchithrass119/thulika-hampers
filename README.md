@@ -4,7 +4,7 @@
 
 A premium gifting storefront and administration, built with Laravel 12, Blade, Tailwind CSS and MySQL 8.
 
-The project is in development. M002.2 is approved for local development, with platform and environment checks still pending. A static demonstration package can be exported and uploaded with the InfinityFree scripts. The public demonstration is not live yet. See [progress](docs/PROGRESS.md) for what exists today.
+The project is in development. Design A is the approved visual direction. The local homepage is [http://thulika.localhost/](http://thulika.localhost/). M003 is built for review and is not approved. See [progress](docs/PROGRESS.md) for what exists today.
 
 ## Quick start
 
@@ -41,8 +41,9 @@ No database is needed to open the current pages. Tests need MySQL 8.
 | `composer check` | Every quality check and test |
 | `composer security` | Package audits and security tests |
 | `composer format` | Fix code style |
-| `php scripts/export-static-demo.php` | Build the ignored static demonstration package |
-| `./scripts/deploy-infinityfree.sh` | Build, scan and upload the demonstration over FTPS |
+| `php scripts/export-static-demo.php` | Build the ignored A–F static demonstration package |
+| `php scripts/export-homepage-demo.php` | Build the ignored Design A homepage package. Does not upload. |
+| `./scripts/deploy-infinityfree.sh` | Build, scan and upload the A–F demonstration over FTPS |
 
 After frontend edits, run `npm run build` before reviewing the site on Apache.
 
@@ -62,6 +63,9 @@ After frontend edits, run `npm run build` before reviewing the site on Apache.
 - [Design exploration](docs/M002-1-DESIGN-EXPLORATION.md)
 - [Design preview screenshots](docs/DESIGN-PREVIEWS.md)
 - [Free hosting demonstration](docs/M002-4-FREE-HOSTING.md)
+- [M003 production homepage](docs/M003-PRODUCTION-HOMEPAGE.md)
+- [M003 visual review](docs/M003-VISUAL-REVIEW.md)
+- [M003 security report](docs/M003-SECURITY-REPORT.md)
 - [Image credits](docs/IMAGE-CREDITS.md)
 - [Security](SECURITY.md)
 

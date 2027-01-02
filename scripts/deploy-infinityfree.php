@@ -176,7 +176,7 @@ function probeFtps(string $host, int $port): void
 {
     $errno = 0;
     $error = '';
-    $socket = @fsockopen($host, $port, $errno, $error, 20);
+    $socket = @fsockopen(resolveFtpIpv4($host), $port, $errno, $error, 20);
     if ($socket === false) {
         fwrite(STDERR, "error: could not connect to {$host}:{$port} ({$error})\n");
         fwrite(STDERR, "Explicit FTPS on port 21 is required. Plain FTP will not be used.\n");
@@ -252,12 +252,14 @@ function uploadFile(string $host, int $port, string $username, string $password,
 
     $ok = curl_exec($curl);
     $error = curl_error($curl);
+    $errno = curl_errno($curl);
     $code = (int) curl_getinfo($curl, CURLINFO_RESPONSE_CODE);
     curl_close($curl);
     fclose($handle);
 
-    if ($ok !== true) {
-        throw new RuntimeException($error !== '' ? $error : 'FTPS upload failed');
+    if ($ok === false) {
+        $detail = $error !== '' ? $error : 'FTPS upload failed';
+        throw new RuntimeException($detail.' (curl '.$errno.', FTP '.$code.')');
     }
 
     if ($code >= 400) {
@@ -281,7 +283,7 @@ function remoteSize(string $host, int $port, string $username, string $password,
     $size = curl_getinfo($curl, CURLINFO_CONTENT_LENGTH_DOWNLOAD);
     curl_close($curl);
 
-    if ($ok !== true || ! is_numeric($size) || (float) $size < 0) {
+    if ($ok === false || ! is_numeric($size) || (float) $size < 0) {
         return null;
     }
 
@@ -300,11 +302,32 @@ function ftpsOptions(string $username, string $password): array
         CURLOPT_FTPSSLAUTH => CURLFTPAUTH_TLS,
         CURLOPT_SSL_VERIFYPEER => true,
         CURLOPT_SSL_VERIFYHOST => 2,
-        CURLOPT_FTP_USE_EPSV => true,
+        CURLOPT_IPRESOLVE => CURL_IPRESOLVE_V4,
+        CURLOPT_FTP_USE_EPSV => false,
+        CURLOPT_FTP_SKIP_PASV_IP => true,
         CURLOPT_CONNECTTIMEOUT => 25,
         CURLOPT_TIMEOUT => 120,
         CURLOPT_RETURNTRANSFER => true,
     ];
+}
+
+function resolveFtpIpv4(string $host): string
+{
+    $records = dns_get_record($host, DNS_A);
+    if (is_array($records)) {
+        foreach ($records as $record) {
+            if (($record['type'] ?? '') === 'A' && isset($record['ip']) && filter_var($record['ip'], FILTER_VALIDATE_IP, FILTER_FLAG_IPV4)) {
+                return $record['ip'];
+            }
+        }
+    }
+
+    $fallback = gethostbyname($host);
+    if (filter_var($fallback, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4)) {
+        return $fallback;
+    }
+
+    return $host;
 }
 
 function ftpUrl(string $host, int $port, string $remote): string

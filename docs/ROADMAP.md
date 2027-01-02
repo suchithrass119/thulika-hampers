@@ -53,14 +53,14 @@ A static export of the current design previews, intended for InfinityFree at `ht
 - M003 still waits for the design choice.
 - Upload was approved. The public demonstration is not live yet, because outbound FTP from the current machine timed out.
 
-## M003: Extraordinary homepage
+## M003: Production homepage
 
-Cinematic hero, ribbon journey, occasion index, seasonal feature, story, product edit, hamper invitation, bag drawer with mock contents.
+Design A is the approved visual direction. The official homepage lives at `/` on the local site.
 
-- No two consecutive sections share a layout.
-- Separately composed for phones, tablets and desktops.
-- No layout shift from images or fonts. Complete without JavaScript.
-- The mock-data marker is visible, and a test proves mock data cannot run in production.
+- Sample products and prices stay marked until the catalogue is approved.
+- Production refuses mock homepage data.
+- Designs B–F stay available as local previews.
+- **You review the homepage before M004 starts.**
 
 ## M004: Product catalogue UI
 

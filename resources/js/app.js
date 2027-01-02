@@ -1,6 +1,6 @@
 import Alpine from '@alpinejs/csp';
 import { addToBag, bag, wishlist, wishlistButton } from './shop';
-import { giftBox, quantity, searchBar, submitDemo, toaster, toasts } from './components';
+import { giftBox, monogram, quantity, searchBar, soon, submitDemo, toaster, toasts } from './components';
 import './dialogs';
 
 Alpine.store('toasts', toasts());
@@ -12,6 +12,8 @@ Alpine.data('quantity', quantity);
 Alpine.data('searchBar', searchBar);
 Alpine.data('submitDemo', submitDemo);
 Alpine.data('toaster', toaster);
+Alpine.data('monogram', monogram);
+Alpine.data('soon', soon);
 Alpine.data('wishlistButton', wishlistButton);
 Alpine.start();
 

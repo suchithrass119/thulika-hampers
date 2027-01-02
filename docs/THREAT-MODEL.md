@@ -1,6 +1,6 @@
 # Threat Model
 
-Reviewed at the end of every milestone. Last review: M002.4, 1 January 2027. Most threats below concern features that do not exist yet; they are listed so the design accounts for them.
+Reviewed at the end of every milestone. Last review: M003, 2 January 2027. Most threats below concern features that do not exist yet; they are listed so the design accounts for them.
 
 ## What we protect
 
@@ -46,7 +46,8 @@ Everything from any browser is untrusted, including admin browsers, hidden field
 | Poisoned links from a fake Host header | Trusted host check | M001, in place |
 | Script injected through reviews, gift messages, names, admin text | Escaping, CSP, no rich text | CSP in place; tests from M005 |
 | Developer page reachable in production | Not registered outside `local` and `testing`, second check in middleware, tests. Covers the comparison and preview pages too. | M002 and M002.1, in place |
-| Static demonstration leaking local paths or secrets | Export rewrites local URLs, copies only public assets, and refuses PHP, `.env`, Git metadata and localhost references. | M002.4 |
+| Static demonstration leaking local paths or secrets | Export rewrites local URLs, copies only public assets, and refuses PHP, `.env`, Git metadata and localhost references. | M002.4 and M003 |
+| Sample catalogue shown as a live shop | Visible sample marker. Mock homepage source refuses production. Production `/` shows a closed page. | M003 |
 | FTP password stored or sent in clear text | Deploy scripts ask for the password with hidden local input, keep it out of Git, and require explicit FTPS. Plain FTP is refused. | M002.4 |
 | Full Laravel files placed in InfinityFree `htdocs` | Marked unsuitable. The static demonstration is used instead, so `.env` and application code stay off that host. | M002.4 |
 | Active content in SVG files | Our own files only, shown as images, tested for scripts and links; SVG uploads refused | M002, in place; uploads in M006 |
