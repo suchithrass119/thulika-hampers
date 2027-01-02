@@ -25,6 +25,7 @@ Replace a photograph by saving your own JPEG under the same name in `resources/i
 | `gallery-peonies` | Leonardo Wong nardoleo | [Source](https://commons.wikimedia.org/wiki/File:Valentine%27s_bouquet_(Unsplash).jpg) | CC0 1.0 |
 | `gallery-garden` | Kawin Harasai | [Source](https://stocksnap.io/photo/gift-box-Y1VVIQAQNV) | CC0 1.0 |
 | `romantic-scene` | Leonardo Wong nardoleo; Altered Reality | Composite of `gallery-peonies` and `product-blush`: backgrounds removed, ribbon recoloured burgundy | CC0 1.0 |
+| `auth-royal` | Altered Reality | Portrait crop and colour grade of `hero` for the authentication panel | CC0 1.0 |
 
 ## Other artwork
 

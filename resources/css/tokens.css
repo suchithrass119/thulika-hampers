@@ -29,6 +29,18 @@
     --color-danger: #9b2323;
     --color-success: #35603f;
 
+    /* Login A+ authentication. Customer Design A tokens stay unchanged. */
+    --color-auth-burgundy: #500a1b;
+    --color-auth-wine: #720d2c;
+    --color-auth-deep: #380910;
+    --color-auth-champagne: #d5ae70;
+    --color-auth-ivory: #fbf7ef;
+    --color-auth-blush: #f2e5df;
+    --color-auth-border: #8b6b5a;
+    --color-auth-line: #e3d4c6;
+    --color-auth-ink: #4b1524;
+    --color-auth-muted: #6a4a52;
+
     /* --- Type ---------------------------------------------------------------- */
     --font-*: initial;
     --font-display: 'Playfair Display', Georgia, serif;

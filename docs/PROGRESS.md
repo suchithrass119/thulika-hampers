@@ -14,6 +14,7 @@ Updated at the end of each milestone. Only verified results are listed as passin
 | M004.1 Professional admin panel and catalogue completion | Ready for the owner's review. Not approved. |
 | M004.2 Premium login and dashboard redesign | Login A approved in M004.2A. Original dashboard alternatives rejected. |
 | M004.2A Design revision | Login A is official. Dashboards D to G await visual approval. |
+| M004.2C Royal luxury authentication | Login A+ is in place for review. Not approved. |
 | M005 to M012 | Not started. M005 waits for M004 approval. |
 | M013 Investigate Laravel and MySQL on InfinityFree | Recorded for later. Not started. Deferred. |
 
@@ -289,6 +290,17 @@ See `M004-2-DESIGN-PREVIEWS.md` and `M004-2-SECURITY-REPORT.md`.
 - Design A was not redesigned. InfinityFree was not modified. M005 has not started.
 
 See `M004-2A-DESIGN-REVISION.md` and `M004-2A-SECURITY-REPORT.md`.
+
+## M004.2C: Royal luxury authentication (2 January 2027)
+
+**Status: Login A+ is ready for the owner's implementation review. M004.2C is not approved.**
+
+- Official authentication screens now use Login A+.
+- Screenshots are in `docs/m004-2c-login/`. Details are in `M004-2C-LOGIN.md`.
+- `composer check`: 144 tests, 2890 assertions. `composer security`: 35 tests, 187 assertions.
+- Design A, the official dashboard and InfinityFree were left unchanged. M005 has not started.
+
+See `M004-2C-LOGIN.md` and `M004-2C-SECURITY-REPORT.md`.
 
 ## M013: Investigate Laravel and MySQL on InfinityFree
 

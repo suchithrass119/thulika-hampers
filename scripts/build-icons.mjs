@@ -5,7 +5,7 @@ const names = [
     'arrow-left', 'arrow-right', 'arrow-up-right', 'archive', 'badge-percent', 'boxes', 'calendar-heart',
     'chart-column', 'check', 'chevron-down', 'chevron-right', 'circle-alert', 'circle-dollar-sign',
     'clipboard-list', 'eye', 'eye-off', 'folder-tree', 'gift', 'heart', 'image', 'layers', 'layout-dashboard',
-    'lock', 'log-out', 'menu', 'message-square', 'minus', 'package', 'panel-left', 'pencil', 'plus',
+    'lock', 'log-out', 'mail', 'menu', 'message-square', 'minus', 'package', 'panel-left', 'pencil', 'plus',
     'rotate-ccw', 'scroll-text', 'search', 'settings', 'shield', 'shopping-bag', 'shopping-cart',
     'trash-2', 'truck', 'user', 'users', 'x',
 ];

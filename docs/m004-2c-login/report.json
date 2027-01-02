@@ -1,0 +1,198 @@
+{
+  "origin": "http://thulika.localhost",
+  "screenshots": [
+    "login-1440.png",
+    "login-1024.png",
+    "login-768.png",
+    "login-390.png",
+    "login-375.png",
+    "login-320.png",
+    "login-1920.png",
+    "forgot-password-1440.png",
+    "login-error-1440.png"
+  ],
+  "overflow": {
+    "login-1440": {
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "title": "Administrator sign in | Thulika Hampers",
+      "rememberChecked": false
+    },
+    "login-1024": {
+      "clientWidth": 1024,
+      "scrollWidth": 1024,
+      "overflow": false,
+      "title": "Administrator sign in | Thulika Hampers",
+      "rememberChecked": false
+    },
+    "login-768": {
+      "clientWidth": 768,
+      "scrollWidth": 768,
+      "overflow": false,
+      "title": "Administrator sign in | Thulika Hampers",
+      "rememberChecked": false
+    },
+    "login-390": {
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "title": "Administrator sign in | Thulika Hampers",
+      "rememberChecked": false
+    },
+    "login-375": {
+      "clientWidth": 375,
+      "scrollWidth": 375,
+      "overflow": false,
+      "title": "Administrator sign in | Thulika Hampers",
+      "rememberChecked": false
+    },
+    "login-320": {
+      "clientWidth": 320,
+      "scrollWidth": 320,
+      "overflow": false,
+      "title": "Administrator sign in | Thulika Hampers",
+      "rememberChecked": false
+    },
+    "login-1920": {
+      "clientWidth": 1920,
+      "scrollWidth": 1920,
+      "overflow": false,
+      "title": "Administrator sign in | Thulika Hampers",
+      "rememberChecked": false
+    },
+    "forgot-password-1440": {
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "title": "Reset password | Thulika Hampers",
+      "rememberChecked": null
+    },
+    "login-error-1440": {
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "title": "Administrator sign in | Thulika Hampers",
+      "rememberChecked": false
+    }
+  },
+  "contrast": {
+    "login": {
+      "violations": [],
+      "incomplete": [],
+      "passes": 123
+    }
+  },
+  "keyboard": {
+    "login": {
+      "toggleFocused": true,
+      "passwordType": "text",
+      "pressed": "true"
+    }
+  },
+  "reducedMotion": {
+    "login": true
+  },
+  "performance": {
+    "metrics": {
+      "Timestamp": 196210.929149,
+      "AudioHandlers": 0,
+      "AudioWorkletProcessors": 0,
+      "Documents": 31,
+      "Frames": 36,
+      "JSEventListeners": 24,
+      "LayoutObjects": 1509,
+      "MediaKeySessions": 0,
+      "MediaKeys": 0,
+      "Nodes": 3146,
+      "Resources": 207,
+      "ContextLifecycleStateObservers": 68,
+      "V8PerContextDatas": 12,
+      "WorkerGlobalScopes": 0,
+      "UACSSResources": 0,
+      "RTCPeerConnections": 0,
+      "ResourceFetchers": 31,
+      "AdSubframes": 0,
+      "DetachedScriptStates": 9,
+      "ArrayBufferContents": 11,
+      "LayoutCount": 18,
+      "RecalcStyleCount": 83,
+      "LayoutDuration": 0.011917,
+      "RecalcStyleDuration": 0.014329,
+      "DevToolsCommandDuration": 0.000249,
+      "ScriptDuration": 0.013101,
+      "V8CompileDuration": 0,
+      "TaskDuration": 0.081797,
+      "TaskOtherDuration": 0.042201,
+      "ThreadTime": 0.084685,
+      "ProcessTime": 0,
+      "JSHeapUsedSize": 11039900,
+      "JSHeapTotalSize": 15990784,
+      "FirstMeaningfulPaint": 196209.562176,
+      "DomContentLoaded": 196209.546491,
+      "NavigationStart": 196209.297475
+    },
+    "resources": [
+      {
+        "name": "/build/assets/auth-CCfBTlH6.css",
+        "duration": 1,
+        "transferSize": 1867
+      },
+      {
+        "name": "/build/assets/app-lMkbgPWT.css",
+        "duration": 3,
+        "transferSize": 12212
+      },
+      {
+        "name": "/build/assets/auth-BslsWBf2.js",
+        "duration": 1,
+        "transferSize": 1008
+      },
+      {
+        "name": "/build/assets/index-I1jVCVBc.js",
+        "duration": 4,
+        "transferSize": 27859
+      },
+      {
+        "name": "/images/storefront/auth-royal-1200.avif?v=4d7103e88e",
+        "duration": 0,
+        "transferSize": 0
+      },
+      {
+        "name": "/brand/brush-wordmark-dark.svg",
+        "duration": 0,
+        "transferSize": 0
+      },
+      {
+        "name": "/brand/brush-wordmark-light.svg",
+        "duration": 0,
+        "transferSize": 0
+      },
+      {
+        "name": "/images/icons.svg#gift",
+        "duration": 0,
+        "transferSize": 0
+      },
+      {
+        "name": "/build/assets/manrope-latin-wght-normal-B6Sd7_ZV.woff2",
+        "duration": 1,
+        "transferSize": 300
+      },
+      {
+        "name": "/build/assets/playfair-display-latin-wght-normal-BOwq7MWX.woff2",
+        "duration": 1,
+        "transferSize": 300
+      },
+      {
+        "name": "/favicon.ico",
+        "duration": 1,
+        "transferSize": 0
+      }
+    ],
+    "navigation": {
+      "duration": 250,
+      "domContentLoaded": 249,
+      "load": 250
+    }
+  }
+}
