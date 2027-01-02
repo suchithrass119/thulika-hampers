@@ -4,62 +4,52 @@ namespace App\Modules\DesignSystem;
 
 enum M0042Design: string
 {
-    case DashboardD = 'dashboard-d';
-    case DashboardE = 'dashboard-e';
-    case DashboardF = 'dashboard-f';
-    case DashboardG = 'dashboard-g';
+    case DashboardH = 'dashboard-h';
+    case DashboardI = 'dashboard-i';
+    case DashboardJ = 'dashboard-j';
 
     public function letter(): string
     {
         return match ($this) {
-            self::DashboardD => 'D',
-            self::DashboardE => 'E',
-            self::DashboardF => 'F',
-            self::DashboardG => 'G',
+            self::DashboardH => 'H',
+            self::DashboardI => 'I',
+            self::DashboardJ => 'J',
         };
     }
 
     public function label(): string
     {
         return match ($this) {
-            self::DashboardD => 'Premium Business Command Centre',
-            self::DashboardE => 'Luxury Editorial Dashboard',
-            self::DashboardF => 'Modern Bento Dashboard',
-            self::DashboardG => 'Advanced Enterprise Dashboard',
+            self::DashboardH => 'Modern E-commerce Pro',
+            self::DashboardI => 'Premium SaaS Analytics',
+            self::DashboardJ => 'Luxury Business Intelligence',
         };
     }
 
     public function idea(): string
     {
         return match ($this) {
-            self::DashboardD => 'A compact command centre with inventory tables and a low-stock watch.',
-            self::DashboardE => 'A magazine layout with catalogue photography and editorial statistics.',
-            self::DashboardF => 'A modular bento grid with inventory tabs and product previews.',
-            self::DashboardG => 'An information-rich operations board for everyday catalogue work.',
+            self::DashboardH => 'A contemporary shop dashboard with KPI cards, charts and inventory attention.',
+            self::DashboardI => 'An analytics-first layout with a chart band and compact operations lists.',
+            self::DashboardJ => 'A luxury intelligence board with a KPI rail and stock rings.',
         };
     }
 
-    public function isLogin(): bool
-    {
-        return false;
-    }
-
     /**
-     * @return 'dev.m004-2.dashboard-d'|'dev.m004-2.dashboard-e'|'dev.m004-2.dashboard-f'|'dev.m004-2.dashboard-g'
+     * @return 'dev.m004-2.dashboard-h'|'dev.m004-2.dashboard-i'|'dev.m004-2.dashboard-j'
      */
     public function view(): string
     {
         return match ($this) {
-            self::DashboardD => 'dev.m004-2.dashboard-d',
-            self::DashboardE => 'dev.m004-2.dashboard-e',
-            self::DashboardF => 'dev.m004-2.dashboard-f',
-            self::DashboardG => 'dev.m004-2.dashboard-g',
+            self::DashboardH => 'dev.m004-2.dashboard-h',
+            self::DashboardI => 'dev.m004-2.dashboard-i',
+            self::DashboardJ => 'dev.m004-2.dashboard-j',
         };
     }
 
     /** @return list<self> */
     public static function dashboards(): array
     {
-        return [self::DashboardD, self::DashboardE, self::DashboardF, self::DashboardG];
+        return [];
     }
 }

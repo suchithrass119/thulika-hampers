@@ -12,6 +12,7 @@ use App\Modules\Catalog\Policies\CollectionPolicy;
 use App\Modules\Catalog\Policies\OccasionPolicy;
 use App\Modules\Catalog\Policies\ProductPolicy;
 use App\Modules\Catalog\Support\AdminNavigation;
+use App\Modules\Catalog\Support\DashboardData;
 use App\Modules\Content\Homepage\DatabaseHomepageSource;
 use App\Modules\Content\Homepage\HomepageSource;
 use App\Modules\Customers\Console\CreateAdministratorCommand;
@@ -29,6 +30,7 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->bind(HomepageSource::class, DatabaseHomepageSource::class);
+        $this->app->singleton(DashboardData::class);
     }
 
     public function boot(): void
@@ -47,6 +49,17 @@ class AppServiceProvider extends ServiceProvider
 
         View::composer(['admin.layout', 'admin.partials.sidebar', 'components.admin.sidebar'], function ($view): void {
             $view->with('adminNav', app(AdminNavigation::class)->groups(auth()->user()));
+        });
+
+        View::composer(['admin.partials.topbar'], function ($view): void {
+            $alerts = ['count' => 0, 'items' => collect()];
+
+            if (auth()->user()?->can('viewAny', Product::class) === true) {
+                $alerts = app(DashboardData::class)->alerts();
+            }
+
+            $view->with('adminAlerts', $alerts['items']);
+            $view->with('adminAlertCount', $alerts['count']);
         });
 
         if ($this->app->runningInConsole()) {

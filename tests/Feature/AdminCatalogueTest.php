@@ -27,12 +27,16 @@ class AdminCatalogueTest extends TestCase
 
         $this->actingAs($admin)->get(route('admin.dashboard'))
             ->assertOk()
-            ->assertSee('Thulika Hampers — Administration')
+            ->assertSee('Dashboard K — Royal Luxury Business Suite')
             ->assertSee('Total products')
-            ->assertSee('Occasions')
+            ->assertSee('Active products')
+            ->assertSee('Categories')
             ->assertSee('Collections')
+            ->assertSee('Occasions')
+            ->assertSee('Add occasion')
             ->assertDontSee('Revenue')
-            ->assertDontSee('Orders')
+            ->assertDontSee('Best-selling')
+            ->assertDontSee('₹38,560')
             ->assertSee('© '.now()->year.' Thulika Hampers. All rights reserved.');
 
         $this->actingAs($admin)->get(route('admin.products.index'))

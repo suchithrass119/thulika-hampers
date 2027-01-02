@@ -84,7 +84,10 @@ final class InventoryController extends Controller
             return back()->withErrors(['stock' => $exception->getMessage()]);
         }
 
+        $updated->loadMissing('product');
+
         $audit->record($user, 'inventory.adjusted', $updated, [
+            'name' => $updated->product?->name,
             'sku' => $updated->sku,
             'stock' => $updated->stock_on_hand,
             'reason' => $request->validated('reason'),

@@ -1,8 +1,8 @@
 # M004.2A: Design revision
 
-2 January 2027. Login Design A is the official authentication design. Dashboard Designs D to G are ready for visual review. **No dashboard has been selected. M004.1, M004.2 and M004.2A remain unapproved.** M005 has not started.
+2 January 2027. Login Design A is the official authentication design. Dashboard Designs D to G were later rejected in M004.2B. **M004.1, M004.2 and M004.2A remain unapproved.** M005 has not started.
 
-The current administration dashboard remains in use until a replacement is approved. Design A, the customer homepage, was not modified. InfinityFree was not modified.
+Dashboard K later became the official administration dashboard for review in M004.2D. Design A, the customer homepage, was not modified. InfinityFree was not modified.
 
 ## Official authentication
 

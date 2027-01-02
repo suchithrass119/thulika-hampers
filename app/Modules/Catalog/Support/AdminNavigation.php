@@ -25,11 +25,11 @@ final class AdminNavigation
             [
                 'label' => 'Overview',
                 'items' => [
-                    $this->item('Dashboard', 'admin.dashboard', 'layout-dashboard', ['admin.dashboard'], $catalogue),
+                    $this->item('Dashboard', 'admin.dashboard', 'house', ['admin.dashboard'], $catalogue),
                 ],
             ],
             [
-                'label' => 'Catalogue',
+                'label' => 'Products',
                 'items' => [
                     $this->item('Products', 'admin.products.index', 'package', ['admin.products.*'], $catalogue),
                     $this->item('Categories', 'admin.categories.index', 'folder-tree', ['admin.categories.*'], $categories),
@@ -39,9 +39,18 @@ final class AdminNavigation
                 ],
             ],
             [
-                'label' => 'Administration',
+                'label' => 'Commerce',
                 'items' => [
-                    $this->item('Account settings', 'admin.account.settings', 'user', ['admin.account.settings'], $user !== null),
+                    $this->upcoming('Orders', 'shopping-cart'),
+                    $this->upcoming('Customers', 'users'),
+                    $this->upcoming('Payments', 'credit-card'),
+                    $this->upcoming('Reports', 'chart-column'),
+                ],
+            ],
+            [
+                'label' => 'Settings',
+                'items' => [
+                    $this->item('Account settings', 'admin.account.settings', 'settings', ['admin.account.settings'], $user !== null),
                     $this->item('Account security', 'admin.account.security', 'lock', ['admin.account.security', 'admin.two-factor'], $user !== null),
                 ],
             ],
@@ -61,6 +70,20 @@ final class AdminNavigation
             'match' => $match,
             'enabled' => $enabled,
             'upcoming' => false,
+        ];
+    }
+
+    /**
+     * @return array{label: string, icon: string, match: list<string>, enabled: bool, upcoming: bool}
+     */
+    private function upcoming(string $label, string $icon): array
+    {
+        return [
+            'label' => $label,
+            'icon' => $icon,
+            'match' => [],
+            'enabled' => false,
+            'upcoming' => true,
         ];
     }
 }

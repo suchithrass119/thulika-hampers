@@ -104,6 +104,13 @@ Login A+ replaces Login Design A on the official authentication screens. The cur
 - **Status: waiting for implementation approval. Not approved.**
 - **M004.2C does not start M005.**
 
+## M004.2D: Royal Luxury Business Suite
+
+Dashboard K is the official administration dashboard. Previous dashboard alternatives A to J are rejected. Figures come from the live catalogue. Sales, revenue and customer statistics wait for those modules.
+
+- **Status: ready for the owner's review. Not approved.**
+- **M004.2D does not start M005.**
+
 ## M005: Database and authentication
 
 The original plan placed all catalogue tables and sign-in here. M004 already added the catalogue schema and a minimal administrator sign-in. Remaining M005 work is customer accounts and the rest of the authentication design, after M004 approval.

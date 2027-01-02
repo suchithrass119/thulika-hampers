@@ -6,6 +6,7 @@ use App\Modules\Catalog\Http\Controllers\Admin\CollectionController;
 use App\Modules\Catalog\Http\Controllers\Admin\DashboardController;
 use App\Modules\Catalog\Http\Controllers\Admin\OccasionController;
 use App\Modules\Catalog\Http\Controllers\Admin\ProductController;
+use App\Modules\Catalog\Http\Controllers\Admin\SearchController;
 use App\Modules\Catalog\Http\Controllers\MediaController;
 use App\Modules\Catalog\Http\Controllers\ShopController;
 use App\Modules\Customers\Http\AdminTwoFactorController;
@@ -27,6 +28,9 @@ Route::middleware(['auth', 'admin'])->group(function (): void {
 
     Route::middleware('admin.2fa')->group(function (): void {
         Route::get('/admin', DashboardController::class)->name('admin.dashboard');
+        Route::get('/admin/search', SearchController::class)
+            ->middleware('throttle:30,1')
+            ->name('admin.search');
         Route::get('/admin/account/settings', [AccountController::class, 'settings'])->name('admin.account.settings');
         Route::get('/admin/account/security', [AccountController::class, 'security'])->name('admin.account.security');
 

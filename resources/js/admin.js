@@ -87,20 +87,52 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const profile = document.querySelector('[data-admin-profile]');
     const profileButton = document.querySelector('[data-admin-profile-toggle]');
+    const notify = document.querySelector('[data-admin-notify]');
+    const notifyButton = document.querySelector('[data-admin-notify-toggle]');
+
+    function closeMenus() {
+        profile?.classList.remove('is-open');
+        profileButton?.setAttribute('aria-expanded', 'false');
+        notify?.classList.remove('is-open');
+        notifyButton?.setAttribute('aria-expanded', 'false');
+    }
+
     profileButton?.addEventListener('click', () => {
         if (!(profile instanceof HTMLElement) || !(profileButton instanceof HTMLElement)) {
             return;
         }
 
-        const open = profile.classList.toggle('is-open');
+        const open = !profile.classList.contains('is-open');
+        closeMenus();
+        profile.classList.toggle('is-open', open);
         profileButton.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+
+    notifyButton?.addEventListener('click', () => {
+        if (!(notify instanceof HTMLElement) || !(notifyButton instanceof HTMLElement)) {
+            return;
+        }
+
+        const open = !notify.classList.contains('is-open');
+        closeMenus();
+        notify.classList.toggle('is-open', open);
+        notifyButton.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+
+    document.addEventListener('click', ({ target }) => {
+        if (!(target instanceof Element)) {
+            return;
+        }
+
+        if (!target.closest('[data-admin-profile]') && !target.closest('[data-admin-notify]')) {
+            closeMenus();
+        }
     });
 
     document.addEventListener('keydown', (event) => {
         if (event.key === 'Escape') {
             closeMobileNav();
-            profile?.classList.remove('is-open');
-            profileButton?.setAttribute('aria-expanded', 'false');
+            closeMenus();
         }
     });
 

@@ -2,15 +2,12 @@
 
 namespace App\Modules\DesignSystem\Http;
 
-use App\Modules\DesignSystem\M0042Design;
 use Illuminate\Contracts\View\View;
 
 final class M0042CompareController
 {
     public function __invoke(): View
     {
-        return view('dev.m004-2.compare', [
-            'dashboards' => M0042Design::dashboards(),
-        ]);
+        return view('dev.m004-2.compare');
     }
 }

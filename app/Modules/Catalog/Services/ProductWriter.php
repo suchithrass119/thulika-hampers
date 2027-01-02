@@ -75,6 +75,7 @@ final class ProductWriter
             $product->collections()->sync($this->ids($data['collections'] ?? []));
 
             $this->audit->record($user, $creating ? 'product.created' : 'product.updated', $product, [
+                'name' => $product->name,
                 'slug' => $product->slug,
                 'status' => $product->status->value,
                 'sku' => $variant->sku,
@@ -89,14 +90,14 @@ final class ProductWriter
     {
         $product->status = ProductStatus::Archived;
         $product->save();
-        $this->audit->record($user, 'product.archived', $product, ['slug' => $product->slug]);
+        $this->audit->record($user, 'product.archived', $product, ['name' => $product->name, 'slug' => $product->slug]);
     }
 
     public function restore(Product $product, User $user): void
     {
         $product->status = ProductStatus::Draft;
         $product->save();
-        $this->audit->record($user, 'product.restored', $product, ['slug' => $product->slug, 'status' => ProductStatus::Draft->value]);
+        $this->audit->record($user, 'product.restored', $product, ['name' => $product->name, 'slug' => $product->slug, 'status' => ProductStatus::Draft->value]);
     }
 
     public function uniqueSlug(string $name, ?int $ignoreId = null): string

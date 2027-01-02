@@ -15,6 +15,7 @@ Updated at the end of each milestone. Only verified results are listed as passin
 | M004.2 Premium login and dashboard redesign | Login A approved in M004.2A. Original dashboard alternatives rejected. |
 | M004.2A Design revision | Login A is official. Dashboards D to G await visual approval. |
 | M004.2C Royal luxury authentication | Login A+ is in place for review. Not approved. |
+| M004.2D Royal Luxury Business Suite | Dashboard K is official for review. Not approved. |
 | M005 to M012 | Not started. M005 waits for M004 approval. |
 | M013 Investigate Laravel and MySQL on InfinityFree | Recorded for later. Not started. Deferred. |
 
@@ -301,6 +302,20 @@ See `M004-2A-DESIGN-REVISION.md` and `M004-2A-SECURITY-REPORT.md`.
 - Design A, the official dashboard and InfinityFree were left unchanged. M005 has not started.
 
 See `M004-2C-LOGIN.md` and `M004-2C-SECURITY-REPORT.md`.
+
+## M004.2D: Royal Luxury Business Suite (2 January 2027)
+
+**Status: Dashboard K is ready for the owner's review. M004.2D is not approved.**
+
+- Dashboard K is the official administration dashboard at `/admin`.
+- Dashboard Designs A to J were rejected and removed from the active comparison. Git history is unchanged.
+- Catalogue figures, featured products, low-stock alerts and audit activity come from the database. Revenue, orders, customers and best-selling labels are not shown.
+- Official dashboard load uses 8 queries, down from 14 before this redesign.
+- Screenshots are in `docs/m004-2d-dashboard/`. Details are in `M004-2D-DASHBOARD.md`.
+- `composer check`: 145 tests, 2871 assertions. `composer security`: 35 tests, 187 assertions.
+- Design A, Login A+ and InfinityFree were left unchanged. M005 has not started.
+
+See `M004-2D-DASHBOARD.md` and `M004-2D-SECURITY-REPORT.md`.
 
 ## M013: Investigate Laravel and MySQL on InfinityFree
 

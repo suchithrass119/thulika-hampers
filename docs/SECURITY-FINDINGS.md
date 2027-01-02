@@ -342,3 +342,22 @@ Login A+ became the official authentication design pending implementation approv
 | 10 | Remaining risk | SF-010 still blocks a public shop. Windows, ZAP, HTTPS and a screen-reader review were not tested. |
 
 **Gate result:** M004.2C is ready for the owner's implementation review. It is not approved. M004.1 remains unapproved. M005 has not started.
+
+## Gate record: M004.2D, 2 January 2027
+
+Dashboard K became the official administration dashboard pending owner approval. Rejected dashboard preview routes were removed. Login A+, Design A and InfinityFree were left unchanged.
+
+| # | Review | Result |
+| --- | --- | --- |
+| 1 | Attack surface | Official dashboard restyled. New `GET /admin/search` route, throttled and administrator-only. Rejected dashboard preview routes are no longer registered. |
+| 2 | Authentication and authorization | Dashboard and search require administrator authentication, confirmed two-factor authentication and catalogue policies. Guests are redirected. Customers receive 403. |
+| 3 | Input validation | Search uses `AdminSearchRequest`: optional string, maximum 80 characters. |
+| 4 | Database queries | Bound Eloquent queries. LIKE wildcards are escaped. No raw SQL. Official dashboard load uses 8 queries. |
+| 5 | Output escaping | Escaped Blade. Charts are SVG. No inline scripts or styles. Audit activity shows catalogue names only. |
+| 6 | Dependencies | No new packages. Composer and npm audits: no known issues. |
+| 7 | Tests | 145 passed, 2871 assertions. `composer security`: 35 passed, 187 assertions. |
+| 8 | Secrets | Screenshots contain no passwords, QR codes or recovery codes. Gitleaks 8.30.1 found no leaks. Semgrep 1.190.0 reported 0 findings, including the new dashboard files. |
+| 9 | Findings | No new Critical, High or Medium finding. |
+| 10 | Remaining risk | SF-010 still blocks a public shop. Windows, ZAP, HTTPS and a screen-reader review were not tested. axe reported 22 colour-contrast nodes as incomplete. |
+
+**Gate result:** M004.2D is ready for the owner's review. It is not approved. M004.1 remains unapproved. M005 has not started.

@@ -61,7 +61,7 @@ final class OccasionController extends Controller
     public function store(OccasionRequest $request, ImageService $images, AuditLogger $audit): RedirectResponse
     {
         $occasion = $this->persist(new Occasion, $request, $images);
-        $audit->record($request->user(), 'occasion.created', $occasion, ['slug' => $occasion->slug]);
+        $audit->record($request->user(), 'occasion.created', $occasion, ['name' => $occasion->name, 'slug' => $occasion->slug]);
 
         return redirect()->route('admin.occasions.edit', $occasion)->with('status', 'Occasion saved.');
     }
@@ -86,7 +86,7 @@ final class OccasionController extends Controller
     public function update(OccasionRequest $request, Occasion $occasion, ImageService $images, AuditLogger $audit): RedirectResponse
     {
         $this->persist($occasion, $request, $images);
-        $audit->record($request->user(), 'occasion.updated', $occasion, ['slug' => $occasion->slug]);
+        $audit->record($request->user(), 'occasion.updated', $occasion, ['name' => $occasion->name, 'slug' => $occasion->slug]);
 
         return redirect()->route('admin.occasions.edit', $occasion)->with('status', 'Occasion saved.');
     }
@@ -97,7 +97,7 @@ final class OccasionController extends Controller
         $occasion->status = RecordStatus::Archived;
         $occasion->is_active = false;
         $occasion->save();
-        $audit->record($request->user(), 'occasion.archived', $occasion, ['slug' => $occasion->slug]);
+        $audit->record($request->user(), 'occasion.archived', $occasion, ['name' => $occasion->name, 'slug' => $occasion->slug]);
 
         return redirect()->route('admin.occasions.index')->with('status', 'Occasion archived.');
     }
@@ -109,7 +109,7 @@ final class OccasionController extends Controller
         $occasion->status = RecordStatus::Disabled;
         $occasion->is_active = false;
         $occasion->save();
-        $audit->record($request->user(), 'occasion.restored', $occasion, ['slug' => $occasion->slug]);
+        $audit->record($request->user(), 'occasion.restored', $occasion, ['name' => $occasion->name, 'slug' => $occasion->slug]);
 
         return redirect()->route('admin.occasions.edit', $occasion)->with('status', 'Occasion restored as inactive.');
     }

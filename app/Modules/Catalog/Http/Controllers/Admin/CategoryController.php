@@ -72,7 +72,7 @@ final class CategoryController extends Controller
     public function store(CategoryRequest $request, CategoryGuard $guard, ImageService $images, AuditLogger $audit): RedirectResponse
     {
         $category = $this->persist(new Category, $request, $guard, $images);
-        $audit->record($request->user(), 'category.created', $category, ['slug' => $category->slug]);
+        $audit->record($request->user(), 'category.created', $category, ['name' => $category->name, 'slug' => $category->slug]);
 
         return redirect()->route('admin.categories.edit', $category)->with('status', 'Category saved.');
     }
@@ -99,7 +99,7 @@ final class CategoryController extends Controller
     public function update(CategoryRequest $request, Category $category, CategoryGuard $guard, ImageService $images, AuditLogger $audit): RedirectResponse
     {
         $this->persist($category, $request, $guard, $images);
-        $audit->record($request->user(), 'category.updated', $category, ['slug' => $category->slug]);
+        $audit->record($request->user(), 'category.updated', $category, ['name' => $category->name, 'slug' => $category->slug]);
 
         return redirect()->route('admin.categories.edit', $category)->with('status', 'Category saved.');
     }
@@ -110,7 +110,7 @@ final class CategoryController extends Controller
         $guard->assertCanArchive($category);
         $category->status = CategoryStatus::Archived;
         $category->save();
-        $audit->record($request->user(), 'category.archived', $category, ['slug' => $category->slug]);
+        $audit->record($request->user(), 'category.archived', $category, ['name' => $category->name, 'slug' => $category->slug]);
 
         return redirect()->route('admin.categories.index')->with('status', 'Category archived.');
     }
@@ -121,7 +121,7 @@ final class CategoryController extends Controller
         abort_unless($category->status === CategoryStatus::Archived, 404);
         $category->status = CategoryStatus::Disabled;
         $category->save();
-        $audit->record($request->user(), 'category.restored', $category, ['slug' => $category->slug]);
+        $audit->record($request->user(), 'category.restored', $category, ['name' => $category->name, 'slug' => $category->slug]);
 
         return redirect()->route('admin.categories.edit', $category)->with('status', 'Category restored as inactive.');
     }

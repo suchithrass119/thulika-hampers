@@ -67,7 +67,7 @@ final class CollectionController extends Controller
     public function store(CollectionRequest $request, ImageService $images, AuditLogger $audit): RedirectResponse
     {
         $collection = $this->persist(new Collection, $request, $images);
-        $audit->record($request->user(), 'collection.created', $collection, ['slug' => $collection->slug]);
+        $audit->record($request->user(), 'collection.created', $collection, ['name' => $collection->name, 'slug' => $collection->slug]);
 
         return redirect()->route('admin.collections.edit', $collection)->with('status', 'Collection saved.');
     }
@@ -92,7 +92,7 @@ final class CollectionController extends Controller
     public function update(CollectionRequest $request, Collection $collection, ImageService $images, AuditLogger $audit): RedirectResponse
     {
         $this->persist($collection, $request, $images);
-        $audit->record($request->user(), 'collection.updated', $collection, ['slug' => $collection->slug]);
+        $audit->record($request->user(), 'collection.updated', $collection, ['name' => $collection->name, 'slug' => $collection->slug]);
 
         return redirect()->route('admin.collections.edit', $collection)->with('status', 'Collection saved.');
     }
@@ -103,7 +103,7 @@ final class CollectionController extends Controller
         $collection->status = RecordStatus::Archived;
         $collection->is_active = false;
         $collection->save();
-        $audit->record($request->user(), 'collection.archived', $collection, ['slug' => $collection->slug]);
+        $audit->record($request->user(), 'collection.archived', $collection, ['name' => $collection->name, 'slug' => $collection->slug]);
 
         return redirect()->route('admin.collections.index')->with('status', 'Collection archived.');
     }
@@ -115,7 +115,7 @@ final class CollectionController extends Controller
         $collection->status = RecordStatus::Disabled;
         $collection->is_active = false;
         $collection->save();
-        $audit->record($request->user(), 'collection.restored', $collection, ['slug' => $collection->slug]);
+        $audit->record($request->user(), 'collection.restored', $collection, ['name' => $collection->name, 'slug' => $collection->slug]);
 
         return redirect()->route('admin.collections.edit', $collection)->with('status', 'Collection restored as inactive.');
     }
