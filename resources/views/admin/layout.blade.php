@@ -6,8 +6,9 @@
     <meta name="robots" content="noindex, nofollow">
     <title>@yield('title') | {{ config('app.name') }}</title>
     @vite(['resources/css/app.css', 'resources/css/admin.css', 'resources/js/admin.js'])
+    @stack('head')
 </head>
-<body class="stage admin-body" data-direction="timeless">
+<body class="stage admin-body @yield('body-class')" data-direction="timeless">
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="admin-backdrop" data-admin-backdrop></div>
 <div class="admin-shell">

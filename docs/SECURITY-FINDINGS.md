@@ -285,3 +285,22 @@ This review added regression tests for occasion and collection lifecycle, admini
 | 10 | Remaining risk | SF-010 still blocks a public shop. Windows, ZAP, HTTPS, photograph contrast and two live browser stock sessions were not tested. |
 
 **Gate result:** M004.1 remains ready for the owner's visual and functional review. It is not approved. M005 has not started.
+
+## Gate record: M004.2, 2 January 2027
+
+This review added local login and dashboard design previews. The official sign-in page and dashboard were left unchanged. No design was selected.
+
+| # | Review | Result |
+| --- | --- | --- |
+| 1 | Attack surface | Local comparison, login preview and dashboard preview routes. Production returns 404. Dashboard previews check the environment before any sign-in redirect. |
+| 2 | Authentication and authorization | Dashboard previews require an administrator, confirmed two-factor authentication and the product view policy. Guests are redirected. Customers receive 403. |
+| 3 | Input validation | Preview names and device values are allowlisted. Login posts to the existing Fortify route. |
+| 4 | Database queries | Bound Eloquent queries for catalogue figures. No raw SQL. |
+| 5 | Output escaping | Escaped Blade. Preview markup tests reject inline scripts and styles. |
+| 6 | Dependencies | No new packages. Composer and npm audits: no known issues. |
+| 7 | Tests | 142 passed, 2853 assertions. `composer security`: 35 passed, 187 assertions. |
+| 8 | Secrets | Gitleaks 8.30.1: no leaks in Git history or in `docs`, `tests`, `scripts`, `app` and `resources`. Semgrep 1.190.0: 0 findings on the M004.2 files. |
+| 9 | Findings | No new Critical, High or Medium finding. |
+| 10 | Remaining risk | SF-010 still blocks a public shop. Windows, ZAP, HTTPS, photograph contrast and a screen-reader review were not tested. |
+
+**Gate result:** M004.2 is ready for the owner's visual review. It is not approved. M004.1 remains unapproved. M005 has not started.

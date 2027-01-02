@@ -81,6 +81,15 @@ The owner's M004.1 brief required the approved burgundy administration design, c
 - **Status: ready for the owner's review. Not approved.**
 - **M005 waits for M004 approval. M004.1 does not start M005.**
 
+## M004.2: Premium login and dashboard redesign
+
+The owner asked for three login alternatives and three dashboard alternatives before any official screen is replaced.
+
+- Official sign-in and dashboard stay unchanged until a design is selected.
+- Previews are local only. Dashboard previews require administrator authentication and two-factor authentication.
+- **Status: ready for the owner's visual review. Not approved. No design selected.**
+- **M004.2 does not start M005.**
+
 ## M005: Database and authentication
 
 The original plan placed all catalogue tables and sign-in here. M004 already added the catalogue schema and a minimal administrator sign-in. Remaining M005 work is customer accounts and the rest of the authentication design, after M004 approval.

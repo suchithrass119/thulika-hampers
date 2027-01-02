@@ -1,0 +1,491 @@
+{
+  "origin": "http://thulika.localhost",
+  "screenshots": [
+    "compare-1440.png",
+    "login-a-1440.png",
+    "login-b-1440.png",
+    "login-c-1440.png",
+    "official-login-1440.png",
+    "official-home-1440.png",
+    "compare-375.png",
+    "login-a-375.png",
+    "login-b-375.png",
+    "login-c-375.png",
+    "compare-768.png",
+    "login-a-768.png",
+    "login-b-768.png",
+    "login-c-768.png",
+    "dashboard-a-1440.png",
+    "dashboard-b-1440.png",
+    "dashboard-c-1440.png",
+    "official-dashboard-1440.png",
+    "dashboard-a-375.png",
+    "dashboard-b-375.png",
+    "dashboard-c-375.png",
+    "dashboard-a-768.png",
+    "dashboard-b-768.png",
+    "dashboard-c-768.png"
+  ],
+  "overflow": {
+    "compare-320": {
+      "clientWidth": 320,
+      "scrollWidth": 320,
+      "overflow": false,
+      "title": "M004.2 design comparison | Thulika Hampers"
+    },
+    "login-a-320": {
+      "clientWidth": 320,
+      "scrollWidth": 320,
+      "overflow": false,
+      "title": "Login A preview | Thulika Hampers"
+    },
+    "login-b-320": {
+      "clientWidth": 320,
+      "scrollWidth": 320,
+      "overflow": false,
+      "title": "Login B preview | Thulika Hampers"
+    },
+    "login-c-320": {
+      "clientWidth": 320,
+      "scrollWidth": 320,
+      "overflow": false,
+      "title": "Login C preview | Thulika Hampers"
+    },
+    "official-login-320": {
+      "clientWidth": 320,
+      "scrollWidth": 320,
+      "overflow": false,
+      "title": "Administrator sign in | Thulika Hampers"
+    },
+    "compare-375": {
+      "clientWidth": 375,
+      "scrollWidth": 375,
+      "overflow": false,
+      "title": "M004.2 design comparison | Thulika Hampers"
+    },
+    "login-a-375": {
+      "clientWidth": 375,
+      "scrollWidth": 375,
+      "overflow": false,
+      "title": "Login A preview | Thulika Hampers"
+    },
+    "login-b-375": {
+      "clientWidth": 375,
+      "scrollWidth": 375,
+      "overflow": false,
+      "title": "Login B preview | Thulika Hampers"
+    },
+    "login-c-375": {
+      "clientWidth": 375,
+      "scrollWidth": 375,
+      "overflow": false,
+      "title": "Login C preview | Thulika Hampers"
+    },
+    "official-login-375": {
+      "clientWidth": 375,
+      "scrollWidth": 375,
+      "overflow": false,
+      "title": "Administrator sign in | Thulika Hampers"
+    },
+    "compare-390": {
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "title": "M004.2 design comparison | Thulika Hampers"
+    },
+    "login-a-390": {
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "title": "Login A preview | Thulika Hampers"
+    },
+    "login-b-390": {
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "title": "Login B preview | Thulika Hampers"
+    },
+    "login-c-390": {
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "title": "Login C preview | Thulika Hampers"
+    },
+    "official-login-390": {
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "title": "Administrator sign in | Thulika Hampers"
+    },
+    "compare-768": {
+      "clientWidth": 753,
+      "scrollWidth": 753,
+      "overflow": false,
+      "title": "M004.2 design comparison | Thulika Hampers"
+    },
+    "login-a-768": {
+      "clientWidth": 753,
+      "scrollWidth": 753,
+      "overflow": false,
+      "title": "Login A preview | Thulika Hampers"
+    },
+    "login-b-768": {
+      "clientWidth": 768,
+      "scrollWidth": 768,
+      "overflow": false,
+      "title": "Login B preview | Thulika Hampers"
+    },
+    "login-c-768": {
+      "clientWidth": 768,
+      "scrollWidth": 768,
+      "overflow": false,
+      "title": "Login C preview | Thulika Hampers"
+    },
+    "official-login-768": {
+      "clientWidth": 768,
+      "scrollWidth": 768,
+      "overflow": false,
+      "title": "Administrator sign in | Thulika Hampers"
+    },
+    "compare-1024": {
+      "clientWidth": 1024,
+      "scrollWidth": 1024,
+      "overflow": false,
+      "title": "M004.2 design comparison | Thulika Hampers"
+    },
+    "login-a-1024": {
+      "clientWidth": 1009,
+      "scrollWidth": 1009,
+      "overflow": false,
+      "title": "Login A preview | Thulika Hampers"
+    },
+    "login-b-1024": {
+      "clientWidth": 1024,
+      "scrollWidth": 1024,
+      "overflow": false,
+      "title": "Login B preview | Thulika Hampers"
+    },
+    "login-c-1024": {
+      "clientWidth": 1024,
+      "scrollWidth": 1024,
+      "overflow": false,
+      "title": "Login C preview | Thulika Hampers"
+    },
+    "official-login-1024": {
+      "clientWidth": 1024,
+      "scrollWidth": 1024,
+      "overflow": false,
+      "title": "Administrator sign in | Thulika Hampers"
+    },
+    "compare-1440": {
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "title": "M004.2 design comparison | Thulika Hampers"
+    },
+    "login-a-1440": {
+      "clientWidth": 1425,
+      "scrollWidth": 1425,
+      "overflow": false,
+      "title": "Login A preview | Thulika Hampers"
+    },
+    "login-b-1440": {
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "title": "Login B preview | Thulika Hampers"
+    },
+    "login-c-1440": {
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "title": "Login C preview | Thulika Hampers"
+    },
+    "official-login-1440": {
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "title": "Administrator sign in | Thulika Hampers"
+    },
+    "compare-1920": {
+      "clientWidth": 1920,
+      "scrollWidth": 1920,
+      "overflow": false,
+      "title": "M004.2 design comparison | Thulika Hampers"
+    },
+    "login-a-1920": {
+      "clientWidth": 1905,
+      "scrollWidth": 1905,
+      "overflow": false,
+      "title": "Login A preview | Thulika Hampers"
+    },
+    "login-b-1920": {
+      "clientWidth": 1920,
+      "scrollWidth": 1920,
+      "overflow": false,
+      "title": "Login B preview | Thulika Hampers"
+    },
+    "login-c-1920": {
+      "clientWidth": 1920,
+      "scrollWidth": 1920,
+      "overflow": false,
+      "title": "Login C preview | Thulika Hampers"
+    },
+    "official-login-1920": {
+      "clientWidth": 1920,
+      "scrollWidth": 1920,
+      "overflow": false,
+      "title": "Administrator sign in | Thulika Hampers"
+    },
+    "dashboard-a-320": {
+      "clientWidth": 320,
+      "scrollWidth": 320,
+      "overflow": false,
+      "title": "Dashboard A preview | Thulika Hampers"
+    },
+    "dashboard-b-320": {
+      "clientWidth": 320,
+      "scrollWidth": 320,
+      "overflow": false,
+      "title": "Dashboard B preview | Thulika Hampers"
+    },
+    "dashboard-c-320": {
+      "clientWidth": 320,
+      "scrollWidth": 320,
+      "overflow": false,
+      "title": "Dashboard C preview | Thulika Hampers"
+    },
+    "official-dashboard-320": {
+      "clientWidth": 320,
+      "scrollWidth": 320,
+      "overflow": false,
+      "title": "Dashboard | Thulika Hampers"
+    },
+    "dashboard-a-375": {
+      "clientWidth": 375,
+      "scrollWidth": 375,
+      "overflow": false,
+      "title": "Dashboard A preview | Thulika Hampers"
+    },
+    "dashboard-b-375": {
+      "clientWidth": 375,
+      "scrollWidth": 375,
+      "overflow": false,
+      "title": "Dashboard B preview | Thulika Hampers"
+    },
+    "dashboard-c-375": {
+      "clientWidth": 375,
+      "scrollWidth": 375,
+      "overflow": false,
+      "title": "Dashboard C preview | Thulika Hampers"
+    },
+    "official-dashboard-375": {
+      "clientWidth": 375,
+      "scrollWidth": 375,
+      "overflow": false,
+      "title": "Dashboard | Thulika Hampers"
+    },
+    "dashboard-a-390": {
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "title": "Dashboard A preview | Thulika Hampers"
+    },
+    "dashboard-b-390": {
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "title": "Dashboard B preview | Thulika Hampers"
+    },
+    "dashboard-c-390": {
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "title": "Dashboard C preview | Thulika Hampers"
+    },
+    "official-dashboard-390": {
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "title": "Dashboard | Thulika Hampers"
+    },
+    "dashboard-a-768": {
+      "clientWidth": 753,
+      "scrollWidth": 753,
+      "overflow": false,
+      "title": "Dashboard A preview | Thulika Hampers"
+    },
+    "dashboard-b-768": {
+      "clientWidth": 753,
+      "scrollWidth": 753,
+      "overflow": false,
+      "title": "Dashboard B preview | Thulika Hampers"
+    },
+    "dashboard-c-768": {
+      "clientWidth": 753,
+      "scrollWidth": 753,
+      "overflow": false,
+      "title": "Dashboard C preview | Thulika Hampers"
+    },
+    "official-dashboard-768": {
+      "clientWidth": 753,
+      "scrollWidth": 753,
+      "overflow": false,
+      "title": "Dashboard | Thulika Hampers"
+    },
+    "dashboard-a-1024": {
+      "clientWidth": 1009,
+      "scrollWidth": 1009,
+      "overflow": false,
+      "title": "Dashboard A preview | Thulika Hampers"
+    },
+    "dashboard-b-1024": {
+      "clientWidth": 1009,
+      "scrollWidth": 1009,
+      "overflow": false,
+      "title": "Dashboard B preview | Thulika Hampers"
+    },
+    "dashboard-c-1024": {
+      "clientWidth": 1009,
+      "scrollWidth": 1009,
+      "overflow": false,
+      "title": "Dashboard C preview | Thulika Hampers"
+    },
+    "official-dashboard-1024": {
+      "clientWidth": 1009,
+      "scrollWidth": 1009,
+      "overflow": false,
+      "title": "Dashboard | Thulika Hampers"
+    },
+    "dashboard-a-1440": {
+      "clientWidth": 1425,
+      "scrollWidth": 1425,
+      "overflow": false,
+      "title": "Dashboard A preview | Thulika Hampers"
+    },
+    "dashboard-b-1440": {
+      "clientWidth": 1425,
+      "scrollWidth": 1425,
+      "overflow": false,
+      "title": "Dashboard B preview | Thulika Hampers"
+    },
+    "dashboard-c-1440": {
+      "clientWidth": 1425,
+      "scrollWidth": 1425,
+      "overflow": false,
+      "title": "Dashboard C preview | Thulika Hampers"
+    },
+    "official-dashboard-1440": {
+      "clientWidth": 1425,
+      "scrollWidth": 1425,
+      "overflow": false,
+      "title": "Dashboard | Thulika Hampers"
+    },
+    "dashboard-a-1920": {
+      "clientWidth": 1905,
+      "scrollWidth": 1905,
+      "overflow": false,
+      "title": "Dashboard A preview | Thulika Hampers"
+    },
+    "dashboard-b-1920": {
+      "clientWidth": 1905,
+      "scrollWidth": 1905,
+      "overflow": false,
+      "title": "Dashboard B preview | Thulika Hampers"
+    },
+    "dashboard-c-1920": {
+      "clientWidth": 1905,
+      "scrollWidth": 1905,
+      "overflow": false,
+      "title": "Dashboard C preview | Thulika Hampers"
+    },
+    "official-dashboard-1920": {
+      "clientWidth": 1905,
+      "scrollWidth": 1905,
+      "overflow": false,
+      "title": "Dashboard | Thulika Hampers"
+    }
+  },
+  "contrast": {
+    "compare": {
+      "violations": [],
+      "incomplete": [],
+      "passes": 48
+    },
+    "login-a": {
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        }
+      ],
+      "passes": 11
+    },
+    "login-b": {
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        }
+      ],
+      "passes": 10
+    },
+    "login-c": {
+      "violations": [],
+      "incomplete": [],
+      "passes": 11
+    },
+    "official-login": {
+      "violations": [],
+      "incomplete": [],
+      "passes": 10
+    },
+    "official-home": {
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 27
+        }
+      ],
+      "passes": 79
+    },
+    "dashboard-a": {
+      "violations": [],
+      "incomplete": [],
+      "passes": 125
+    },
+    "dashboard-b": {
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 3
+        }
+      ],
+      "passes": 87
+    },
+    "dashboard-c": {
+      "violations": [],
+      "incomplete": [],
+      "passes": 113
+    },
+    "official-dashboard": {
+      "violations": [],
+      "incomplete": [],
+      "passes": 82
+    }
+  },
+  "keyboard": {
+    "loginA": {
+      "toggleFocused": true,
+      "passwordType": "text",
+      "pressed": "true"
+    }
+  },
+  "reducedMotion": {
+    "loginB": true
+  }
+}

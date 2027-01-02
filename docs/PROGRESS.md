@@ -12,6 +12,7 @@ Updated at the end of each milestone. Only verified results are listed as passin
 | M003 Production homepage | APPROVED FOR LOCAL DEVELOPMENT |
 | M004 Dynamic product catalogue | Ready for the owner's review. Not approved. |
 | M004.1 Professional admin panel and catalogue completion | Ready for the owner's review. Not approved. |
+| M004.2 Premium login and dashboard redesign | Ready for the owner's visual review. Not approved. No design selected. |
 | M005 to M012 | Not started. M005 waits for M004 approval. |
 | M013 Investigate Laravel and MySQL on InfinityFree | Recorded for later. Not started. Deferred. |
 
@@ -250,6 +251,29 @@ See `M004-PRODUCT-CATALOGUE.md`, `M004-DATABASE-DESIGN.md`, `M004-ADMIN-GUIDE.md
 | Public shop, indexing and real catalogue | Not approved |
 
 See `M004-1-ADMIN-DESIGN-SYSTEM.md`, `M004-1-CATALOGUE-COMPLETION.md`, `M004-1-SECURITY-REPORT.md`, `M004-1-FUNCTIONAL-TEST-REPORT.md`, `M004-1-VISUAL-REVIEW.md` and `M004-1-APPROVAL-EVIDENCE.md`.
+
+## M004.2: Premium login and dashboard redesign (2 January 2027)
+
+**Status: ready for the owner's visual review. Not approved. No design selected.**
+
+- Three login previews and three dashboard previews are available locally. The official sign-in page and dashboard remain unchanged.
+- Dashboard previews require administrator sign-in and confirmed two-factor authentication.
+- Catalogue figures on the dashboard previews come from the local database. Sales statistics are not shown.
+- Screenshots, overflow, contrast and performance measurements are in `M004-2-DESIGN-PREVIEWS.md` and `docs/m004-2-designs/`.
+- `composer check`: 142 tests, 2853 assertions. `composer security`: 35 tests, 187 assertions.
+- M004.1 remains unapproved. Design A was not redesigned. InfinityFree was not modified. M005 has not started.
+
+### Outstanding limitations
+
+| Item | Status |
+| --- | --- |
+| Owner visual choice of login and dashboard | Waiting |
+| Official two-factor and password screens restyled | Waiting for a selected login design |
+| SF-010, production PHP and Laravel compatibility | Open. PHP 8.2 is local-development only. |
+| Windows, screen reader, ZAP, HTTPS | Not tested |
+| Photograph contrast on Login A and Dashboard B | axe-core incomplete |
+
+See `M004-2-DESIGN-PREVIEWS.md` and `M004-2-SECURITY-REPORT.md`.
 
 ## M013: Investigate Laravel and MySQL on InfinityFree
 
