@@ -1,5 +1,9 @@
 <?php
 
+use App\Http\Middleware\ClosePublicAuthOutsideDevelopment;
+use App\Http\Middleware\DevelopmentStorefront;
+use App\Http\Middleware\EnsureAdministrator;
+use App\Http\Middleware\EnsureAdminTwoFactor;
 use App\Http\Middleware\SecurityHeaders;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -17,6 +21,16 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->prepend(SecurityHeaders::class);
+        $middleware->append(ClosePublicAuthOutsideDevelopment::class);
+
+        $middleware->alias([
+            'admin' => EnsureAdministrator::class,
+            'admin.2fa' => EnsureAdminTwoFactor::class,
+            'shop.local' => DevelopmentStorefront::class,
+        ]);
+
+        $middleware->redirectGuestsTo('/login');
+        $middleware->redirectUsersTo('/admin');
 
         // Only the host in APP_URL is accepted. Laravel skips this check when APP_ENV=local.
         $middleware->trustHosts(

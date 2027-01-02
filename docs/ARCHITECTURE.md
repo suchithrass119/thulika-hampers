@@ -109,14 +109,14 @@ A cart counts as abandoned when it has items and no activity for a configurable 
 
 Homepage sections come from a fixed set of designed types: hero, story, collection feature, occasion index, product edit, hamper builder invitation, testimonial, promo strip. The owner chooses, orders, schedules and writes them. Layout stays in code, so the design cannot be broken from the admin.
 
-## 5. Mock data before the database
+## 5. Catalogue data
 
-M003 and M004 build pages before the catalogue tables exist.
+M004 stores the catalogue in MySQL and still uses the view objects from the earlier design.
 
 - Pages receive small read-only view objects, such as `ProductCard`, never raw arrays or models.
-- A source interface supplies them. The mock version is used first; an Eloquent version replaces it in M006 without changing the views.
-- Mock classes live in a `Mock` namespace, and mock pages show a visible "sample data" marker.
-- The application refuses to use mock sources in production, and a test checks this.
+- `DatabaseHomepageSource` supplies homepage content from published catalogue rows.
+- Sample seed data stays marked. Production refuses the demo seeder and closes the shop.
+- The mock homepage source remains only so a production test can prove sample mock data is refused.
 
 ## 6. Security
 

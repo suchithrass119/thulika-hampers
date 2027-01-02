@@ -1,7 +1,7 @@
-@props(['id', 'label', 'type' => 'text', 'help' => null, 'error' => null, 'options' => null])
+@props(['id', 'label', 'type' => 'text', 'help' => null, 'error' => null, 'options' => null, 'name' => null])
 
 @php($described = trim(($help ? "{$id}-help " : '').($error ? "{$id}-error" : '')))
-@php($control = $attributes->class('control')->merge(['id' => $id, 'name' => $id, 'aria-describedby' => $described ?: null, 'aria-invalid' => $error ? 'true' : null]))
+@php($control = $attributes->class('control')->merge(['id' => $id, 'name' => $name ?? $id, 'aria-describedby' => $described ?: null, 'aria-invalid' => $error ? 'true' : null]))
 
 <div class="field">
     <label class="field__label" for="{{ $id }}">{{ $label }}</label>

@@ -2,10 +2,16 @@
 
 namespace App\Providers;
 
+use App\Modules\Catalog\Models\Category;
+use App\Modules\Catalog\Models\Product;
+use App\Modules\Catalog\Policies\CategoryPolicy;
+use App\Modules\Catalog\Policies\ProductPolicy;
+use App\Modules\Content\Homepage\DatabaseHomepageSource;
 use App\Modules\Content\Homepage\HomepageSource;
-use App\Modules\Content\Homepage\Mock\HomepageSource as MockHomepageSource;
+use App\Modules\Customers\Console\CreateAdministratorCommand;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 use RuntimeException;
@@ -14,18 +20,23 @@ class AppServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        $this->app->bind(HomepageSource::class, MockHomepageSource::class);
+        $this->app->bind(HomepageSource::class, DatabaseHomepageSource::class);
     }
 
     public function boot(): void
     {
-        // Surface N+1 queries and mistyped attributes while developing.
         Model::shouldBeStrict(! $this->app->isProduction());
 
-        // Block migrate:fresh, db:wipe and similar commands on live data.
         DB::prohibitDestructiveCommands($this->app->isProduction());
 
         URL::forceHttps($this->app->isProduction());
+
+        Gate::policy(Product::class, ProductPolicy::class);
+        Gate::policy(Category::class, CategoryPolicy::class);
+
+        if ($this->app->runningInConsole()) {
+            $this->commands([CreateAdministratorCommand::class]);
+        }
 
         if (config('database.connections.mysql.username') === 'root') {
             throw new RuntimeException('The application must not connect to MySQL as root. Set DB_USERNAME to a restricted user.');

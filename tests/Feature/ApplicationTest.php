@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use Database\Seeders\CatalogueDemoSeeder;
 use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
@@ -11,6 +12,7 @@ class ApplicationTest extends TestCase
     {
         $this->withoutVite();
         config(['app.name' => 'Thulika Hampers']);
+        $this->seed(CatalogueDemoSeeder::class);
 
         $this->get(route('home'))
             ->assertOk()

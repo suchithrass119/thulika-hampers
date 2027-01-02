@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Modules\Content\Homepage\Mock\HomepageSource;
+use Database\Seeders\CatalogueDemoSeeder;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;
 use Tests\TestCase;
@@ -14,6 +15,7 @@ class HomepageTest extends TestCase
         parent::setUp();
 
         $this->withoutVite();
+        $this->seed(CatalogueDemoSeeder::class);
     }
 
     public function test_homepage_shows_design_a_with_sample_data(): void
@@ -65,17 +67,15 @@ class HomepageTest extends TestCase
         }
     }
 
-    public function test_homepage_ignores_hostile_query_input_without_touching_the_database(): void
+    public function test_homepage_ignores_hostile_query_input(): void
     {
-        DB::enableQueryLog();
-
         $this->get('/?q='.rawurlencode('<script>alert(1)</script>').'&note='.rawurlencode("' OR 1=1 --"))
             ->assertOk()
             ->assertDontSee('alert(1)', false)
             ->assertDontSee("' OR 1=1 --", false);
 
         $this->get('/?q[]=gifts')->assertOk();
-        $this->assertSame([], DB::getQueryLog());
+        $this->assertTrue(DB::table('products')->where('slug', 'midnight-keepsake')->exists());
     }
 
     public function test_homepage_accepts_only_reading(): void

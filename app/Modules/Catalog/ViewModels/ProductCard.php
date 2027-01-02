@@ -19,6 +19,11 @@ final readonly class ProductCard
         public string $detailImage,
         public ?int $previousPricePaise = null,
         public ?string $badge = null,
+        public ?string $imageUrl = null,
+        public ?string $detailImageUrl = null,
+        public ?string $href = null,
+        public bool $demo = false,
+        public bool $customizable = false,
     ) {}
 
     /**
@@ -33,7 +38,7 @@ final readonly class ProductCard
             'slug' => $this->slug,
             'name' => $this->name,
             'price' => $this->pricePaise,
-            'image' => StorefrontImage::find($this->image)->url(480),
+            'image' => $this->imageUrl ?? StorefrontImage::find($this->image)->url(480),
             'available' => $this->availability->canBeOrdered(),
         ];
     }
@@ -46,5 +51,10 @@ final readonly class ProductCard
     public function previousPrice(): ?string
     {
         return $this->previousPricePaise === null ? null : Money::format($this->previousPricePaise);
+    }
+
+    public function url(): string
+    {
+        return $this->href ?? '#'.$this->slug;
     }
 }

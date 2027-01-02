@@ -36,6 +36,18 @@ return [
             'serve' => false,
             'throw' => false,
             'report' => false,
+            // Apache and the developer share the www-data group. Private files stay
+            // outside public/ and are served only through authorised media routes.
+            'permissions' => [
+                'file' => [
+                    'public' => 0664,
+                    'private' => 0660,
+                ],
+                'dir' => [
+                    'public' => 0775,
+                    'private' => 0770,
+                ],
+            ],
         ],
 
         'public' => [

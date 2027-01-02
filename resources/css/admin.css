@@ -1,0 +1,60 @@
+.admin-body {
+    background: var(--color-page);
+    color: var(--color-ink);
+}
+
+.admin-header,
+.admin-auth,
+.admin-main,
+.admin-form,
+.admin-images {
+    display: grid;
+    gap: 1rem;
+}
+
+.admin-header {
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--color-line);
+}
+
+.admin-header nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.admin-auth {
+    max-width: 28rem;
+    padding-block: 3rem;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 0.75rem;
+    border-bottom: 1px solid var(--color-line);
+    text-align: left;
+}
+
+.admin-qr {
+    width: 12rem;
+    height: 12rem;
+}
+
+.admin-images {
+    grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+}
+
+.skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -10rem;
+}
+
+.skip-link:focus {
+    top: 1rem;
+}

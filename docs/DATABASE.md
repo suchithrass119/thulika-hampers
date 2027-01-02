@@ -1,6 +1,6 @@
 # Thulika Hampers: Database Design
 
-Status: **approved with corrections on 29 December 2026** (revision 2). To be built in M005. MySQL 8, InnoDB, `utf8mb4`.
+Status: **approved with corrections on 29 December 2026** (revision 2). M004 built the catalogue, inventory ledger and audit tables for local development. Remaining tables stay later. MySQL 8, InnoDB, `utf8mb4`. See `M004-DATABASE-DESIGN.md`.
 
 ## Conventions
 

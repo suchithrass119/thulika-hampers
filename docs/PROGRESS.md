@@ -10,7 +10,8 @@ Updated at the end of each milestone. Only verified results are listed as passin
 | M002.2 Persistent local environment | APPROVED FOR LOCAL DEVELOPMENT — PENDING PLATFORM AND ENVIRONMENT VERIFICATION |
 | M002.4 Zero-cost public demonstration | Upload approved; later completed by the owner. Designs were not changed. |
 | M003 Production homepage | APPROVED FOR LOCAL DEVELOPMENT |
-| M004 to M012 | Not started. M004 waits for the next implementation prompt. |
+| M004 Dynamic product catalogue | Ready for the owner's review. Not approved. |
+| M005 to M012 | Not started. M005 waits for M004 approval. |
 | M013 Investigate Laravel and MySQL on InfinityFree | Recorded for later. Not started. Deferred. |
 
 ## Standing project requirements
@@ -187,7 +188,7 @@ The owner visually approved the official Design A homepage on 2 January 2027. De
 - Production refuses sample homepage data and shows a closed storefront.
 - A separate Design A static export was prepared in ignored `deploy/homepage-design-a`. It was not published. The public A–F demonstration was not replaced.
 - `composer check`: 68 tests, 2480 assertions. `composer security`: 20 tests, 135 assertions.
-- M004 has not started.
+- M004 has since been implemented for local review. See the M004 section below.
 
 ### Outstanding limitations
 
@@ -200,6 +201,28 @@ The owner visually approved the official Design A homepage on 2 January 2027. De
 | Public shop, indexing and real catalogue | Not approved |
 
 See `M003-APPROVAL.md`, `M003-PRODUCTION-HOMEPAGE.md`, `M003-SECURITY-REPORT.md` and `M003-VISUAL-REVIEW.md`.
+
+## M004: Dynamic product catalogue (2 January 2027)
+
+**Status: ready for the owner's visual and functional review. Not approved.**
+
+- Catalogue tables, sample data, Design A shop, database homepage content, and a minimal two-factor administrator are in place for local development.
+- `/shop` lists published sample products. Draft products stay private.
+- `composer check`: 93 tests, 2568 assertions. `composer security`: 30 tests, 173 assertions.
+- M005 has not started.
+
+### Outstanding limitations
+
+| Item | Status |
+| --- | --- |
+| SF-010, production PHP and Laravel compatibility | Open. PHP 8.2 is local-development only. |
+| Windows catalogue verification | Not tested |
+| Placeholder images | Present. `occasion-baby` is 441px wide. |
+| Sample product data | Present and marked |
+| Live admin product-form submit after two-factor authentication | Not completed in the browser review. Automated tests cover the form route. |
+| Public shop, indexing and real catalogue | Not approved |
+
+See `M004-PRODUCT-CATALOGUE.md`, `M004-DATABASE-DESIGN.md`, `M004-ADMIN-GUIDE.md`, `M004-SECURITY-REPORT.md` and `M004-VISUAL-REVIEW.md`.
 
 ## M013: Investigate Laravel and MySQL on InfinityFree
 

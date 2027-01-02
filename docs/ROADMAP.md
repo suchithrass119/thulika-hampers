@@ -6,7 +6,7 @@ A milestone is done when its criteria pass, the automated checks pass, and any p
 
 **Security gate:** every milestone also ends with the ten-point review in `SECURITY-CHECKLIST.md`. Open Critical or High findings block it. Medium findings need documented remediation or your acceptance. The security tests for each milestone are listed in `SECURITY-TEST-PLAN.md` and are part of its acceptance criteria.
 
-M003 and M004 use clearly marked mock data. The rules are in `ARCHITECTURE.md`, section 5.
+M003 used clearly marked mock data. M004 replaced the official homepage products with marked database sample data. The rules are in `ARCHITECTURE.md`, section 5.
 
 ## M001: Project foundation
 
@@ -63,20 +63,18 @@ Design A is the approved visual direction. The official homepage lives at `/` on
 - **Status: APPROVED FOR LOCAL DEVELOPMENT** on 2 January 2027.
 - Design A is the official visual foundation for all later customer-facing modules. The approved design must not change without the owner's permission.
 - Outstanding limitations remain: SF-010, production PHP compatibility, Windows verification, placeholder images and sample product data. See `M003-APPROVAL.md`.
-- **M004 waits for the next implementation prompt.**
 
-## M004: Product catalogue UI
+## M004: Dynamic product catalogue and category management
 
-Listing, collection and category pages, filters, search results, product page with image and video gallery, personalization and gift option controls.
+The owner's M004 brief required the catalogue database, a minimal secure admin, the Design A shop, and database homepage content. That work is implemented for local review. Customization, checkout and a full dashboard remain later work.
 
 - Uses the approved Design A homepage as the visual foundation. The approved design must not change without the owner's permission.
-- Built from the same view objects the database will supply.
-- Filters are plain links and forms that work without JavaScript.
-- Empty, sold-out and long-text states are designed.
+- **Status: ready for the owner's review. Not approved.**
+- **M005 waits for M004 approval.**
 
 ## M005: Database and authentication
 
-All migrations, models, factories, seeders, sign-up, sign-in, reset, roles, two-factor.
+The original plan placed all catalogue tables and sign-in here. M004 already added the catalogue schema and a minimal administrator sign-in. Remaining M005 work is customer accounts and the rest of the authentication design, after M004 approval.
 
 - Migrations run forward and back on an empty MySQL database.
 - Tests cover each role against admin access, and login throttling.

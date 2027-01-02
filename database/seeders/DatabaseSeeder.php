@@ -6,12 +6,10 @@ use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    /**
-     * Base and demo seeders are added in M005. No accounts with known
-     * passwords are ever seeded.
-     */
     public function run(): void
     {
-        //
+        if (app()->environment('local', 'testing')) {
+            $this->call(CatalogueDemoSeeder::class);
+        }
     }
 }

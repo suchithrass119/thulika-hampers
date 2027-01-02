@@ -19,18 +19,26 @@
 </head>
 <body id="top" class="stage storefront-home" data-direction="timeless" data-catalog="{{ $catalog }}">
 <a class="skip-link" href="#main">Skip to content</a>
-<p class="home-sample" role="status">Sample data. Products, prices and availability on this development homepage are not a live catalogue.</p>
+@if ($content->sampleData)
+    <p class="home-sample" role="status">Sample data. Products, prices and availability on this development homepage are not a live catalogue.</p>
+@else
+    <p class="home-sample" role="status">Development catalogue. Checkout is not open yet.</p>
+@endif
 <x-storefront.announcement :text="$content->announcement"/>
 <x-storefront.hero :logo="$logo"/>
 
 <main id="main">
     <section class="c-section wrap" id="occasions">
         <x-storefront.section-heading title="Shop by occasion"/>
-        <div class="card-grid card-grid--occasions">
-            @foreach ($content->occasions as $occasion)
-                <div data-rise><x-storefront.category-card :occasion="$occasion"/></div>
-            @endforeach
-        </div>
+        @if ($content->occasions === [])
+            <x-storefront.empty-state title="No occasions yet" text="Occasion collections will appear here when they are published."/>
+        @else
+            <div class="card-grid card-grid--occasions">
+                @foreach ($content->occasions as $occasion)
+                    <div data-rise><x-storefront.category-card :occasion="$occasion"/></div>
+                @endforeach
+            </div>
+        @endif
     </section>
 
     <section class="c-section wrap" id="featured">
@@ -48,7 +56,7 @@
 
     <section class="c-band" id="gifts">
         <div class="c-section wrap">
-            <x-storefront.section-heading title="Bestsellers" text="All products and prices are samples."/>
+            <x-storefront.section-heading title="Bestsellers" text="A curated demonstration edit. These are not sales figures."/>
             @if ($content->bestsellers === [])
                 <x-storefront.empty-state title="No bestsellers" text="The sample edit is empty."/>
             @else
@@ -85,9 +93,13 @@
         </div>
     </section>
 
-    @foreach ($content->collections as $index => $collection)
+    @forelse ($content->collections as $index => $collection)
         <x-storefront.collection-feature :collection="$collection" :reverse="$index % 2 === 1"/>
-    @endforeach
+    @empty
+        <section class="c-section wrap">
+            <x-storefront.empty-state title="No collections yet" text="Published collections will appear here."/>
+        </section>
+    @endforelse
 
     <x-storefront.promo-banner id="corporate" title="Corporate gifting" text="A place for client and team hampers. No corporate order can be submitted from this development page.">
         <x-ui.button variant="light" href="#enquiry">Ask about a custom hamper</x-ui.button>
@@ -142,6 +154,6 @@
 <x-storefront.mobile-nav :logo="$logo"/>
 <x-ui.bag-drawer/>
 <x-ui.toasts/>
-<x-ui.modal id="search" title="Search"><x-ui.search-bar id="header-search" label="Header"/><p class="text-small text-muted">Search is connected in a later milestone.</p></x-ui.modal>
+<x-ui.modal id="search" title="Search"><x-ui.search-bar id="header-search" label="Header" :action="route('shop.index')"/><p class="text-small text-muted">Search opens the shop. Demonstration products stay marked as samples.</p></x-ui.modal>
 </body>
 </html>

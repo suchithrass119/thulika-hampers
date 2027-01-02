@@ -213,3 +213,20 @@ Not tested: a successful FTPS login, file upload, public design pages, Windows d
 **Gate result:** M003 is ready for the owner's visual review. It is not approved. SF-010 still blocks a real production shop.
 
 **Owner decision, 2 January 2027:** APPROVED FOR LOCAL DEVELOPMENT. Design A remains the official visual foundation. SF-010, production PHP compatibility, Windows verification, placeholder images and sample product data remain outstanding. This approval does not authorise a public shop. InfinityFree work is deferred.
+
+## Gate record: M004, 2 January 2027
+
+| # | Review | Result |
+| --- | --- | --- |
+| 1 | Attack surface | Local shop, media, administrator sign-in, two-factor setup and catalogue admin. Production returns 404 for those routes. |
+| 2 | Authentication and authorization | Fortify, administrator roles, two-factor authentication, policies, guest and customer refusal. |
+| 3 | Input validation | Form Requests and allowlisted filters, sorts and statuses. |
+| 4 | Database queries | Bound Eloquent queries. Search wildcards escaped. No raw SQL. |
+| 5 | Output escaping | Escaped Blade. Hostile search terms and stored names tested. |
+| 6 | Dependencies | Laravel Fortify added. Composer and npm audits: no known issues. |
+| 7 | Tests | 93 passed, 2568 assertions. `composer security`: 30 passed, 173 assertions. |
+| 8 | Secrets | Gitleaks 8.30.1: no leaks in Git history or project source. Semgrep 1.190.0: 0 findings on tracked files and on 106 untracked M004 files. |
+| 9 | Findings | No new Critical, High or Medium finding. The media directory permission issue found during local review was corrected. |
+| 10 | Remaining risk | SF-010 still blocks a public shop. Windows verification, ZAP and a live admin-form submit after two-factor authentication were not completed. |
+
+**Gate result:** M004 is ready for the owner's visual and functional review. It is not approved. SF-010 still blocks a real production shop.

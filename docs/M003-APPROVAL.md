@@ -6,7 +6,7 @@ The owner visually approved the official Design A homepage. Design A remains the
 
 Earlier design files call this direction **Timeless Luxury**. The owner's approval message called it **Timeless Elegance**.
 
-M004 has not started. It waits for the next implementation prompt.
+M004 was later implemented for local review. That work does not change this M003 approval.
 
 ## What is approved
 

@@ -1,0 +1,142 @@
+{
+  "origin": "http://thulika.localhost",
+  "startedAt": "2027-01-02T06:44:52.249Z",
+  "shopWidths": {
+    "320": {
+      "clientWidth": 320,
+      "scrollWidth": 320,
+      "overflow": false,
+      "overflowing": [],
+      "broken": [],
+      "cards": 4,
+      "title": "Shop | Thulika Hampers",
+      "sample": true,
+      "filterDrawerOpen": true
+    },
+    "375": {
+      "clientWidth": 375,
+      "scrollWidth": 375,
+      "overflow": false,
+      "overflowing": [],
+      "broken": [],
+      "cards": 4,
+      "title": "Shop | Thulika Hampers",
+      "sample": true,
+      "filterDrawerOpen": true
+    },
+    "390": {
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "overflowing": [],
+      "broken": [],
+      "cards": 4,
+      "title": "Shop | Thulika Hampers",
+      "sample": true,
+      "filterDrawerOpen": true
+    },
+    "768": {
+      "clientWidth": 768,
+      "scrollWidth": 768,
+      "overflow": false,
+      "overflowing": [],
+      "broken": [],
+      "cards": 4,
+      "title": "Shop | Thulika Hampers",
+      "sample": true,
+      "filterDrawerOpen": true
+    },
+    "1024": {
+      "clientWidth": 1009,
+      "scrollWidth": 1009,
+      "overflow": false,
+      "overflowing": [],
+      "broken": [],
+      "cards": 4,
+      "title": "Shop | Thulika Hampers",
+      "sample": true
+    },
+    "1440": {
+      "clientWidth": 1425,
+      "scrollWidth": 1425,
+      "overflow": false,
+      "overflowing": [],
+      "broken": [],
+      "cards": 4,
+      "title": "Shop | Thulika Hampers",
+      "sample": true
+    },
+    "1920": {
+      "clientWidth": 1905,
+      "scrollWidth": 1905,
+      "overflow": false,
+      "overflowing": [],
+      "broken": [],
+      "cards": 4,
+      "title": "Shop | Thulika Hampers",
+      "sample": true
+    }
+  },
+  "interactions": {
+    "search": {
+      "midnight": true,
+      "rose": false,
+      "sample": true
+    },
+    "sortPrice": [
+      "The Blush Parcel",
+      "A Quiet Evening",
+      "Rose Reverie",
+      "The Midnight Keepsake"
+    ],
+    "soldOut": true,
+    "occasion": true,
+    "price": {
+      "midnight": true,
+      "blush": false
+    },
+    "product": {
+      "clientWidth": 1425,
+      "scrollWidth": 1425,
+      "overflow": false,
+      "overflowing": [],
+      "broken": [],
+      "cards": 0,
+      "title": "The Midnight Keepsake | Thulika Hampers",
+      "sample": true
+    },
+    "home": {
+      "featured": true,
+      "sample": true,
+      "bestsellers": true,
+      "cards": 6
+    },
+    "login": true
+  },
+  "admin": {
+    "afterLogin": "/admin/two-factor",
+    "afterTwoFactor": "/admin/two-factor",
+    "dashboard": true,
+    "products": true,
+    "createForm": true,
+    "categories": true
+  },
+  "console": [],
+  "network": [],
+  "performance": {
+    "shop": {
+      "domContentLoadedMs": 297,
+      "loadMs": 323,
+      "transferBytes": 508343,
+      "resourceCount": 20,
+      "paint": {
+        "first-paint": 204,
+        "first-contentful-paint": 204
+      }
+    },
+    "home": {
+      "loadMs": 163,
+      "cards": 6
+    }
+  }
+}

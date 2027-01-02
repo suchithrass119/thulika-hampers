@@ -10,5 +10,12 @@ final readonly class OccasionCard
         public string $line,
         public string $image,
         public string $imageAlt,
+        public ?string $imageUrl = null,
+        public ?string $href = null,
     ) {}
+
+    public function url(): string
+    {
+        return $this->href ?? '#'.$this->slug;
+    }
 }
